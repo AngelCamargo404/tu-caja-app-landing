@@ -14,6 +14,14 @@ import calculadoraImageLight from "../assets/images/ios-calculadora-light.png";
 import calculadoraImageDark from "../assets/images/ios-calculadora-dark.png";
 import estadisticasImageLight from "../assets/images/ios-categorias-light.png";
 import estadisticasImageDark from "../assets/images/ios-categorias-dark.png";
+import despensaLight from "../assets/images/ios-despensa-light.png";
+import despensaDark from "../assets/images/ios-despensa-dark.png";
+import despensaProductoLight from "../assets/images/ios-despensa-producto-light.png";
+import despensaProductoDark from "../assets/images/ios-despensa-producto-dark.png";
+import rachaLight from "../assets/images/ios-racha-light.png";
+import rachaDark from "../assets/images/ios-racha-dark.png";
+import resumenLight from "../assets/images/ios-resumen-light.png";
+import resumenDark from "../assets/images/ios-resumen-dark.png";
 ---
 
 <Layout title="Tu Caja App - Finanzas Personales Inteligentes">
@@ -25,6 +33,50 @@ import estadisticasImageDark from "../assets/images/ios-categorias-dark.png";
       <ScreenshotShowcase />
     </div>
 
+    <section id="novedades" aria-label="Novedades">
+      <FeatureSection
+        id="despensa"
+        eyebrow="Despensa"
+        isNew={true}
+        title="Tu despensa sabe cuándo ir al súper"
+        description="Registra lo que tienes en casa por lugar —despensa, nevera, congelador y limpieza— y Tu Caja aprende de tus compras cuánto te dura cada producto. Cuando algo se está acabando, arma la lista por ti y te dice dónde te sale más barato."
+        imageSrc={despensaLight}
+        imageSrcDark={despensaDark}
+        imageAlt="Despensa con 11 productos organizados por lugar de la casa"
+        secondaryImageSrc={despensaProductoLight}
+        secondaryImageSrcDark={despensaProductoDark}
+        secondaryImageAlt="Detalle de un producto con precios por supermercado"
+        highlights={[
+          { icon: "box", title: "Todo en su lugar", text: "Organiza por nevera, despensa, congelador y limpieza." },
+          { icon: "bell", title: "Avisos a tiempo", text: "Sabes qué se acaba esta semana antes de quedarte sin nada." },
+          { icon: "tag", title: "Precios por súper", text: "Compara lo que pagas en cada supermercado." },
+          { icon: "cart", title: "Lista automática", text: "Arma la lista de reposición con un toque." },
+        ]}
+      />
+
+      <FeatureSection
+        id="racha"
+        eyebrow="Racha diaria"
+        isNew={true}
+        tone="warm"
+        reversed={true}
+        title="Enciende tu fueguito, un día a la vez"
+        description="Cada movimiento que registras suma a tu racha. Finno te acompaña con consejos, celebras cada meta y, si un día se te pasa, tus protectores la mantienen viva. Ordenar tus finanzas también puede ser un hábito."
+        imageSrc={rachaLight}
+        imageSrcDark={rachaDark}
+        imageAlt="Pantalla de racha con 23 días seguidos"
+        secondaryImageSrc={resumenLight}
+        secondaryImageSrcDark={resumenDark}
+        secondaryImageAlt="Resumen con la racha de la semana"
+        highlights={[
+          { icon: "flame", title: "Racha y récord", text: "Mira tus días seguidos y tu mejor marca." },
+          { icon: "shield", title: "Protectores", text: "Cubren un día sin actividad de forma automática." },
+          { icon: "calendar", title: "Calendario", text: "Revisa de un vistazo los días que registraste." },
+          { icon: "trophy", title: "Metas por cumplir", text: "Celebra los 7, 30 y 100 días con Finno." },
+        ]}
+      />
+    </section>
+
     <section id="caracteristicas">
       <FeatureSection
         id="presupuestos"
@@ -33,7 +85,6 @@ import estadisticasImageDark from "../assets/images/ios-categorias-dark.png";
         description="Crea presupuestos detallados por categoría, divide tus fondos antes de gastarlos y mantén el rumbo con alertas inteligentes cuando te acercas a tu límite."
         imageSrc={presupuestosImage}
         imageAlt="Gestión de presupuestos"
-        reversed={true}
         highlights={[
           { icon: "chart", title: "Por categoría", text: "Crea reglas finas para cada tipo de gasto." },
           { icon: "bell", title: "Alertas en tiempo real", text: "Avisos cuando te acercas al tope." },
@@ -49,6 +100,7 @@ import estadisticasImageDark from "../assets/images/ios-categorias-dark.png";
         imageSrc={calculadoraImageLight}
         imageSrcDark={calculadoraImageDark}
         imageAlt="Calculadora de divisas"
+        reversed={true}
         highlights={[
           { icon: "spark", title: "Conversión rápida", text: "Ingresa un monto y obtén el equivalente al momento." },
           { icon: "chart", title: "Tasas actualizadas", text: "Trabaja con tipos de cambio recientes y confiables." },
@@ -64,7 +116,6 @@ import estadisticasImageDark from "../assets/images/ios-categorias-dark.png";
         imageSrc={estadisticasImageLight}
         imageSrcDark={estadisticasImageDark}
         imageAlt="Gráficas de estadísticas financieras"
-        reversed={true}
         highlights={[
           { icon: "chart", title: "Gráficas vivas", text: "Filtra por categoría, periodo o método." },
           { icon: "spark", title: "Patrones ocultos", text: "Descubre dónde se va realmente tu dinero." },

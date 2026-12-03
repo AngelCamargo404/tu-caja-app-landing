@@ -1,6 +1,16 @@
 ---
 import PhoneMockup from "./PhoneMockup.astro";
 
+// iOS — novedades: Despensa y Racha
+import iosDespensaLight from "../assets/images/ios-despensa-light.png";
+import iosDespensaDark from "../assets/images/ios-despensa-dark.png";
+import iosProductoLight from "../assets/images/ios-despensa-producto-light.png";
+import iosProductoDark from "../assets/images/ios-despensa-producto-dark.png";
+import iosReponerLight from "../assets/images/ios-despensa-reponer-light.png";
+import iosReponerDark from "../assets/images/ios-despensa-reponer-dark.png";
+import iosRachaLight from "../assets/images/ios-racha-light.png";
+import iosRachaDark from "../assets/images/ios-racha-dark.png";
+
 // iOS — light theme screenshots
 import iosResumenLight from "../assets/images/ios-resumen-light.png";
 import iosComprasLight from "../assets/images/ios-compras-light.png";
@@ -18,7 +28,11 @@ import iosMonedasDark from "../assets/images/ios-monedas-dark.png";
 import iosCategoriasDark from "../assets/images/ios-categorias-dark.png";
 
 const iosScreens = [
-  { light: iosResumenLight, dark: iosResumenDark, alt: "Resumen general", caption: "Resumen general" },
+  { light: iosResumenLight, dark: iosResumenDark, alt: "Resumen general con la racha diaria", caption: "Resumen general" },
+  { light: iosDespensaLight, dark: iosDespensaDark, alt: "Despensa organizada por lugar de la casa", caption: "Despensa", isNew: true },
+  { light: iosProductoLight, dark: iosProductoDark, alt: "Producto con precios por supermercado", caption: "Precios por súper", isNew: true },
+  { light: iosReponerLight, dark: iosReponerDark, alt: "Lista de reposición armada automáticamente", caption: "Armar lista", isNew: true },
+  { light: iosRachaLight, dark: iosRachaDark, alt: "Racha de 23 días seguidos", caption: "Racha diaria", isNew: true },
   { light: iosCategoriasLight, dark: iosCategoriasDark, alt: "Gastos por categoría", caption: "Gastos por categoría" },
   { light: iosComprasLight, dark: iosComprasDark, alt: "Lista de compras", caption: "Lista de compras" },
   { light: iosCalculadoraLight, dark: iosCalculadoraDark, alt: "Calculadora de divisas", caption: "Calculadora de divisas" },
@@ -29,6 +43,8 @@ const iosScreens = [
 // Android — capturas en camino (placeholder "Próximamente")
 const androidScreens = [
   { caption: "Resumen general" },
+  { caption: "Despensa", isNew: true },
+  { caption: "Racha diaria", isNew: true },
   { caption: "Gastos por categoría" },
   { caption: "Lista de compras" },
   { caption: "Calculadora de divisas" },
@@ -83,7 +99,7 @@ const androidScreens = [
                       imageAlt={screen.alt}
                       loading="lazy"
                     />
-                    <p class="slide-caption">{screen.caption}</p>
+                    <p class="slide-caption">{screen.isNew && <span class="caption-new">Nuevo</span>}{screen.caption}</p>
                   </li>
                 ))
               }
@@ -148,7 +164,7 @@ const androidScreens = [
                         </p>
                       </div>
                     </PhoneMockup>
-                    <p class="slide-caption">{screen.caption}</p>
+                    <p class="slide-caption">{screen.isNew && <span class="caption-new">Nuevo</span>}{screen.caption}</p>
                   </li>
                 ))
               }
@@ -331,6 +347,19 @@ const androidScreens = [
         transparent 0 12px,
         rgba(255, 255, 255, 0.025) 12px 24px
       );
+  }
+
+  .caption-new {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: 0.1em;
+    color: #fff;
+    background: linear-gradient(135deg, #31b099 0%, #29abe2 100%);
   }
 
   .slide-caption {

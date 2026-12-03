@@ -11,7 +11,11 @@ type HighlightIcon =
   | "calendar"
   | "target"
   | "spark"
-  | "trophy";
+  | "trophy"
+  | "flame"
+  | "cart"
+  | "box"
+  | "tag";
 
 interface Highlight {
   icon: HighlightIcon;
@@ -29,6 +33,14 @@ interface Props {
   id?: string;
   eyebrow?: string;
   highlights?: Highlight[];
+  /** Muestra la insignia "Nuevo" junto al eyebrow. */
+  isNew?: boolean;
+  /** Segundo teléfono, detrás y desplazado, para mostrar otra pantalla del flujo. */
+  secondaryImageSrc?: ImageMetadata;
+  secondaryImageSrcDark?: ImageMetadata;
+  secondaryImageAlt?: string;
+  /** Tono del acento: "brand" (verde/azul) o "warm" (naranja, para la racha). */
+  tone?: "brand" | "warm";
 }
 
 const {
@@ -41,7 +53,14 @@ const {
   id,
   eyebrow,
   highlights = [],
+  isNew = false,
+  secondaryImageSrc,
+  secondaryImageSrcDark,
+  secondaryImageAlt = "",
+  tone = "brand",
 } = Astro.props;
+
+const hasSecondary = Boolean(secondaryImageSrc);
 
 const iconPaths: Record<HighlightIcon, string> = {
   shield:
@@ -62,6 +81,14 @@ const iconPaths: Record<HighlightIcon, string> = {
     "M12 3v3 M12 18v3 M5.636 5.636l2.121 2.121 M16.243 16.243l2.121 2.121 M3 12h3 M18 12h3 M5.636 18.364l2.121-2.121 M16.243 7.757l2.121-2.121",
   trophy:
     "M8 21h8 M12 17v4 M7 4h10v4a5 5 0 01-10 0V4z M5 4H3v2a4 4 0 004 4 M19 4h2v2a4 4 0 01-4 4",
+  flame:
+    "M12 21c-3.87 0-7-2.91-7-6.5 0-2.6 1.6-4.62 3.2-6.2.4-.4 1.05-.1 1.03.46-.05 1.3.3 2.5 1.27 3.24.1-2.9 1.6-5.5 4.06-7.4.43-.33 1.05 0 1 .54-.2 2.06.8 3.4 1.9 4.73C18.6 11.3 19 12.8 19 14.5c0 3.59-3.13 6.5-7 6.5z M12 21c-1.66 0-3-1.2-3-2.8 0-1.4 1.1-2.4 2.1-3.3.5.9 1.4 1.3 2.2 1.3 1 .6 1.7 1.3 1.7 2.1 0 1.5-1.34 2.7-3 2.7z",
+  cart:
+    "M2.25 3h1.39c.51 0 .96.34 1.09.84l.38 1.44m0 0L6.75 12.75h10.5l2.25-7.47H5.11z M6.75 12.75L5.25 15h13.5 M8.25 19.5a.75.75 0 100-1.5.75.75 0 000 1.5z M17.25 19.5a.75.75 0 100-1.5.75.75 0 000 1.5z",
+  box:
+    "M20.25 7.5l-.63 10.63a2.25 2.25 0 01-2.24 2.12H6.62a2.25 2.25 0 01-2.24-2.12L3.75 7.5 M10 11.25h4 M3.38 7.5h17.25c.62 0 1.12-.5 1.12-1.13v-1.5c0-.62-.5-1.12-1.12-1.12H3.38c-.63 0-1.13.5-1.13 1.12v1.5c0 .63.5 1.13 1.13 1.13z",
+  tag:
+    "M9.57 3H4.5A1.5 1.5 0 003 4.5v5.07c0 .4.16.78.44 1.06l9.58 9.58a1.5 1.5 0 002.12 0l5.07-5.07a1.5 1.5 0 000-2.12L10.63 3.44A1.5 1.5 0 009.57 3z M7.5 7.5h.01",
 };
 ---
 
@@ -76,9 +103,11 @@ const iconPaths: Record<HighlightIcon, string> = {
   <div
     class:list={[
       "absolute pointer-events-none blur-3xl opacity-40 rounded-full",
-      reversed
-        ? "bg-accent/30 w-96 h-96 -top-24 -right-24"
-        : "bg-primary/30 w-96 h-96 -bottom-24 -left-24",
+      tone === "warm"
+        ? "bg-amber-400/30 w-96 h-96 -top-24 -right-24"
+        : reversed
+          ? "bg-accent/30 w-96 h-96 -top-24 -right-24"
+          : "bg-primary/30 w-96 h-96 -bottom-24 -left-24",
     ]}
   >
   </div>
@@ -93,8 +122,16 @@ const iconPaths: Record<HighlightIcon, string> = {
         reversed ? "reveal-right" : "reveal-left",
       ]}
     >
+      {
+        eyebrow && (
+          <p class:list={["feature-eyebrow", tone === "warm" && "feature-eyebrow--warm"]}>
+            {isNew && <span class="feature-new-badge">Nuevo</span>}
+            <span>{eyebrow}</span>
+          </p>
+        )
+      }
       <h2
-        class="section-heading text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold text-secondary dark:text-white tracking-tight"
+        class="section-heading !mt-4 text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold text-secondary dark:text-white tracking-tight"
       >
         {title}
       </h2>
@@ -109,7 +146,14 @@ const iconPaths: Record<HighlightIcon, string> = {
           <ul class="grid sm:grid-cols-2 gap-3 pt-2 max-w-2xl mx-auto lg:mx-0">
             {highlights.map((h) => (
               <li class="group flex items-start gap-3 rounded-xl p-3 -mx-3 hover:bg-white dark:hover:bg-dark-800 hover:shadow-sm transition-all duration-300 text-left">
-                <span class="flex-shrink-0 inline-flex w-10 h-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/15 to-accent/15 dark:from-primary/25 dark:to-accent/25 text-primary dark:text-primary-200 group-hover:from-primary group-hover:to-accent group-hover:text-white transition-all duration-300">
+                <span
+                  class:list={[
+                    "flex-shrink-0 inline-flex w-10 h-10 items-center justify-center rounded-xl transition-all duration-300 group-hover:text-white",
+                    tone === "warm"
+                      ? "bg-gradient-to-br from-amber-400/20 to-orange-500/20 text-orange-600 dark:text-amber-300 group-hover:from-amber-400 group-hover:to-orange-500"
+                      : "bg-gradient-to-br from-primary/15 to-accent/15 dark:from-primary/25 dark:to-accent/25 text-primary dark:text-primary-200 group-hover:from-primary group-hover:to-accent",
+                  ]}
+                >
                   <svg
                     class="w-5 h-5"
                     fill="none"
@@ -143,12 +187,35 @@ const iconPaths: Record<HighlightIcon, string> = {
     <div
       class="flex-1 w-full max-w-md lg:max-w-xl flex justify-center reveal-scale delay-200"
     >
-      <div class="relative group phone-mockup-feature-wrap">
+      <div
+        class:list={[
+          "relative group phone-mockup-feature-wrap",
+          hasSecondary && "feature-duo",
+          hasSecondary && reversed && "feature-duo--reversed",
+        ]}
+      >
         <div
-          class="absolute -inset-6 rounded-[3rem] bg-gradient-to-tr from-primary via-accent to-secondary opacity-30 blur-2xl group-hover:opacity-50 transition duration-500 pointer-events-none"
+          class:list={[
+            "absolute -inset-6 rounded-[3rem] opacity-30 blur-2xl group-hover:opacity-50 transition duration-500 pointer-events-none",
+            tone === "warm"
+              ? "bg-gradient-to-tr from-amber-400 via-orange-400 to-rose-400"
+              : "bg-gradient-to-tr from-primary via-accent to-secondary",
+          ]}
           aria-hidden="true"
         >
         </div>
+        {
+          hasSecondary && (
+            <div class="feature-duo-back" aria-hidden="true">
+              <PhoneMockup
+                imageSrc={secondaryImageSrc}
+                imageSrcDark={secondaryImageSrcDark}
+                imageAlt={secondaryImageAlt}
+                size="feature"
+              />
+            </div>
+          )
+        }
         <PhoneMockup
           imageSrc={imageSrc}
           imageSrcDark={imageSrcDark}
@@ -160,3 +227,77 @@ const iconPaths: Record<HighlightIcon, string> = {
     </div>
   </div>
 </section>
+
+<style>
+  .feature-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1d8a76;
+  }
+  :global(.dark) .feature-eyebrow {
+    color: #5eead4;
+  }
+  .feature-eyebrow--warm {
+    color: #c2410c;
+  }
+  :global(.dark) .feature-eyebrow--warm {
+    color: #fcd34d;
+  }
+
+  .feature-new-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: linear-gradient(135deg, #31b099 0%, #29abe2 100%);
+    box-shadow: 0 6px 16px -6px rgba(49, 176, 153, 0.6);
+  }
+  .feature-eyebrow--warm .feature-new-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+    box-shadow: 0 6px 16px -6px rgba(249, 115, 22, 0.6);
+  }
+
+  /* ── Dos teléfonos: el secundario asoma detrás ── */
+  .feature-duo {
+    margin-right: clamp(3rem, 9vw, 7rem);
+  }
+  .feature-duo--reversed {
+    margin-right: 0;
+    margin-left: clamp(3rem, 9vw, 7rem);
+  }
+  .feature-duo-back {
+    position: absolute;
+    top: 2.5rem;
+    left: clamp(3.5rem, 11vw, 8rem);
+    transform: rotate(6deg) scale(0.9);
+    transform-origin: bottom center;
+    opacity: 0.92;
+    filter: saturate(0.95);
+    transition: transform 0.5s ease;
+  }
+  .feature-duo--reversed .feature-duo-back {
+    left: auto;
+    right: clamp(3.5rem, 11vw, 8rem);
+    transform: rotate(-6deg) scale(0.9);
+  }
+  .group:hover .feature-duo-back {
+    transform: rotate(8deg) scale(0.9) translateX(0.5rem);
+  }
+  .group:hover.feature-duo--reversed .feature-duo-back {
+    transform: rotate(-8deg) scale(0.9) translateX(-0.5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feature-duo-back {
+      transition: none;
+    }
+  }
+</style>

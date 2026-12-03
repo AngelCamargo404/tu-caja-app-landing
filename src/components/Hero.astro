@@ -4,47 +4,45 @@ import DownloadButtons from "./DownloadButtons.astro";
 import PhoneMockup from "./PhoneMockup.astro";
 import logoImage from "../assets/images/LOGO CAJA.png";
 
-// iOS — light theme screenshots
+// iOS — capturas reales (claro / oscuro)
 import iosResumenLight from "../assets/images/ios-resumen-light.png";
-import iosCalculadoraLight from "../assets/images/ios-calculadora-light.png";
-import iosGastosLight from "../assets/images/ios-gastos-light.png";
-import iosMonedasLight from "../assets/images/ios-monedas-light.png";
-import iosCategoriasLight from "../assets/images/ios-categorias-light.png";
-
-// iOS — dark theme screenshots
 import iosResumenDark from "../assets/images/ios-resumen-dark.png";
-import iosCalculadoraDark from "../assets/images/ios-calculadora-dark.png";
-import iosGastosDark from "../assets/images/ios-gastos-dark.png";
-import iosMonedasDark from "../assets/images/ios-monedas-dark.png";
+import iosDespensaLight from "../assets/images/ios-despensa-light.png";
+import iosDespensaDark from "../assets/images/ios-despensa-dark.png";
+import iosRachaLight from "../assets/images/ios-racha-light.png";
+import iosRachaDark from "../assets/images/ios-racha-dark.png";
+import iosProductoLight from "../assets/images/ios-despensa-producto-light.png";
+import iosProductoDark from "../assets/images/ios-despensa-producto-dark.png";
+import iosCategoriasLight from "../assets/images/ios-categorias-light.png";
 import iosCategoriasDark from "../assets/images/ios-categorias-dark.png";
 
 // Front-to-back stack. The first item is the main (front) screenshot.
 const heroMain = { light: iosResumenLight, dark: iosResumenDark };
 const heroLayers = [
   {
-    light: iosGastosLight,
-    dark: iosGastosDark,
+    light: iosDespensaLight,
+    dark: iosDespensaDark,
     shadow: "shadow-xl",
     style:
       "opacity: 0.65; transform: rotate(-3deg) translateX(-38px) translateY(3px) scale(0.97); z-index: 4;",
   },
   {
-    light: iosCategoriasLight,
-    dark: iosCategoriasDark,
+    light: iosRachaLight,
+    dark: iosRachaDark,
     shadow: "shadow-lg",
     style:
       "opacity: 0.45; transform: rotate(5deg) translateX(55px) translateY(5px) scale(0.94); z-index: 3;",
   },
   {
-    light: iosCalculadoraLight,
-    dark: iosCalculadoraDark,
+    light: iosProductoLight,
+    dark: iosProductoDark,
     shadow: "shadow-lg",
     style:
       "opacity: 0.28; transform: rotate(-8deg) translateX(-80px) translateY(12px) scale(0.90); z-index: 2;",
   },
   {
-    light: iosMonedasLight,
-    dark: iosMonedasDark,
+    light: iosCategoriasLight,
+    dark: iosCategoriasDark,
     shadow: "shadow-lg",
     style:
       "opacity: 0.18; transform: rotate(11deg) translateX(90px) translateY(10px) scale(0.88); z-index: 1;",
@@ -77,8 +75,8 @@ const heroLayers = [
           Tus finanzas, <br class="sm:hidden" /><span class="text-gradient-brand">bajo control.</span>
         </h1>
         <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto md:mx-0 reveal delay-200">
-          Gestiona tu dinero, guarda tus contraseñas y cumple tus metas con la
-          ayuda de <span class="font-semibold text-primary-700 dark:text-primary-300">FINNO</span>, tu
+          Gestiona tu dinero, mantén tu despensa al día y enciende tu racha de
+          buenos hábitos con la ayuda de <span class="font-semibold text-primary-700 dark:text-primary-300">FINNO</span>, tu
           asistente financiero personal con IA.
         </p>
         <div class="reveal delay-300">
@@ -118,7 +116,7 @@ const heroLayers = [
                 <PhoneMockup
                   imageSrc={heroMain.light}
                   imageSrcDark={heroMain.dark}
-                  imageAlt="Tu Caja App Screenshot"
+                  imageAlt="Resumen de Tu Caja App con la racha diaria"
                   size="fill"
                   loading="eager"
                   fetchpriority="high"
