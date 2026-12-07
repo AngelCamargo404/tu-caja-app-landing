@@ -1,0 +1,196 @@
+---
+/** Iconos ilustrados (64×64) de cada beneficio Premium, en el estilo de la marca. */
+import type { PremiumIconKind } from "../data/premium";
+
+interface Props {
+  kind: PremiumIconKind;
+  class?: string;
+}
+const { kind, class: className = "" } = Astro.props;
+---
+
+<svg class:list={["pi", className]} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <circle class="pi-soft" cx="32" cy="32" r="30" />
+  {
+    kind === "finno" && (
+      <g>
+        <path class="pi-paper pi-s" d="M14 18 H44 C48 18 50 20 50 24 V36 C50 40 48 42 44 42 H26 L18 49 L19.5 42 H14 C10 42 8 40 8 36 V24 C8 20 10 18 14 18 Z" />
+        <path class="pi-mint-s" d="M17 30 C19 26 23 26 25 30 C27 34 31 34 33 30 C35 26 39 26 41 30 C39 34 35 34 33 30 C31 26 27 26 25 30 C23 34 19 34 17 30 Z" />
+        <path class="pi-sun pi-anim-twinkle" d="M52 10 L54 16 L60 18 L54 20 L52 26 L50 20 L44 18 L50 16 Z" />
+      </g>
+    )
+  }
+  {
+    kind === "transfer" && (
+      <g>
+        <rect class="pi-paper pi-s" x="12" y="12" width="28" height="36" rx="5" />
+        <path class="pi-s pi-thin" d="M12 24 H40 M12 33 H40 M24 12 V48" />
+        <rect class="pi-mint" x="13.5" y="13.5" width="9" height="9" rx="2" />
+        <g class="pi-anim-up">
+          <circle class="pi-sky pi-s" cx="47" cy="26" r="10" />
+          <path class="pi-white-s" d="M47 31 V21 M43 25 L47 21 L51 25" />
+        </g>
+        <g class="pi-anim-down">
+          <circle class="pi-sun pi-s" cx="47" cy="46" r="10" />
+          <path class="pi-ink-s" d="M47 41 V51 M43 47 L47 51 L51 47" />
+        </g>
+      </g>
+    )
+  }
+  {
+    kind === "goals" && (
+      <g>
+        <rect class="pi-paper pi-s" x="10" y="14" width="44" height="36" rx="6" />
+        <rect class="pi-line" x="17" y="36" width="5" height="8" rx="1.5" />
+        <rect class="pi-mint-soft pi-anim-bar" x="25" y="31" width="5" height="13" rx="1.5" />
+        <rect class="pi-mint pi-anim-bar pi-d1" x="33" y="27" width="5" height="17" rx="1.5" />
+        <rect class="pi-mint pi-anim-bar pi-d2" x="41" y="22" width="5" height="22" rx="1.5" />
+        <path class="pi-ink-s" d="M17 22 H30" />
+        <path class="pi-sun pi-s pi-thin pi-anim-flag" d="M46 6 V20 M46 7 H56 L53 10.5 L56 14 H46" />
+      </g>
+    )
+  }
+  {
+    kind === "pantry" && (
+      <g>
+        <rect class="pi-paper pi-s" x="12" y="20" width="28" height="32" rx="7" />
+        <rect class="pi-mint pi-s" x="14" y="13" width="24" height="9" rx="3" />
+        <path class="pi-sun-soft" d="M14.5 38 H37.5 V44 C37.5 47 35.5 49.5 32.5 49.5 H19.5 C16.5 49.5 14.5 47 14.5 44 Z" />
+        <g class="pi-anim-clock">
+          <circle class="pi-sky pi-s" cx="45" cy="40" r="12" />
+          <path class="pi-white-s" d="M45 33 V40 L50 43" />
+        </g>
+      </g>
+    )
+  }
+  {
+    kind === "streak" && (
+      <g>
+        <path class="pi-flame pi-s pi-anim-flame" d="M32 8 C37 17 47 22 47 35 C47 45 40 52 32 52 C24 52 17 45 17 35 C17 27 22 22 25 17 C26 22 28 25 31 26 C29 19 29 13 32 8 Z" />
+        <path class="pi-sun" d="M32 30 C35 36 40 38 40 43 C40 48 36 50 32 50 C28 50 24 48 24 43 C24 39 27 37 29 34 C30 37 31 38 33 38 C32 35 31 33 32 30 Z" />
+        <path class="pi-sky pi-s pi-thin" d="M48 34 C51 35.5 54 36 56 36 V43 C56 48 52.5 51 48 52.5 C43.5 51 40 48 40 43 V36 C42 36 45 35.5 48 34 Z" />
+        <path class="pi-white-s pi-thin" d="M44.5 43 L47 45.5 L51.5 41" />
+      </g>
+    )
+  }
+  {
+    kind === "ai" && (
+      <g>
+        <rect class="pi-paper pi-s" x="8" y="14" width="30" height="22" rx="4" />
+        <path class="pi-s" d="M17 42 H29 M23 36 V42" />
+        <path class="pi-mint-s pi-thin" d="M14 22 H26 M14 28 H22" />
+        <path class="pi-dash" d="M38 25 C46 25 44 42 50 42" />
+        <circle class="pi-mint pi-s pi-anim-pulse" cx="50" cy="42" r="9" />
+        <path class="pi-white-s pi-thin" d="M46 42 L49 45 L54.5 39" />
+        <path class="pi-sun pi-anim-twinkle" d="M50 8 L51.6 12.4 L56 14 L51.6 15.6 L50 20 L48.4 15.6 L44 14 L48.4 12.4 Z" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .pi {
+    --ink: #22396b;
+    --paper: #ffffff;
+    --soft: rgba(251, 191, 36, 0.18);
+    --line: #e2e8f0;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  :global(.dark) .pi,
+  :global(.premium-dark) .pi {
+    --ink: #cfd9ed;
+    --paper: #1c2634;
+    --soft: rgba(251, 191, 36, 0.14);
+    --line: #393f4d;
+  }
+  .pi-soft { fill: var(--soft); }
+  .pi-paper { fill: var(--paper); }
+  .pi-line { fill: var(--line); }
+  .pi-mint { fill: #31b099; }
+  .pi-mint-soft { fill: #a0e3d2; }
+  .pi-sky { fill: #29abe2; }
+  .pi-sun { fill: #fbbf24; }
+  .pi-sun-soft { fill: #fdecc0; }
+  .pi-flame { fill: #f97316; }
+  .pi-s,
+  .pi-white-s,
+  .pi-ink-s,
+  .pi-mint-s {
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pi-s { stroke: var(--ink); }
+  .pi-ink-s { stroke: #22396b; fill: none; }
+  .pi-white-s { stroke: #fff; fill: none; }
+  .pi-mint-s { stroke: #31b099; fill: none; }
+  .pi-thin { stroke-width: 2; }
+  .pi-dash {
+    stroke: #31b099;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 5;
+    animation: pi-dash 1.4s linear infinite;
+  }
+  @keyframes pi-dash {
+    to { stroke-dashoffset: -12; }
+  }
+
+  /* Animaciones al pasar el cursor por la tarjeta (y suaves siempre) */
+  .pi-anim-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pi-twinkle 2.6s ease-in-out infinite;
+  }
+  @keyframes pi-twinkle {
+    50% { transform: scale(0.6) rotate(20deg); opacity: 0.6; }
+  }
+  .pi-anim-up { animation: pi-up 2.4s ease-in-out infinite; }
+  .pi-anim-down { animation: pi-down 2.4s ease-in-out infinite; }
+  @keyframes pi-up { 50% { transform: translateY(-3px); } }
+  @keyframes pi-down { 50% { transform: translateY(3px); } }
+  .pi-anim-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: pi-bar 2.8s ease-in-out infinite;
+  }
+  .pi-d1 { animation-delay: 0.2s; }
+  .pi-d2 { animation-delay: 0.4s; }
+  @keyframes pi-bar { 50% { transform: scaleY(0.75); } }
+  .pi-anim-flag {
+    transform-box: fill-box;
+    transform-origin: left bottom;
+    animation: pi-flag 2s ease-in-out infinite;
+  }
+  @keyframes pi-flag { 50% { transform: skewY(-6deg); } }
+  .pi-anim-clock {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pi-wobble 3s ease-in-out infinite;
+  }
+  @keyframes pi-wobble {
+    0%, 70%, 100% { transform: rotate(0); }
+    80% { transform: rotate(-10deg); }
+    90% { transform: rotate(8deg); }
+  }
+  .pi-anim-flame {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: pi-flame 1.8s ease-in-out infinite;
+  }
+  @keyframes pi-flame { 50% { transform: scaleY(1.05) skewX(-2deg); } }
+  .pi-anim-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pi-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pi-pulse { 50% { transform: scale(1.1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pi * {
+      animation: none !important;
+    }
+  }
+</style>

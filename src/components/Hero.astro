@@ -59,6 +59,34 @@ const heroLayers = [
   <div class="blob bg-accent/40 w-[24rem] h-[24rem] top-20 -right-20 animate-float-slow"></div>
   <div class="blob bg-secondary/20 w-[18rem] h-[18rem] bottom-0 left-1/3 animate-float-slower"></div>
 
+  <!-- Detalles ilustrados (decorativos) -->
+  <div class="hero-doodles" aria-hidden="true">
+    <svg class="hero-doodle hero-doodle--dots" viewBox="0 0 120 80" fill="currentColor">
+      {Array.from({ length: 24 }, (_, i) => (
+        <circle cx={10 + (i % 6) * 20} cy={10 + Math.floor(i / 6) * 20} r="2.5" />
+      ))}
+    </svg>
+
+    <svg class="hero-doodle hero-doodle--coin motion-safe:animate-float-slow" viewBox="0 0 64 64" fill="none">
+      <circle cx="34" cy="34" r="26" fill="#D97706" stroke="#22396B" stroke-width="3" />
+      <circle cx="30" cy="30" r="26" fill="#FBBF24" stroke="#22396B" stroke-width="3" />
+      <circle cx="30" cy="30" r="19" stroke="#22396B" stroke-width="2" opacity="0.5" />
+      <path d="M30 19v22M25 24.5c0-3 10-3.5 10 1.5 0 5-10 3-10 8 0 4.5 10 4 10 1" stroke="#22396B" stroke-width="3" stroke-linecap="round" />
+    </svg>
+
+    <svg class="hero-doodle hero-doodle--spark" viewBox="0 0 48 48">
+      <path d="M24 2 L28.5 19.5 L46 24 L28.5 28.5 L24 46 L19.5 28.5 L2 24 L19.5 19.5 Z" fill="#31B099" />
+    </svg>
+    <svg class="hero-doodle hero-doodle--spark-sm" viewBox="0 0 48 48">
+      <path d="M24 2 L28.5 19.5 L46 24 L28.5 28.5 L24 46 L19.5 28.5 L2 24 L19.5 19.5 Z" fill="#29ABE2" />
+    </svg>
+
+    <svg class="hero-doodle hero-doodle--swoosh" viewBox="0 0 220 120" fill="none">
+      <path d="M6 100 C60 110 90 40 140 52 C178 61 190 30 212 12" stroke="#31B099" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" />
+      <path d="M200 10 L213 11 L211 24" stroke="#31B099" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+
   <div class="hero-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="hero-grid grid md:grid-cols-2 gap-6 md:gap-8 relative min-w-0">
       <!-- Left: Text content -->
@@ -75,8 +103,8 @@ const heroLayers = [
           Tus finanzas, <br class="sm:hidden" /><span class="text-gradient-brand">bajo control.</span>
         </h1>
         <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto md:mx-0 reveal delay-200">
-          Gestiona tu dinero, mantén tu despensa al día y enciende tu racha de
-          buenos hábitos con la ayuda de <span class="font-semibold text-primary-700 dark:text-primary-300">FINNO</span>, tu
+          Gestiona tu dinero, planifica tus pagos fijos y mantén tu despensa
+          al día con la ayuda de <span class="font-semibold text-primary-700 dark:text-primary-300">FINNO</span>, tu
           asistente financiero personal con IA.
         </p>
         <div class="reveal delay-300">
@@ -185,6 +213,101 @@ const heroLayers = [
 
   .hero-copy {
     padding-bottom: 2.5rem;
+  }
+
+  /* ── Detalles ilustrados ───────────────────── */
+  .hero-doodles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-doodle {
+    position: absolute;
+    display: block;
+  }
+  .hero-doodle--dots {
+    width: 6.5rem;
+    left: 1rem;
+    bottom: 22%;
+    color: #31b099;
+    opacity: 0.25;
+  }
+  .hero-doodle--coin {
+    width: 2.75rem;
+    top: 6.5rem;
+    right: 1.25rem;
+    filter: drop-shadow(0 10px 14px rgba(34, 57, 107, 0.25));
+  }
+  .hero-doodle--spark {
+    width: 1.25rem;
+    top: 7rem;
+    left: 1.25rem;
+    animation: hero-twinkle 3s ease-in-out infinite;
+  }
+  .hero-doodle--spark-sm {
+    width: 0.85rem;
+    top: 9.5rem;
+    left: 2.75rem;
+    animation: hero-twinkle 3s ease-in-out 1.4s infinite;
+  }
+  .hero-doodle--swoosh {
+    display: none;
+  }
+  :global(.dark) .hero-doodle--dots {
+    color: #5eead4;
+    opacity: 0.18;
+  }
+  :global(.dark) .hero-doodle--swoosh path {
+    stroke: #5eead4;
+  }
+
+  @keyframes hero-twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(0.6) rotate(45deg); opacity: 0.5; }
+  }
+
+  @media (min-width: 768px) {
+    .hero-doodle--dots {
+      left: 2%;
+      bottom: 8%;
+      width: 8rem;
+    }
+    .hero-doodle--coin {
+      width: 3.75rem;
+      top: 8.5rem;
+      right: auto;
+      left: 50%;
+    }
+    .hero-doodle--spark {
+      width: 1.6rem;
+      top: 7.5rem;
+      left: auto;
+      right: 6%;
+    }
+    .hero-doodle--spark-sm {
+      width: 1rem;
+      top: 11rem;
+      left: auto;
+      right: 3%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-doodle--swoosh {
+      display: block;
+      width: 11rem;
+      left: 40%;
+      bottom: 14%;
+      opacity: 0.7;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-doodle--spark,
+    .hero-doodle--spark-sm {
+      animation: none;
+    }
   }
 
   /* ── Brand lockup ──────────────────────────── */

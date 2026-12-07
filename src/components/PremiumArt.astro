@@ -1,0 +1,184 @@
+---
+/**
+ * Ilustración principal de Premium: la caja de Tu Caja abierta, con monedas
+ * que suben, una estrella y Finno saludando. Versión web del
+ * PremiumPaywallHero de la app.
+ */
+import { Image } from "astro:assets";
+import finnoHead from "../assets/images/MASCOTA HEAD.png";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["pa", className]} aria-hidden="true">
+  <svg class="pa-svg" viewBox="0 0 300 210" fill="none">
+    <ellipse class="pa-blob" cx="150" cy="120" rx="142" ry="78" />
+    <rect class="pa-shelf" x="24" y="186" width="252" height="6" rx="3" />
+    <circle class="pa-rose" cx="14" cy="150" r="4.5" />
+    <circle class="pa-sky" cx="292" cy="160" r="4" />
+
+    <!-- Boca abierta de la caja -->
+    <path class="pa-paper pa-ink" d="M164 132 L178 114 H266 L280 132 Z" />
+
+    <!-- Monedas que suben -->
+    <g class="pa-coin pa-coin--1">
+      <circle class="pa-sun-deep pa-ink" cx="203" cy="117" r="13" />
+      <circle class="pa-sun pa-ink" cx="201" cy="115" r="13" />
+      <text x="201" y="120.5" text-anchor="middle" class="pa-glyph">$</text>
+    </g>
+    <g class="pa-coin pa-coin--2">
+      <circle class="pa-sun-deep pa-ink" cx="243" cy="113" r="11" />
+      <circle class="pa-sun pa-ink" cx="241" cy="111" r="11" />
+      <text x="241" y="115.5" text-anchor="middle" class="pa-glyph pa-glyph--sm">€</text>
+    </g>
+    <g class="pa-coin pa-coin--3">
+      <circle class="pa-sun pa-ink" cx="222" cy="104" r="8" />
+    </g>
+
+    <!-- Tapa -->
+    <g class="pa-lid">
+      <path class="pa-mint pa-ink" d="M280 132 L292 98 L274 92 L266 116 Z" />
+    </g>
+
+    <!-- Cuerpo de la caja -->
+    <rect class="pa-mint pa-ink" x="164" y="132" width="116" height="54" rx="10" />
+    <path class="pa-white-line" d="M164 149 H280" />
+
+    <!-- Estrella -->
+    <path class="pa-star pa-sun pa-ink" d="M222 155 L226.1 163.4 L235.3 164.7 L228.6 171.2 L230.2 180.3 L222 176 L213.8 180.3 L215.4 171.2 L208.7 164.7 L217.9 163.4 Z" />
+
+    <!-- Destellos -->
+    <path class="pa-twinkle pa-sun" d="M30 26 L33 35 L42 38 L33 41 L30 50 L27 41 L18 38 L27 35 Z" />
+    <path class="pa-twinkle pa-twinkle--2 pa-sky" d="M282 28 L284.5 35.5 L292 38 L284.5 40.5 L282 48 L279.5 40.5 L272 38 L279.5 35.5 Z" />
+    <path class="pa-twinkle pa-twinkle--3 pa-mint" d="M160 14 L162 20 L168 22 L162 24 L160 30 L158 24 L152 22 L158 20 Z" />
+  </svg>
+
+  <div class="pa-finno">
+    <Image src={finnoHead} alt="" width={240} class="pa-finno-img" loading="lazy" />
+  </div>
+</div>
+
+<style>
+  .pa {
+    --ink: #22396b;
+    --paper: #ffffff;
+    --blob: #cff1e8;
+    --shelf: #e2e8f0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 300 / 210;
+  }
+  .pa.pa--dark,
+  :global(.dark) .pa {
+    --ink: #cfd9ed;
+    --paper: #1c2634;
+    --blob: rgba(49, 176, 153, 0.22);
+    --shelf: #393f4d;
+  }
+  .pa-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .pa-blob { fill: var(--blob); }
+  .pa-shelf { fill: var(--shelf); }
+  .pa-paper { fill: var(--paper); }
+  .pa-mint { fill: #31b099; }
+  .pa-sun { fill: #fbbf24; }
+  .pa-sun-deep { fill: #d97706; }
+  .pa-sky { fill: #29abe2; }
+  .pa-rose { fill: #fb7185; }
+  .pa-ink {
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .pa-white-line {
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .pa-glyph {
+    font: 800 14px var(--font-display, system-ui), system-ui, sans-serif;
+    fill: #22396b;
+  }
+  .pa-glyph--sm {
+    font-size: 12px;
+  }
+
+  .pa-coin {
+    animation: pa-rise 3s ease-in-out infinite;
+  }
+  .pa-coin--2 { animation-delay: 1s; }
+  .pa-coin--3 { animation-delay: 2s; }
+  @keyframes pa-rise {
+    0% { transform: translateY(14px); opacity: 0; }
+    20% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translateY(-34px); opacity: 0; }
+  }
+  .pa-lid {
+    transform-box: view-box;
+    transform-origin: 274px 130px;
+    animation: pa-tilt 3s ease-in-out infinite;
+  }
+  @keyframes pa-tilt {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(7deg); }
+  }
+  .pa-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pa-pop 3s ease-in-out infinite;
+  }
+  @keyframes pa-pop {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.18) rotate(12deg); }
+  }
+  .pa-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pa-twinkle 2.6s ease-in-out infinite;
+  }
+  .pa-twinkle--2 { animation-delay: 1.2s; }
+  .pa-twinkle--3 { animation-delay: 0.6s; }
+  @keyframes pa-twinkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.6) rotate(25deg); opacity: 0.55; }
+  }
+
+  .pa-finno {
+    position: absolute;
+    left: 6%;
+    bottom: 9%;
+    width: 42%;
+    animation: pa-bob 4s ease-in-out infinite;
+  }
+  .pa-finno-img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 18px rgba(15, 27, 49, 0.25));
+  }
+  @keyframes pa-bob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-8px) rotate(2deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pa-coin,
+    .pa-lid,
+    .pa-star,
+    .pa-twinkle,
+    .pa-finno {
+      animation: none;
+    }
+    .pa-coin {
+      opacity: 1;
+    }
+  }
+</style>

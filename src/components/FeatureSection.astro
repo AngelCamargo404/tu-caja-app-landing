@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
 import PhoneMockup from "./PhoneMockup.astro";
+import Illustration, { type IllustrationName } from "./Illustration.astro";
 
 type HighlightIcon =
   | "shield"
@@ -41,6 +42,8 @@ interface Props {
   secondaryImageAlt?: string;
   /** Tono del acento: "brand" (verde/azul) o "warm" (naranja, para la racha). */
   tone?: "brand" | "warm";
+  /** Ilustración SVG que flota junto a los teléfonos. */
+  illustration?: IllustrationName;
 }
 
 const {
@@ -58,6 +61,7 @@ const {
   secondaryImageSrcDark,
   secondaryImageAlt = "",
   tone = "brand",
+  illustration,
 } = Astro.props;
 
 const hasSecondary = Boolean(secondaryImageSrc);
@@ -223,6 +227,20 @@ const iconPaths: Record<HighlightIcon, string> = {
           size="feature"
           class="relative transition-transform duration-500 group-hover:-translate-y-2"
         />
+        {
+          illustration && (
+            <div
+              class:list={[
+                "feature-illustration",
+                reversed && "feature-illustration--reversed",
+              ]}
+            >
+              <div class="feature-illustration-float">
+                <Illustration name={illustration} />
+              </div>
+            </div>
+          )
+        }
       </div>
     </div>
   </div>
@@ -295,9 +313,47 @@ const iconPaths: Record<HighlightIcon, string> = {
     transform: rotate(-8deg) scale(0.9) translateX(-0.5rem);
   }
 
+  /* ── Ilustración flotante ── */
+  .feature-illustration {
+    position: absolute;
+    z-index: 3;
+    bottom: 1.5rem;
+    left: -2.5rem;
+    width: clamp(7rem, 26vw, 10.5rem);
+    pointer-events: none;
+    filter: drop-shadow(0 14px 22px rgba(34, 57, 107, 0.18));
+  }
+  .feature-illustration--reversed {
+    left: auto;
+    right: -2.5rem;
+  }
+  :global(.dark) .feature-illustration {
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+  }
+  .feature-illustration-float {
+    animation: feature-illustration-float 6s ease-in-out infinite;
+  }
+  @keyframes feature-illustration-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+  @media (max-width: 639px) {
+    .feature-illustration {
+      left: -1rem;
+      bottom: 0.5rem;
+    }
+    .feature-illustration--reversed {
+      left: auto;
+      right: -1rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .feature-duo-back {
       transition: none;
+    }
+    .feature-illustration-float {
+      animation: none;
     }
   }
 </style>

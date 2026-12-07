@@ -1,0 +1,311 @@
+---
+/** Sección Premium del inicio: presenta los beneficios y lleva a /premium. */
+import PremiumArt from "./PremiumArt.astro";
+import PremiumBenefits from "./PremiumBenefits.astro";
+import { freeEssentials, premiumPlans } from "../data/premium";
+---
+
+<section id="premium" class="premium-band relative py-24 overflow-hidden" aria-labelledby="premium-title">
+  <!-- Fondo: brillos dorados y trama de estrellas -->
+  <div class="premium-glow premium-glow--a" aria-hidden="true"></div>
+  <div class="premium-glow premium-glow--b" aria-hidden="true"></div>
+  <svg class="premium-stars" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    {[
+      [20, 30, 5], [80, 150, 3], [140, 60, 4], [210, 20, 3], [260, 170, 5], [330, 40, 4], [380, 120, 3], [110, 110, 2.5], [300, 100, 2.5],
+    ].map(([x, y, r], i) => (
+      <path
+        class="premium-star"
+        style={`animation-delay:${i * 0.45}s`}
+        d={`M${x} ${y - r * 2} L${x + r * 0.5} ${y - r * 0.5} L${x + r * 2} ${y} L${x + r * 0.5} ${y + r * 0.5} L${x} ${y + r * 2} L${x - r * 0.5} ${y + r * 0.5} L${x - r * 2} ${y} L${x - r * 0.5} ${y - r * 0.5} Z`}
+      />
+    ))}
+  </svg>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <p class="premium-eyebrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" /></svg>
+        Tu Caja Premium
+      </p>
+      <h2 id="premium-title" class="section-heading mt-4 text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+        Más poder para <span class="premium-gold-text">tus finanzas</span>
+      </h2>
+      <p class="mt-5 text-lg md:text-xl text-slate-300">
+        Todo lo esencial de Tu Caja es gratis. Premium desbloquea las herramientas
+        para quienes quieren planificar más lejos, automatizar más y preguntarle a
+        Finno sin límites.
+      </p>
+    </header>
+
+    <div class="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 items-start">
+      <!-- Ilustración + lo que sigue gratis -->
+      <div class="premium-art-card reveal-left">
+        <PremiumArt class="pa--dark" />
+        <div class="premium-free">
+          <p class="premium-free-title">Gratis, para siempre</p>
+          <ul class="premium-free-list">
+            {freeEssentials.map((f) => (
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Beneficios -->
+      <div class="min-w-0">
+        <PremiumBenefits tone="band" />
+
+        <div class="premium-plans reveal">
+          {premiumPlans.map((p) => (
+            <div class:list={["premium-plan", p.badge && "premium-plan--featured"]}>
+              {p.badge && <span class="premium-plan-badge">{p.badge}</span>}
+              <p class="premium-plan-name">Premium {p.name}</p>
+              <p class="premium-plan-text">{p.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="premium-ctas reveal">
+          <a href="/premium" class="premium-cta">
+            Ver todo lo que incluye
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+          </a>
+          <p class="premium-note">Se activa dentro de la app · Pagas con App Store o Google Play · Cancela cuando quieras</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .premium-band {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgba(41, 171, 226, 0.22), transparent 60%),
+      radial-gradient(50rem 30rem at 0% 110%, rgba(49, 176, 153, 0.25), transparent 60%),
+      linear-gradient(160deg, #152544 0%, #0f1b31 55%, #08111d 100%);
+    color: #fff;
+  }
+  .premium-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    pointer-events: none;
+  }
+  .premium-glow--a {
+    width: 26rem;
+    height: 26rem;
+    top: 6rem;
+    left: -6rem;
+    background: rgba(251, 191, 36, 0.16);
+    animation: premium-drift 12s ease-in-out infinite;
+  }
+  .premium-glow--b {
+    width: 22rem;
+    height: 22rem;
+    bottom: -4rem;
+    right: 10%;
+    background: rgba(249, 115, 22, 0.12);
+    animation: premium-drift 14s ease-in-out infinite reverse;
+  }
+  @keyframes premium-drift {
+    50% { transform: translate(30px, -20px); }
+  }
+  .premium-stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.35;
+  }
+  .premium-star {
+    fill: #fcd34d;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: premium-twinkle 3.2s ease-in-out infinite;
+  }
+  @keyframes premium-twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.6); }
+    50% { opacity: 0.9; transform: scale(1); }
+  }
+
+  .premium-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #451a03;
+    background: linear-gradient(135deg, #fde68a, #fbbf24 55%, #f59e0b);
+    box-shadow: 0 10px 24px -10px rgba(251, 191, 36, 0.7);
+  }
+  .premium-eyebrow svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+  .premium-gold-text {
+    background: linear-gradient(90deg, #fde68a, #fbbf24, #f59e0b, #fde68a);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+
+  .premium-art-card {
+    position: relative;
+    padding: 1.75rem;
+    border-radius: 2rem;
+    background: rgba(21, 37, 68, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  @media (min-width: 1024px) {
+    .premium-art-card {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+  .premium-free {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .premium-free-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5eead4;
+  }
+  .premium-free-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: rgba(226, 232, 240, 0.85);
+  }
+  .premium-free-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    line-height: 1.4;
+  }
+  .premium-free-list svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.1rem;
+    fill: none;
+    stroke: #31b099;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .premium-plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .premium-plan {
+    position: relative;
+    padding: 1.1rem 1.25rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .premium-plan--featured {
+    border-color: rgba(251, 191, 36, 0.65);
+    background: linear-gradient(160deg, rgba(251, 191, 36, 0.14), rgba(251, 191, 36, 0.03));
+  }
+  .premium-plan-badge {
+    position: absolute;
+    top: -0.7rem;
+    right: 1rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #451a03;
+    background: #fbbf24;
+  }
+  .premium-plan-name {
+    font-weight: 800;
+    color: #fff;
+  }
+  .premium-plan-text {
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: rgba(226, 232, 240, 0.75);
+  }
+
+  .premium-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+  .premium-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 9999px;
+    font-weight: 800;
+    color: #451a03;
+    background: linear-gradient(135deg, #fde68a, #fbbf24 55%, #f59e0b);
+    box-shadow: 0 14px 30px -12px rgba(251, 191, 36, 0.75);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .premium-cta:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 18px 36px -12px rgba(251, 191, 36, 0.9);
+  }
+  .premium-cta:focus-visible {
+    outline: 3px solid #fde68a;
+    outline-offset: 3px;
+  }
+  .premium-cta svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s ease;
+  }
+  .premium-cta:hover svg {
+    transform: translateX(3px);
+  }
+  .premium-note {
+    font-size: 0.85rem;
+    color: rgba(203, 213, 225, 0.7);
+  }
+
+  @media (max-width: 479px) {
+    .premium-plans,
+    .premium-free-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .premium-glow,
+    .premium-star,
+    .premium-gold-text {
+      animation: none;
+    }
+  }
+</style>

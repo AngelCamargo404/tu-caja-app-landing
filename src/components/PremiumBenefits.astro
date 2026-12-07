@@ -1,0 +1,152 @@
+---
+import PremiumIcon from "./PremiumIcon.astro";
+import { premiumBenefits } from "../data/premium";
+
+interface Props {
+  /** "band": sobre la franja oscura del inicio. "page": sobre fondo claro/oscuro normal. */
+  tone?: "band" | "page";
+  /** Muestra la línea Gratis → Premium en cada tarjeta. */
+  showCompare?: boolean;
+}
+const { tone = "page", showCompare = true } = Astro.props;
+---
+
+<ul class:list={["pb-grid", tone === "band" && "pb-grid--band premium-dark"]}>
+  {
+    premiumBenefits.map((b, i) => (
+      <li class:list={["pb-card reveal", `delay-${Math.min(i, 5) * 100}`]}>
+        <span class="pb-icon">
+          <PremiumIcon kind={b.kind} />
+        </span>
+        <div class="pb-body">
+          <h3 class="pb-title">{b.title}</h3>
+          <p class="pb-text">{b.text}</p>
+          {showCompare && (
+            <p class="pb-compare">
+              <span class="pb-free">{b.free ? `Gratis: ${b.free}` : "No incluido en el plan gratis"}</span>
+              <span class="pb-arrow" aria-hidden="true">→</span>
+              <span class="pb-premium">{b.premium}</span>
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .pb-grid {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 640px) {
+    .pb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .pb-card {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 30px -22px rgba(34, 57, 107, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .pb-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(251, 191, 36, 0.6);
+    box-shadow: 0 22px 40px -24px rgba(217, 119, 6, 0.45);
+  }
+  :global(.dark) .pb-card {
+    background: #161e29;
+    border-color: #393f4d;
+  }
+  .pb-icon {
+    flex-shrink: 0;
+    width: 3.5rem;
+    height: 3.5rem;
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .pb-card:hover .pb-icon {
+    transform: scale(1.1) rotate(-4deg);
+  }
+  .pb-body {
+    min-width: 0;
+  }
+  .pb-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #22396b;
+  }
+  :global(.dark) .pb-title {
+    color: #fff;
+  }
+  .pb-text {
+    margin-top: 0.25rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #64748b;
+  }
+  :global(.dark) .pb-text {
+    color: #9ea6b4;
+  }
+  .pb-compare {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .pb-free {
+    color: #94a3b8;
+  }
+  .pb-arrow {
+    color: #d97706;
+  }
+  .pb-premium {
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    color: #92400e;
+    background: #fef3c7;
+  }
+  :global(.dark) .pb-premium {
+    color: #fcd34d;
+    background: rgba(251, 191, 36, 0.14);
+  }
+
+  /* Sobre la franja oscura del inicio */
+  .pb-grid--band .pb-card {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .pb-grid--band .pb-card:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(251, 191, 36, 0.45);
+    box-shadow: 0 22px 40px -24px rgba(251, 191, 36, 0.35);
+  }
+  .pb-grid--band .pb-title {
+    color: #fff;
+  }
+  .pb-grid--band .pb-text {
+    color: rgba(226, 232, 240, 0.78);
+  }
+  .pb-grid--band .pb-free {
+    color: rgba(203, 213, 225, 0.65);
+  }
+  .pb-grid--band .pb-premium {
+    color: #fcd34d;
+    background: rgba(251, 191, 36, 0.14);
+  }
+</style>

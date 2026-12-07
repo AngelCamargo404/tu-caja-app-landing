@@ -1,0 +1,1216 @@
+---
+/**
+ * Estadísticas renovadas: maqueta interactiva de "Gastos por categoría" con la
+ * dona nueva de la app (total al centro, toque para enfocar una categoría,
+ * Categorías/Subcategorías, "Otros" agrupado y menú de período), en claro y
+ * oscuro con la paleta real. Se recorre sola mientras está en pantalla.
+ */
+import Illustration from "./Illustration.astro";
+
+const highlights = [
+  {
+    title: "Toca y enfoca",
+    text: "Elige una categoría y la dona resalta su parte con el monto y el porcentaje al centro.",
+    icon: "M15.04 12.96a3 3 0 11-6.08 0 3 3 0 016.08 0z M12 3v2.25 M12 18.75V21 M21 12h-2.25 M5.25 12H3",
+  },
+  {
+    title: "Subcategorías al instante",
+    text: "Cambia a Subcategorías y ve en qué se fue el dinero dentro de cada una.",
+    icon: "M3.75 6.75h16.5 M7.5 12h12.75 M11.25 17.25h9",
+  },
+  {
+    title: "El período que quieras",
+    text: "Mes, últimos 3 meses, todo el historial o un rango de fechas a tu medida.",
+    icon: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25M3 18.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75M3 11.25h18",
+  },
+  {
+    title: "Lo importante, primero",
+    text: "Las categorías menores se agrupan en «Otros» para que las grandes destaquen.",
+    icon: "M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z",
+  },
+];
+---
+
+<section
+  id="estadisticas"
+  class="relative py-24 overflow-hidden bg-slate-50 dark:bg-dark-900"
+  data-st-root
+>
+  <div class="absolute pointer-events-none blur-3xl opacity-40 rounded-full bg-accent/30 w-96 h-96 -top-24 -right-24"></div>
+  <div class="absolute pointer-events-none blur-3xl opacity-30 rounded-full bg-primary/25 w-[26rem] h-[26rem] -bottom-32 -left-24"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row-reverse items-center gap-14 lg:gap-20 min-w-0">
+    <!-- Texto -->
+    <div class="flex-1 space-y-8 text-center lg:text-left min-w-0 w-full reveal-right">
+      <p class="st-eyebrow">
+        <span class="st-badge">Renovado</span>
+        <span>Estadísticas</span>
+      </p>
+      <h2 class="section-heading !mt-4 text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold text-secondary dark:text-white tracking-tight">
+        Entiende a dónde va <span class="text-gradient-brand">tu dinero</span>
+      </h2>
+      <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0">
+        Rediseñamos tus gastos por categoría: una dona limpia con el total al centro,
+        colores que se distinguen de verdad y todo a un toque. Descubre patrones,
+        detecta fugas y decide con datos, no con corazonadas.
+      </p>
+
+      <!-- Mini leyenda sincronizada con la demo -->
+      <div class="st-live max-w-2xl mx-auto lg:mx-0" aria-live="polite">
+        <span class="st-live-dot" data-st-live-dot></span>
+        <span class="st-live-text" data-st-live>Diciembre 2026 · Total de gastos $1,763.20</span>
+      </div>
+
+      <ul class="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto lg:mx-0">
+        {
+          highlights.map((h) => (
+            <li class="group flex items-start gap-3 rounded-xl p-3 -mx-3 hover:bg-white dark:hover:bg-dark-800 hover:shadow-sm transition-all duration-300 text-left">
+              <span class="flex-shrink-0 inline-flex w-10 h-10 items-center justify-center rounded-xl transition-all duration-300 bg-gradient-to-br from-primary/15 to-accent/15 dark:from-primary/25 dark:to-accent/25 text-primary dark:text-primary-200 group-hover:text-white group-hover:from-primary group-hover:to-accent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={h.icon} />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-semibold text-secondary dark:text-white text-sm">{h.title}</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{h.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Demo interactiva -->
+    <div class="flex-1 w-full max-w-md lg:max-w-xl flex flex-col items-center gap-5 reveal-scale delay-200">
+      <div class="st-controls">
+        <span class="st-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V4.5a1.5 1.5 0 013 0V10m0 0V6a1.5 1.5 0 013 0v7.5a6.5 6.5 0 01-6.5 6.5h-.6a6 6 0 01-4.6-2.15L4.6 14.8a1.6 1.6 0 012.3-2.2L9 14.5V11" /></svg>
+          Pruébala: toca la dona
+        </span>
+        <div class="st-mode" role="group" aria-label="Tema de la vista previa">
+          <button type="button" class="st-mode-btn" data-st-mode="light" aria-pressed="true" title="Modo claro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+            <span class="sr-only">Claro</span>
+          </button>
+          <button type="button" class="st-mode-btn" data-st-mode="dark" aria-pressed="false" title="Modo oscuro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+            <span class="sr-only">Oscuro</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative group st-phone-wrap">
+        <!-- Anillo decorativo que gira detrás del teléfono -->
+        <svg class="st-orbit" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" stroke-width="10" stroke-dasharray="120 24 60 24 40 24 90 24" class="st-orbit-a" />
+          <circle cx="100" cy="100" r="76" stroke-width="2" stroke-dasharray="2 9" class="st-orbit-b" />
+        </svg>
+        <div class="absolute -inset-6 rounded-[3rem] opacity-30 blur-2xl group-hover:opacity-50 transition duration-500 pointer-events-none bg-gradient-to-tr from-primary via-accent to-secondary" aria-hidden="true"></div>
+
+        <div class="phone-frame phone-frame--feature relative">
+          <div class="phone-screen">
+            <div class="st-app" data-st-app role="group" aria-label="Vista previa interactiva de Gastos por categoría">
+              <div class="st-scroll" data-st-scroll>
+                <div class="st-statusbar" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div>
+                <div class="st-top" aria-hidden="true">
+                  <span class="st-hello">Hola, Ana 👋</span>
+                  <span class="st-sync">☁ Sincronizado</span>
+                </div>
+
+                <div class="st-card">
+                  <div class="st-card-head">
+                    <span class="st-card-title">Gastos por categoría</span>
+                    <button type="button" class="st-filter" data-st-filter aria-expanded="false" aria-label="Filtrar período">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" /></svg>
+                      <span data-st-filter-label>Mes</span>
+                      <i aria-hidden="true">⌄</i>
+                    </button>
+                  </div>
+
+                  <div class="st-period" data-st-period>
+                    <span class="st-nav" aria-hidden="true">‹</span>
+                    <b data-st-period-label>Diciembre 2026</b>
+                    <span class="st-nav" aria-hidden="true">›</span>
+                  </div>
+
+                  <div class="st-donut-wrap">
+                    <svg class="st-donut" viewBox="0 0 224 224" data-st-donut aria-hidden="true"></svg>
+                    <button type="button" class="st-center" data-st-center aria-label="Quitar selección">
+                      <small data-st-center-label>Total de gastos</small>
+                      <b data-st-center-amount>$1,763.20</b>
+                      <small data-st-center-sub>Toca una categoría</small>
+                    </button>
+                  </div>
+
+                  <div class="st-seg" role="tablist" aria-label="Agrupar por">
+                    <button type="button" role="tab" class="st-seg-opt" data-st-seg="cat" aria-selected="true">Categorías</button>
+                    <button type="button" role="tab" class="st-seg-opt" data-st-seg="sub" aria-selected="false">Subcategorías</button>
+                  </div>
+
+                  <ul class="st-legend" data-st-legend></ul>
+                </div>
+              </div>
+
+              <!-- Menú de período -->
+              <div class="st-menu" data-st-menu role="menu" aria-label="Período">
+                <p class="st-menu-label">PERÍODO</p>
+                <button type="button" role="menuitemradio" class="st-menu-item" data-st-option="month">Mes <i>✓</i></button>
+                <button type="button" role="menuitemradio" class="st-menu-item" data-st-option="q">Últimos 3 meses <i>✓</i></button>
+                <button type="button" role="menuitemradio" class="st-menu-item" data-st-option="all" disabled>Todo el historial <i>✓</i></button>
+                <span class="st-menu-divider"></span>
+                <span class="st-menu-item st-menu-item--muted">Rango personalizado <i class="st-menu-chevron">›</i></span>
+              </div>
+
+              <nav class="st-tabbar" aria-hidden="true">
+                <span class="is-active"><i>▦</i>Resumen</span>
+                <span><i>☰</i>Transacciones</span>
+                <span><i>◎</i>Metas</span>
+                <span><i>⋯</i>Más</span>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-illustration" aria-hidden="true">
+          <div class="st-illustration-float">
+            <Illustration name="estadisticas" />
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 sm:mt-4 text-sm text-slate-500 dark:text-slate-400 text-center">
+        Datos de ejemplo · cambia de tema con el sol y la luna
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .st-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1d8a76;
+  }
+  :global(.dark) .st-eyebrow {
+    color: #5eead4;
+  }
+  .st-badge {
+    display: inline-flex;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: linear-gradient(135deg, #31b099 0%, #29abe2 100%);
+    box-shadow: 0 6px 16px -6px rgba(49, 176, 153, 0.6);
+  }
+
+  /* Línea "en vivo" que narra lo que hace la demo */
+  .st-live {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.55rem 1rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(49, 176, 153, 0.2);
+    box-shadow: 0 6px 18px -10px rgba(34, 57, 107, 0.35);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #22396b;
+    text-align: left;
+  }
+  :global(.dark) .st-live {
+    background: rgba(22, 30, 41, 0.85);
+    border-color: rgba(49, 176, 153, 0.3);
+    color: #e5e7ea;
+  }
+  @media (max-width: 1023px) {
+    .st-live {
+      margin-inline: auto;
+    }
+  }
+  .st-live-dot {
+    flex-shrink: 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 9999px;
+    background: #31b099;
+    box-shadow: 0 0 0 0 rgba(49, 176, 153, 0.5);
+    animation: st-ping 2s ease-out infinite;
+    transition: background-color 0.4s ease;
+  }
+  @keyframes st-ping {
+    0% { box-shadow: 0 0 0 0 rgba(49, 176, 153, 0.5); }
+    70% { box-shadow: 0 0 0 9px rgba(49, 176, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(49, 176, 153, 0); }
+  }
+  .st-live-text {
+    min-width: 0;
+    transition: opacity 0.25s ease;
+  }
+  .st-live-text.is-swap {
+    opacity: 0;
+  }
+
+  /* Controles */
+  .st-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .st-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.6rem;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1d8a76;
+    background: rgba(49, 176, 153, 0.12);
+  }
+  :global(.dark) .st-hint {
+    color: #5eead4;
+    background: rgba(49, 176, 153, 0.18);
+  }
+  .st-hint svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    animation: st-wiggle 2.4s ease-in-out infinite;
+  }
+  @keyframes st-wiggle {
+    0%, 70%, 100% { transform: none; }
+    80% { transform: translateY(-2px) rotate(-8deg); }
+    90% { transform: translateY(1px) rotate(4deg); }
+  }
+  .st-mode {
+    display: inline-flex;
+    padding: 0.25rem;
+    gap: 0.2rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(49, 176, 153, 0.2);
+    box-shadow: 0 6px 18px -10px rgba(34, 57, 107, 0.35);
+  }
+  :global(.dark) .st-mode {
+    background: rgba(22, 30, 41, 0.85);
+    border-color: rgba(49, 176, 153, 0.3);
+  }
+  .st-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 9999px;
+    color: #64748b;
+    transition: all 0.25s ease;
+  }
+  .st-mode-btn svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .st-mode-btn[aria-pressed="true"] {
+    color: #fff;
+    background: #22396b;
+  }
+  :global(.dark) .st-mode-btn[aria-pressed="true"] {
+    background: #31b099;
+    color: #0f172a;
+  }
+  .st-mode-btn:focus-visible {
+    outline: 2px solid #29abe2;
+    outline-offset: 2px;
+  }
+
+  /* Decoración */
+  .st-orbit {
+    position: absolute;
+    z-index: 0;
+    width: 135%;
+    left: -17.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    animation: st-orbit 40s linear infinite;
+  }
+  .st-orbit-a {
+    stroke: rgba(41, 171, 226, 0.08);
+  }
+  .st-orbit-b {
+    stroke: rgba(49, 176, 153, 0.35);
+  }
+  :global(.dark) .st-orbit-a {
+    stroke: rgba(41, 171, 226, 0.1);
+  }
+  @keyframes st-orbit {
+    to { transform: translateY(-50%) rotate(360deg); }
+  }
+  .st-illustration {
+    position: absolute;
+    z-index: 10;
+    bottom: -3rem;
+    right: -4.75rem;
+    width: clamp(6.5rem, 24vw, 9.5rem);
+    pointer-events: none;
+    filter: drop-shadow(0 14px 22px rgba(34, 57, 107, 0.18));
+  }
+  :global(.dark) .st-illustration {
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+  }
+  .st-illustration-float {
+    animation: st-float 6s ease-in-out infinite;
+  }
+  @keyframes st-float {
+    0%, 100% { transform: translateY(0) rotate(2deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
+  }
+  @media (max-width: 639px) {
+    .st-illustration {
+      right: -1.5rem;
+      bottom: -1.75rem;
+    }
+  }
+
+  /* ══ Maqueta de la app ══ */
+  .st-app {
+    --bg: #ffffff;
+    --card: #f8fafc;
+    --text: #1c2634;
+    --text2: #4a5568;
+    --text3: #718096;
+    --border: #e2e8f0;
+    --primary: #31b099;
+    --btn2: #f7fafc;
+    --inset: #ffffff;
+    --seg: #eef2f6;
+    --seg-on: #ffffff;
+    --c0: #14a085;
+    --c1: #3b6fd8;
+    --c2: #7c5ce0;
+    --c3: #c7801a;
+    --c4: #dc5a48;
+    --c5: #8392a8;
+    --u: calc(100cqw / 390);
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    isolation: isolate;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body), system-ui, sans-serif;
+    text-align: left;
+    line-height: 1.3;
+    overflow: hidden;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+  .st-app[data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --text2: #cbd5e1;
+    --text3: #94a3b8;
+    --border: #334155;
+    --primary: #38c9b0;
+    --btn2: #334155;
+    --inset: rgba(15, 23, 42, 0.55);
+    --seg: rgba(15, 23, 42, 0.55);
+    --seg-on: #334155;
+    --c0: #5ccfb0;
+    --c1: #7aa7ff;
+    --c2: #b79bff;
+    --c3: #f5b95f;
+    --c4: #f2877a;
+    --c5: #64748b;
+  }
+  .st-app :is(div, span, b, small, button, li, ul, nav, p) {
+    transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, opacity 0.35s ease;
+  }
+  .st-app button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: inherit;
+  }
+  .st-app button:focus-visible {
+    outline: 2px solid #29abe2;
+    outline-offset: 2px;
+  }
+  .st-app small {
+    display: block;
+  }
+  .st-app :global(p),
+  .st-app :global(li) {
+    line-height: 1.3;
+  }
+
+  .st-scroll {
+    padding: calc(var(--u) * 14) calc(var(--u) * 14) calc(var(--u) * 120);
+    transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.2, 1) !important;
+  }
+  .st-statusbar {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(var(--u) * 13);
+    font-weight: 700;
+    padding: 0 calc(var(--u) * 10);
+  }
+  .st-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: calc(var(--u) * 14) calc(var(--u) * 4) calc(var(--u) * 14);
+  }
+  .st-hello {
+    font-size: calc(var(--u) * 24);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .st-sync {
+    font-size: calc(var(--u) * 12);
+    font-weight: 600;
+    color: var(--text2);
+    padding: calc(var(--u) * 6) calc(var(--u) * 12);
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+  }
+
+  .st-card {
+    border-radius: calc(var(--u) * 14);
+    background: var(--card);
+    padding: calc(var(--u) * 16);
+  }
+  .st-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: calc(var(--u) * 12);
+  }
+  .st-card-title {
+    font-size: calc(var(--u) * 17);
+    font-weight: 600;
+  }
+  .st-filter {
+    display: inline-flex !important;
+    align-items: center;
+    gap: calc(var(--u) * 6);
+    height: calc(var(--u) * 40);
+    padding: 0 calc(var(--u) * 12) !important;
+    border-radius: calc(var(--u) * 12);
+    border: 1px solid transparent !important;
+    background: var(--btn2) !important;
+    color: var(--primary) !important;
+    font-size: calc(var(--u) * 13) !important;
+    font-weight: 600;
+  }
+  .st-filter svg {
+    width: calc(var(--u) * 16);
+    height: calc(var(--u) * 16);
+  }
+  .st-filter i {
+    font-style: normal;
+  }
+  .st-filter[aria-expanded="true"] {
+    border-color: var(--primary) !important;
+    background: color-mix(in srgb, var(--primary) 14%, transparent) !important;
+  }
+  .st-filter.is-tapped,
+  .st-seg-opt.is-tapped,
+  .st-menu-item.is-tapped {
+    animation: st-tap 0.45s ease;
+  }
+  @keyframes st-tap {
+    40% { transform: scale(0.92); }
+  }
+
+  .st-period {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(var(--u) * 4);
+    border-radius: calc(var(--u) * 14);
+    background: var(--seg);
+    margin-bottom: calc(var(--u) * 16);
+    min-height: calc(var(--u) * 48);
+  }
+  .st-period b {
+    font-size: calc(var(--u) * 15);
+    font-weight: 600;
+  }
+  .st-period b.is-swap {
+    animation: st-swap 0.45s ease;
+  }
+  @keyframes st-swap {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+  .st-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 44);
+    height: calc(var(--u) * 40);
+    font-size: calc(var(--u) * 22);
+    color: var(--text2);
+  }
+  .st-period.is-range {
+    justify-content: center;
+  }
+  .st-period.is-range .st-nav {
+    display: none;
+  }
+
+  /* Dona */
+  .st-donut-wrap {
+    position: relative;
+    width: calc(var(--u) * 224);
+    height: calc(var(--u) * 224);
+    margin: calc(var(--u) * 6) auto calc(var(--u) * 22);
+  }
+  .st-donut {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .st-donut :global(.st-arc) {
+    fill: none;
+    stroke-width: 30;
+    transform-origin: 112px 112px;
+    transition:
+      stroke-dasharray 0.9s cubic-bezier(0.3, 0.8, 0.2, 1),
+      transform 0.9s cubic-bezier(0.3, 0.8, 0.2, 1),
+      stroke-opacity 0.35s ease,
+      stroke-width 0.35s ease,
+      stroke 0.45s ease;
+    cursor: pointer;
+    pointer-events: stroke;
+  }
+  .st-donut :global(.st-arc.is-active) {
+    stroke-width: 34;
+  }
+  .st-donut :global(.st-arc:focus-visible) {
+    outline: none;
+    stroke-width: 36;
+  }
+  .st-center {
+    position: absolute !important;
+    inset: calc(var(--u) * 34);
+    border-radius: 9999px;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--u) * 2);
+    text-align: center !important;
+    padding: 0 calc(var(--u) * 12) !important;
+  }
+  .st-center small {
+    font-size: calc(var(--u) * 12);
+    font-weight: 500;
+    color: var(--text2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .st-center small:last-child {
+    color: var(--text3);
+  }
+  .st-center b {
+    font-size: calc(var(--u) * 24);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-center.is-swap > * {
+    animation: st-swap 0.4s ease both;
+  }
+
+  /* Segmentado */
+  .st-seg {
+    display: flex;
+    gap: calc(var(--u) * 4);
+    padding: calc(var(--u) * 4);
+    border-radius: calc(var(--u) * 12);
+    background: var(--seg);
+    margin-bottom: calc(var(--u) * 14);
+  }
+  .st-seg-opt {
+    flex: 1;
+    height: calc(var(--u) * 36);
+    border-radius: calc(var(--u) * 9);
+    text-align: center !important;
+    font-size: calc(var(--u) * 13) !important;
+    font-weight: 500;
+    color: var(--text3) !important;
+  }
+  .st-seg-opt[aria-selected="true"] {
+    background: var(--seg-on) !important;
+    color: var(--text) !important;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Leyenda */
+  .st-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 6);
+  }
+  .st-legend :global(.st-item) {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    min-height: calc(var(--u) * 56);
+    padding: calc(var(--u) * 10) calc(var(--u) * 12) !important;
+    border-radius: calc(var(--u) * 14);
+    border: 1px solid var(--border) !important;
+    background: var(--inset) !important;
+    animation: st-item-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+  .st-app[data-theme="dark"] .st-legend :global(.st-item) {
+    border-color: transparent !important;
+  }
+  .st-legend :global(.st-item.is-active) {
+    border-color: var(--c) !important;
+    background: color-mix(in srgb, var(--c) 12%, transparent) !important;
+  }
+  .st-legend :global(.st-item.is-dim) {
+    opacity: 0.55;
+  }
+  @keyframes st-item-in {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+  .st-legend :global(.st-row) {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 12);
+  }
+  .st-legend :global(.st-swatch) {
+    width: calc(var(--u) * 10);
+    height: calc(var(--u) * 28);
+    border-radius: calc(var(--u) * 4);
+    background: var(--c);
+    flex-shrink: 0;
+  }
+  .st-legend :global(.st-name) {
+    flex: 1;
+    min-width: 0;
+  }
+  .st-legend :global(.st-item:focus-visible) {
+    outline: 2px solid #29abe2;
+    outline-offset: 2px;
+  }
+  .st-legend :global(.st-name b),
+  .st-legend :global(.st-amt b) {
+    display: block;
+    font-size: calc(var(--u) * 15);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .st-legend :global(.st-amt b) {
+    font-variant-numeric: tabular-nums;
+  }
+  .st-legend :global(.st-name small),
+  .st-legend :global(.st-amt small) {
+    font-size: calc(var(--u) * 12.5);
+    font-weight: 500;
+    color: var(--text3);
+  }
+  .st-legend :global(.st-amt) {
+    text-align: right;
+  }
+  .st-legend :global(.st-subs) {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s ease;
+  }
+  .st-legend :global(.st-subs.is-open) {
+    grid-template-rows: 1fr;
+  }
+  .st-legend :global(.st-subs-inner) {
+    overflow: hidden;
+  }
+  .st-legend :global(.st-subs-list) {
+    margin-top: calc(var(--u) * 6);
+    padding-top: calc(var(--u) * 8);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 6);
+  }
+  .st-legend :global(.st-sub) {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(var(--u) * 13);
+    color: var(--text2);
+  }
+  .st-legend :global(.st-sub b) {
+    font-weight: 700;
+  }
+
+  /* Menú de período */
+  .st-menu {
+    position: absolute;
+    top: calc(var(--u) * 170);
+    right: calc(var(--u) * 26);
+    width: calc(var(--u) * 252);
+    padding: calc(var(--u) * 8);
+    border-radius: calc(var(--u) * 16);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 calc(var(--u) * 16) calc(var(--u) * 40) rgba(15, 23, 42, 0.22);
+    transform-origin: top right;
+    opacity: 0;
+    transform: scale(0.9) translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1) !important;
+    z-index: 5;
+  }
+  .st-menu.is-open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .st-menu-label {
+    margin: calc(var(--u) * 6) calc(var(--u) * 10) calc(var(--u) * 4);
+    font-size: calc(var(--u) * 11);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text3);
+  }
+  .st-menu-item {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: calc(var(--u) * 11) calc(var(--u) * 10) !important;
+    border-radius: calc(var(--u) * 10);
+    font-size: calc(var(--u) * 15) !important;
+    font-weight: 500;
+  }
+  .st-menu-item i {
+    font-style: normal;
+    font-weight: 800;
+    color: var(--primary);
+    opacity: 0;
+  }
+  .st-menu-item[aria-checked="true"] {
+    color: var(--primary) !important;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--primary) 10%, transparent) !important;
+  }
+  .st-menu-item[aria-checked="true"] i {
+    opacity: 1;
+  }
+  .st-menu-item:disabled {
+    cursor: default;
+  }
+  .st-menu-item--muted .st-menu-chevron {
+    opacity: 1;
+    color: var(--text3);
+  }
+  .st-menu-divider {
+    display: block;
+    height: 1px;
+    margin: calc(var(--u) * 6) calc(var(--u) * 4);
+    background: var(--border);
+  }
+
+  /* Barra inferior */
+  .st-tabbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: calc(var(--u) * 10) calc(var(--u) * 8) calc(var(--u) * 26);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 4;
+  }
+  .st-tabbar span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 3);
+    font-size: calc(var(--u) * 11);
+    color: var(--text3);
+  }
+  .st-tabbar i {
+    font-style: normal;
+    font-size: calc(var(--u) * 18);
+    line-height: 1;
+    padding: calc(var(--u) * 4) calc(var(--u) * 14);
+    border-radius: 9999px;
+  }
+  .st-tabbar .is-active {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .st-tabbar .is-active i {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-orbit,
+    .st-illustration-float,
+    .st-live-dot,
+    .st-hint svg {
+      animation: none !important;
+    }
+    .st-donut :global(.st-arc),
+    .st-scroll,
+    .st-legend :global(.st-item) {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  type Sub = { e: string; n: string; v: number };
+  type Cat = { key: string; e: string; n: string; v: number; subs: Sub[]; caption?: string };
+
+  const MONTH: Cat[] = [
+    { key: "ali", e: "🍕", n: "Alimentación", v: 800, subs: [{ e: "🛒", n: "Supermercado", v: 520 }, { e: "🍔", n: "Restaurantes", v: 190 }, { e: "☕", n: "Cafés", v: 90 }] },
+    { key: "viv", e: "🏠", n: "Vivienda", v: 320, subs: [{ e: "🔑", n: "Alquiler", v: 250 }, { e: "🧹", n: "Limpieza", v: 70 }] },
+    { key: "ser", e: "💡", n: "Servicios", v: 210, subs: [{ e: "⚡", n: "Electricidad", v: 85 }, { e: "💧", n: "Agua", v: 50 }, { e: "📱", n: "Telefonía", v: 45 }, { e: "🌐", n: "Internet", v: 30 }] },
+    { key: "tra", e: "🚗", n: "Transporte", v: 165, subs: [{ e: "⛽", n: "Gasolina", v: 120 }, { e: "🚕", n: "Taxi", v: 45 }] },
+    { key: "sal", e: "🩺", n: "Salud", v: 118.2, subs: [{ e: "💊", n: "Farmacia", v: 78.2 }, { e: "👩‍⚕️", n: "Consultas", v: 40 }] },
+    { key: "otr", e: "", n: "Otros", v: 150, caption: "3 categorías menores", subs: [{ e: "🎬", n: "Entretenimiento", v: 70 }, { e: "🎁", n: "Regalos", v: 50 }, { e: "🐶", n: "Mascotas", v: 30 }] },
+  ];
+  // Últimos 3 meses: mismas categorías, otros pesos
+  const QUARTER_FACTORS: Record<string, number> = { ali: 2.888, viv: 3, ser: 3.1226, tra: 3.1048, sal: 2.5254, otr: 2.6807 };
+  const QUARTER: Cat[] = MONTH.map((c) => {
+    const f = QUARTER_FACTORS[c.key];
+    const v = Math.round(c.v * f * 100) / 100;
+    let acc = 0;
+    const subs = c.subs.map((s, i) => {
+      const sv = i === c.subs.length - 1 ? Math.round((v - acc) * 100) / 100 : Math.round(s.v * f * 100) / 100;
+      acc += sv;
+      return { ...s, v: sv };
+    });
+    return { ...c, v, subs };
+  });
+  const PERIODS = {
+    month: { data: MONTH, label: "Diciembre 2026", short: "Mes", range: false },
+    q: { data: QUARTER, label: "Oct – Dic 2026", short: "3 meses", range: true },
+  } as const;
+  type PeriodKey = keyof typeof PERIODS;
+
+  const money = (n: number) =>
+    "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = (n: number) => `${n.toFixed(1)}%`;
+
+  const SIZE = 224;
+  const STROKE = 30;
+  const R = (SIZE - STROKE) / 2;
+  const C = 2 * Math.PI * R;
+  const GAP = 3;
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  function setup(root: HTMLElement) {
+    const app = root.querySelector<HTMLElement>("[data-st-app]")!;
+    const donut = root.querySelector<SVGSVGElement>("[data-st-donut]")!;
+    const legend = root.querySelector<HTMLElement>("[data-st-legend]")!;
+    const center = root.querySelector<HTMLButtonElement>("[data-st-center]")!;
+    const cLabel = root.querySelector<HTMLElement>("[data-st-center-label]")!;
+    const cAmount = root.querySelector<HTMLElement>("[data-st-center-amount]")!;
+    const cSub = root.querySelector<HTMLElement>("[data-st-center-sub]")!;
+    const segBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-st-seg]"));
+    const filter = root.querySelector<HTMLButtonElement>("[data-st-filter]")!;
+    const filterLabel = root.querySelector<HTMLElement>("[data-st-filter-label]")!;
+    const menu = root.querySelector<HTMLElement>("[data-st-menu]")!;
+    const options = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-st-option]"));
+    const period = root.querySelector<HTMLElement>("[data-st-period]")!;
+    const periodLabel = root.querySelector<HTMLElement>("[data-st-period-label]")!;
+    const scroll = root.querySelector<HTMLElement>("[data-st-scroll]")!;
+    const live = root.querySelector<HTMLElement>("[data-st-live]")!;
+    const liveDot = root.querySelector<HTMLElement>("[data-st-live-dot]")!;
+    const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-st-mode]"));
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const state = { period: "month" as PeriodKey, selected: null as string | null, sub: false, menu: false };
+    let arcs: SVGCircleElement[] = [];
+    let shownTotal = 0;
+
+    /* ── Tema ── */
+    let forced: "light" | "dark" | null = null;
+    const applyMode = () => {
+      const mode = forced ?? (document.documentElement.classList.contains("dark") ? "dark" : "light");
+      app.dataset.theme = mode;
+      modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.stMode === mode)));
+    };
+    applyMode();
+    new MutationObserver(applyMode).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    modeBtns.forEach((b) => b.addEventListener("click", () => { forced = b.dataset.stMode as "light" | "dark"; applyMode(); }));
+
+    const data = () => PERIODS[state.period].data;
+    const total = () => data().reduce((s, c) => s + c.v, 0);
+    const colorVar = (i: number) => `var(--c${i})`;
+
+    /* ── Dona ── */
+    const buildArcs = () => {
+      donut.innerHTML = "";
+      arcs = data().map((cat, i) => {
+        const el = document.createElementNS(SVGNS, "circle");
+        el.setAttribute("class", "st-arc");
+        el.setAttribute("cx", "112");
+        el.setAttribute("cy", "112");
+        el.setAttribute("r", String(R));
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "button");
+        el.setAttribute("aria-label", cat.n);
+        el.style.stroke = colorVar(i);
+        el.style.strokeDasharray = `0 ${C}`;
+        el.style.transform = "rotate(-90deg)";
+        el.dataset.key = cat.key;
+        el.addEventListener("click", () => { userAction(); select(cat.key); });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); userAction(); select(cat.key); }
+        });
+        donut.appendChild(el);
+        return el;
+      });
+    };
+
+    const layoutArcs = (fromZero = false) => {
+      const t = total();
+      let offset = 0;
+      data().forEach((cat, i) => {
+        const arcLen = (cat.v / t) * C;
+        const drawLen = Math.max(arcLen - GAP, 1);
+        const startDeg = (offset / C) * 360 - 90 + (GAP / 2 / C) * 360;
+        offset += arcLen;
+        const el = arcs[i];
+        if (fromZero && !reduceMotion) {
+          el.style.transition = "none";
+          el.style.strokeDasharray = `0 ${C}`;
+          el.style.transform = `rotate(${startDeg}deg)`;
+          void el.getBoundingClientRect();
+          el.style.transition = "";
+          el.style.transitionDelay = `${i * 90}ms`;
+        } else {
+          el.style.transitionDelay = "0ms";
+        }
+        el.style.strokeDasharray = `${drawLen} ${C}`;
+        el.style.transform = `rotate(${startDeg}deg)`;
+      });
+    };
+
+    /* ── Número del centro ── */
+    let rafId = 0;
+    const countTo = (target: number) => {
+      cancelAnimationFrame(rafId);
+      if (reduceMotion) { cAmount.textContent = money(target); shownTotal = target; return; }
+      const from = shownTotal;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / 800);
+        const v = from + (target - from) * (1 - Math.pow(1 - p, 3));
+        cAmount.textContent = money(v);
+        shownTotal = v;
+        if (p < 1) rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const setLive = (text: string, color: string) => {
+      if (live.textContent === text) return;
+      live.classList.add("is-swap");
+      setTimeout(() => { live.textContent = text; live.classList.remove("is-swap"); }, 200);
+      liveDot.style.background = color;
+    };
+
+    /* ── Leyenda ── */
+    const buildLegend = () => {
+      const t = total();
+      legend.innerHTML = data()
+        .map((cat, i) => {
+          const subs = cat.subs
+            .slice(0, cat.key === "otr" ? 9 : 4)
+            .map((s) => `<span class="st-sub"><span>${s.e} ${s.n}</span><b>${money(s.v)}</b></span>`)
+            .join("");
+          return `<li><button type="button" class="st-item" data-key="${cat.key}" style="--c:${colorVar(i)};--i:${i}" aria-label="${cat.n}, ${money(cat.v)}, ${pct((cat.v / t) * 100)} del total">
+            <span class="st-row">
+              <span class="st-swatch"></span>
+              <span class="st-name"><b>${cat.e ? cat.e + " " : ""}${cat.n}</b>${cat.caption ? `<small>${cat.caption}</small>` : ""}</span>
+              <span class="st-amt"><b>${money(cat.v)}</b><small>${pct((cat.v / t) * 100)}</small></span>
+            </span>
+            <span class="st-subs"><span class="st-subs-inner"><span class="st-subs-list">${subs}</span></span></span>
+          </button></li>`;
+        })
+        .join("");
+      legend.querySelectorAll<HTMLButtonElement>(".st-item").forEach((b) =>
+        b.addEventListener("click", () => { userAction(); select(b.dataset.key!); }),
+      );
+    };
+
+    /* ── Render de estado ── */
+    const render = () => {
+      const t = total();
+      const cats = data();
+      const sel = cats.find((c) => c.key === state.selected) || null;
+      const selIndex = sel ? cats.indexOf(sel) : -1;
+
+      arcs.forEach((el) => {
+        const active = el.dataset.key === state.selected;
+        el.classList.toggle("is-active", active);
+        el.style.strokeOpacity = state.selected && !active ? "0.22" : "1";
+      });
+
+      center.classList.remove("is-swap");
+      void center.offsetWidth;
+      center.classList.add("is-swap");
+      cLabel.textContent = sel ? sel.n : "Total de gastos";
+      countTo(sel ? sel.v : t);
+      cSub.textContent = sel ? `${pct((sel.v / t) * 100)} del total` : "Toca una categoría";
+      cSub.style.color = sel ? colorVar(selIndex) : "";
+      center.setAttribute("aria-label", sel ? "Quitar selección y ver el total" : `Total de gastos ${money(t)}`);
+
+      legend.querySelectorAll<HTMLElement>(".st-item").forEach((li) => {
+        const active = li.dataset.key === state.selected;
+        li.classList.toggle("is-active", active);
+        li.classList.toggle("is-dim", !!state.selected && !active);
+        li.setAttribute("aria-pressed", String(active));
+        const showDetail = state.sub ? li.dataset.key !== "otr" || active : li.dataset.key === "otr" && active;
+        li.querySelector(".st-subs")!.classList.toggle("is-open", showDetail);
+      });
+
+      segBtns.forEach((b) => b.setAttribute("aria-selected", String((b.dataset.stSeg === "sub") === state.sub)));
+      filter.setAttribute("aria-expanded", String(state.menu));
+      menu.classList.toggle("is-open", state.menu);
+      options.forEach((o) => o.setAttribute("aria-checked", String(o.dataset.stOption === state.period)));
+
+      const p = PERIODS[state.period];
+      setLive(
+        sel ? `${p.label} · ${sel.n} ${money(sel.v)} (${pct((sel.v / t) * 100)})` : `${p.label} · Total de gastos ${money(t)}`,
+        sel ? getComputedStyle(app).getPropertyValue(`--c${selIndex}`).trim() || "#31b099" : "#31b099",
+      );
+    };
+
+    const select = (key: string | null) => {
+      state.selected = state.selected === key ? null : key;
+      render();
+    };
+
+    const setPeriod = (key: PeriodKey) => {
+      if (state.period === key) { state.menu = false; render(); return; }
+      state.period = key;
+      state.selected = null;
+      state.menu = false;
+      const p = PERIODS[key];
+      filterLabel.textContent = p.short;
+      periodLabel.textContent = p.label;
+      periodLabel.classList.remove("is-swap");
+      void periodLabel.offsetWidth;
+      periodLabel.classList.add("is-swap");
+      period.classList.toggle("is-range", p.range);
+      arcs.forEach((el, i) => (el.setAttribute("aria-label", data()[i].n)));
+      layoutArcs();
+      buildLegend();
+      render();
+    };
+
+    const setScroll = (pt: number) => {
+      scroll.style.transform = pt ? `translateY(calc(var(--u) * ${-pt}))` : "";
+    };
+
+    /* ── Interacción del usuario ── */
+    center.addEventListener("click", () => { userAction(); state.selected = null; render(); });
+    segBtns.forEach((b) => b.addEventListener("click", () => {
+      userAction();
+      state.sub = b.dataset.stSeg === "sub";
+      setScroll(state.sub ? 300 : 0);
+      render();
+    }));
+    filter.addEventListener("click", () => { userAction(); state.menu = !state.menu; render(); });
+    options.forEach((o) => o.addEventListener("click", () => { userAction(); setPeriod(o.dataset.stOption as PeriodKey); }));
+    app.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.menu) { state.menu = false; render(); filter.focus(); }
+    });
+
+    /* ── Recorrido automático ── */
+    let timers: number[] = [];
+    let autoplay = !reduceMotion;
+    let visible = false;
+    let resumeTimer = 0;
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const tap = (el: Element) => { el.classList.remove("is-tapped"); void (el as HTMLElement).offsetWidth; el.classList.add("is-tapped"); };
+
+    function userAction() {
+      clearTimers();
+      autoplay = false;
+      clearTimeout(resumeTimer);
+      if (!reduceMotion) {
+        resumeTimer = window.setTimeout(() => { autoplay = true; if (visible) run(); }, 15000);
+      }
+    }
+
+    const run = () => {
+      clearTimers();
+      if (!autoplay || !visible) return;
+      const seq: [number, () => void][] = [
+        [2200, () => select("ali")],
+        [4200, () => { state.selected = null; select("viv"); }],
+        [6200, () => { state.selected = null; select("otr"); }],
+        [8400, () => { state.selected = null; render(); }],
+        [9400, () => { tap(segBtns[1]); state.sub = true; setScroll(300); render(); }],
+        [13200, () => { tap(segBtns[0]); state.sub = false; setScroll(0); render(); }],
+        [14600, () => { tap(filter); state.menu = true; render(); }],
+        [15800, () => { tap(options[1]); setPeriod("q"); }],
+        [18400, () => select("ser")],
+        [20400, () => { tap(filter); state.selected = null; state.menu = true; render(); }],
+        [21600, () => { tap(options[0]); setPeriod("month"); }],
+      ];
+      seq.forEach(([ms, fn]) => later(fn, ms));
+      later(run, 23500);
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      const was = visible;
+      visible = entry.isIntersecting;
+      if (visible && !was) {
+        layoutArcs(true);
+        render();
+        run();
+      }
+      if (!visible) clearTimers();
+    }, { threshold: 0.35 });
+
+    buildArcs();
+    buildLegend();
+    if (reduceMotion) layoutArcs();
+    render();
+    io.observe(root.querySelector(".st-phone-wrap") ?? root);
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-st-root]").forEach(setup);
+</script>

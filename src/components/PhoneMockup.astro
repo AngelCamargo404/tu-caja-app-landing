@@ -95,7 +95,6 @@ const imageSizes =
       </>
     ) : (
       <>
-        <div class="phone-notch" aria-hidden="true" />
         <div class="phone-screen">
           {hasThemeSwap ? (
             <>
@@ -175,18 +174,6 @@ const imageSizes =
     background: #10161e;
   }
 
-  .phone-notch {
-    position: absolute;
-    top: 0.55rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 38%;
-    height: 1.1rem;
-    background: #0a0e13;
-    border-bottom-left-radius: 0.9rem;
-    border-bottom-right-radius: 0.9rem;
-    z-index: 2;
-  }
 
   .phone-frame-android {
     border-radius: 1.75rem;

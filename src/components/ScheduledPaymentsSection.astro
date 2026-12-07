@@ -1,0 +1,1843 @@
+---
+/**
+ * Novedad: Pagos planificados.
+ * La maqueta del teléfono reproduce en HTML las pantallas renovadas de la app
+ * (resumen del mes, crear paso a paso y editar por secciones) con los colores
+ * reales del tema claro y oscuro. Se recorre sola mientras está en pantalla y
+ * se puede controlar con las pestañas y los pasos.
+ */
+import Illustration from "./Illustration.astro";
+
+const steps = [
+  { n: 1, name: "Tipo y nombre", text: "Gasto o ingreso, nombre y categoría con buscador." },
+  { n: 2, name: "Icono", text: "Un emoji para reconocerlo de un vistazo." },
+  { n: 3, name: "Cuenta y monto", text: "La cuenta define la moneda; en bolívares eliges tasa BCV o euro." },
+  { n: 4, name: "Fecha y repetición", text: "Cuándo se ejecuta, cada cuánto y si lo confirmas tú." },
+];
+
+const highlights = [
+  {
+    title: "Buscador de categorías",
+    text: "Escribe «inter» y aparece Servicios · Internet, con o sin tildes.",
+    icon: "M21 21l-4.35-4.35 M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z",
+  },
+  {
+    title: "Tasa BCV o euro",
+    text: "En cuentas en bolívares eliges cómo se factura cada pago.",
+    icon: "M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5",
+  },
+  {
+    title: "Editar por secciones",
+    text: "Cambia solo lo que necesitas: nombre, cuenta, categoría o fecha.",
+    icon: "M16.86 4.49l2.65 2.65M4.5 19.5l3.75-.83 10.6-10.6a1.87 1.87 0 00-2.65-2.65L5.6 16.03 4.5 19.5z",
+  },
+  {
+    title: "Vista por quincena",
+    text: "Divide el mes en dos y filtra lo que toca pagar en cada una.",
+    icon: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25M3 18.75A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75M3 11.25h18M12 11.25V21",
+  },
+];
+
+const occurrences = [
+  { emoji: "💼", color: "#10B981", name: "Salario", sub: "Sueldo • Cuenta nómina", amount: "+$900,00", date: "Cobrado 1 Dic", kind: "in", done: true },
+  { emoji: "🎬", color: "#E11D48", name: "Netflix", sub: "Suscripciones • Tarjeta", amount: "-$7,99", date: "Vencido 2 Dic", kind: "out", overdue: true },
+  { emoji: "🏠", color: "#6366F1", name: "Alquiler", sub: "Vivienda • Cuenta corriente", amount: "-$250,00", date: "5 Dic", kind: "out" },
+  { emoji: "🌐", color: "#0EA5E9", name: "Internet", sub: "Servicios • Cuenta corriente", amount: "-$30,00", date: "12 Dic", kind: "out", isNew: true },
+  { emoji: "🧾", color: "#F59E0B", name: "Cliente mensual", sub: "Freelance • Cuenta USD", amount: "+$400,00", date: "15 Dic", kind: "in" },
+];
+
+const emojis = ["📅", "🏠", "💡", "🌐", "📱", "🎬", "🚗", "🏋️", "🎓", "🩺", "🛒", "🐶", "☕", "💳", "🎁"];
+---
+
+<section
+  id="pagos-planificados"
+  class="relative py-24 overflow-hidden bg-slate-50 dark:bg-dark-900"
+  data-sp-root
+>
+  <div class="absolute pointer-events-none blur-3xl opacity-40 rounded-full bg-primary/30 w-[28rem] h-[28rem] -top-32 -left-32"></div>
+  <div class="absolute pointer-events-none blur-3xl opacity-30 rounded-full bg-accent/30 w-96 h-96 -bottom-24 right-0"></div>
+
+  <!-- Trama decorativa de calendario -->
+  <svg class="sp-bg-grid" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+    {Array.from({ length: 20 }, (_, i) => (
+      <rect
+        x={4 + (i % 5) * 32}
+        y={4 + Math.floor(i / 5) * 29}
+        width="22"
+        height="20"
+        rx="6"
+        class:list={["sp-bg-cell", i === 7 && "sp-bg-cell--on", i === 13 && "sp-bg-cell--alt"]}
+      />
+    ))}
+  </svg>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row-reverse items-center gap-14 lg:gap-20 min-w-0">
+    <!-- Texto -->
+    <div class="flex-1 space-y-8 text-center lg:text-left min-w-0 w-full reveal-right">
+      <p class="sp-eyebrow">
+        <span class="sp-new-badge">Renovado</span>
+        <span>Pagos planificados</span>
+      </p>
+      <h2 class="section-heading !mt-4 text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold text-secondary dark:text-white tracking-tight">
+        Tus pagos fijos, <span class="text-gradient-brand">en piloto automático</span>
+      </h2>
+      <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0">
+        Alquiler, servicios, suscripciones o tu salario: prográmalos una vez y Tu Caja
+        los registra en su fecha o te avisa para que los confirmes. Rediseñamos la
+        pantalla en modo claro y oscuro, y crear o editar un pago ahora toma segundos.
+      </p>
+
+      <!-- Pasos del asistente -->
+      <div class="max-w-2xl mx-auto lg:mx-0 text-left">
+        <p class="sp-steps-title">Crear un pago, paso a paso</p>
+        <ol class="sp-steps" data-sp-steps>
+          <span class="sp-steps-line" aria-hidden="true"><span class="sp-steps-line-fill"></span></span>
+          {
+            steps.map((s) => (
+              <li>
+                <button type="button" class="sp-step" data-sp-step={s.n} aria-label={`Ver paso ${s.n}: ${s.name}`}>
+                  <span class="sp-step-dot">
+                    <span class="sp-step-num">{s.n}</span>
+                    <svg class="sp-step-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="sp-step-name">{s.name}</span>
+                  <span class="sp-step-text">{s.text}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <ul class="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto lg:mx-0">
+        {
+          highlights.map((h) => (
+            <li class="group flex items-start gap-3 rounded-xl p-3 -mx-3 hover:bg-white dark:hover:bg-dark-800 hover:shadow-sm transition-all duration-300 text-left">
+              <span class="flex-shrink-0 inline-flex w-10 h-10 items-center justify-center rounded-xl transition-all duration-300 bg-gradient-to-br from-primary/15 to-accent/15 dark:from-primary/25 dark:to-accent/25 text-primary dark:text-primary-200 group-hover:text-white group-hover:from-primary group-hover:to-accent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={h.icon} />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="font-semibold text-secondary dark:text-white text-sm">{h.title}</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{h.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Demo interactiva -->
+    <div class="flex-1 w-full max-w-md lg:max-w-xl flex flex-col items-center gap-5 reveal-scale delay-200">
+      <div class="sp-controls">
+        <div class="sp-tabs" role="tablist" aria-label="Pantallas de pagos planificados">
+          <button type="button" role="tab" class="sp-tab" data-sp-tab="resumen" aria-selected="true">Resumen</button>
+          <button type="button" role="tab" class="sp-tab" data-sp-tab="crear" aria-selected="false">Crear</button>
+          <button type="button" role="tab" class="sp-tab" data-sp-tab="editar" aria-selected="false">Editar</button>
+        </div>
+        <div class="sp-mode" role="group" aria-label="Tema de la vista previa">
+          <button type="button" class="sp-mode-btn" data-sp-mode="light" aria-pressed="true" title="Modo claro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+            <span class="sr-only">Claro</span>
+          </button>
+          <button type="button" class="sp-mode-btn" data-sp-mode="dark" aria-pressed="false" title="Modo oscuro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+            <span class="sr-only">Oscuro</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative group sp-phone-wrap">
+        <div class="absolute -inset-6 rounded-[3rem] opacity-30 blur-2xl group-hover:opacity-50 transition duration-500 pointer-events-none bg-gradient-to-tr from-primary via-accent to-secondary" aria-hidden="true"></div>
+
+        <div class="phone-frame phone-frame--feature relative" role="img" aria-label="Vista previa de la pantalla de pagos planificados de Tu Caja App">
+          <div class="phone-screen">
+            <div class="sp-app" data-sp-app aria-hidden="true">
+              <!-- ───────── Resumen ───────── -->
+              <div class="sp-screen is-active" data-sp-screen="resumen">
+                <div class="sp-statusbar"><span>9:41</span><span class="sp-status-icons">●●● ▮</span></div>
+                <div class="sp-header">
+                  <span class="sp-header-title">Pagos programados</span>
+                  <span class="sp-header-avatar">CJ</span>
+                </div>
+
+                <div class="sp-card">
+                  <div class="sp-strip">
+                    <div class="sp-strip-row" data-sp-strip>
+                      <div class="sp-strip-side"><b>‹ Nov</b><small>+$642,50</small></div>
+                      <div class="sp-strip-center"><b>Diciembre</b><small>Mes actual · pendiente</small></div>
+                      <div class="sp-strip-side"><b>Ene ›</b><small>+$762,01</small></div>
+                    </div>
+                  </div>
+                  <div class="sp-hero">
+                    <div class="sp-hero-row"><span class="sp-muted">▲ Entra</span><b class="sp-in">$1.300,00</b></div>
+                    <div class="sp-hero-row"><span class="sp-muted">▼ Sale</span><b class="sp-out">-$537,99</b></div>
+                    <div class="sp-divider"></div>
+                    <div class="sp-hero-row">
+                      <span class="sp-net-label">Te quedan</span>
+                      <b class="sp-net" data-sp-roll="762.01">$762,01</b>
+                    </div>
+
+                    <div class="sp-qbox" data-sp-qbox>
+                      <div class="sp-qbox-inner">
+                        <div class="sp-qrow is-selected">
+                          <span class="sp-qcheck">✓</span>
+                          <span class="sp-qinfo"><b>1ª quincena</b><small>1 – 15 dic</small></span>
+                          <span class="sp-qright"><b>$287,99</b><small>1 vencido</small></span>
+                        </div>
+                        <div class="sp-qrow">
+                          <span class="sp-qcheck"></span>
+                          <span class="sp-qinfo"><b>2ª quincena</b><small>16 – 31 dic</small></span>
+                          <span class="sp-qright"><b>$250,00</b><small>2 pendientes</small></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="sp-hero-footer">
+                      <span class="sp-money-btn">⇄ Ver en USD <i>⌄</i></span>
+                      <span class="sp-qtoggle" data-sp-qtoggle>Por quincena <i>⌄</i></span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="sp-list-label">Diciembre</p>
+                <ul class="sp-list">
+                  {
+                    occurrences.map((o, i) => (
+                      <li
+                        class:list={["sp-item", o.done && "is-done", o.isNew && "is-new"]}
+                        style={`--i:${i}`}
+                        data-sp-new={o.isNew ? "" : undefined}
+                      >
+                        <span class="sp-item-icon" style={`background:${o.color}`}>{o.emoji}</span>
+                        <span class="sp-item-info"><b>{o.name}</b><small>{o.sub}</small></span>
+                        <span class="sp-item-right">
+                          <b class={o.kind === "in" ? "sp-success" : "sp-danger"}>{o.amount}</b>
+                          <small class:list={[o.overdue && "sp-warn"]}>{o.date}</small>
+                        </span>
+                      </li>
+                    ))
+                  }
+                </ul>
+                <span class="sp-fab">+</span>
+                <div class="sp-toast" data-sp-toast>✓ Pago creado</div>
+              </div>
+
+              <!-- ───────── Crear paso a paso ───────── -->
+              <div class="sp-screen" data-sp-screen="crear">
+                <div class="sp-statusbar"><span>9:41</span><span class="sp-status-icons">●●● ▮</span></div>
+                <div class="sp-nav">
+                  <span class="sp-back">‹</span>
+                  <span class="sp-nav-title">Nuevo pago planificado</span>
+                </div>
+                <div class="sp-progress">
+                  <div class="sp-progress-meta"><span data-sp-step-label>Paso 1 de 4</span><b data-sp-step-name>Tipo y nombre</b></div>
+                  <div class="sp-progress-track"><span class="sp-progress-fill" data-sp-progress></span></div>
+                </div>
+
+                <div class="sp-wizard">
+                  <!-- Paso 1 -->
+                  <div class="sp-pane is-active" data-sp-pane="1">
+                    <h4>¿Qué vas a programar?</h4>
+                    <p class="sp-muted">Dale un nombre y dinos si es un gasto o un ingreso.</p>
+                    <div class="sp-type-grid">
+                      <div class="sp-type is-selected"><span class="sp-type-icon sp-type-icon--out">↓</span><b>Gasto</b><small>Sale dinero</small></div>
+                      <div class="sp-type"><span class="sp-type-icon sp-type-icon--in">↑</span><b>Ingreso</b><small>Entra dinero</small></div>
+                    </div>
+                    <label class="sp-label">Nombre</label>
+                    <div class="sp-input is-focus"><span data-sp-type="Internet"></span><i class="sp-caret"></i></div>
+                    <label class="sp-label">Categoría</label>
+                    <div class="sp-input sp-search">🔍 <span data-sp-type="inter" data-sp-type-delay="900"></span></div>
+                    <div class="sp-results" data-sp-results>
+                      <div class="sp-result is-selected"><span>📡</span><b>Servicios · Internet</b><i>✓</i></div>
+                      <div class="sp-result"><span>📱</span><b>Servicios · Telefonía</b></div>
+                    </div>
+                  </div>
+
+                  <!-- Paso 2 -->
+                  <div class="sp-pane" data-sp-pane="2">
+                    <h4>Elige un icono</h4>
+                    <p class="sp-muted">Así lo reconoces rápido en tu lista de pagos.</p>
+                    <div class="sp-preview">
+                      <span class="sp-item-icon" style="background:#0EA5E9">🌐</span>
+                      <span class="sp-item-info"><b>Internet</b><small>Gasto · Servicios</small></span>
+                    </div>
+                    <div class="sp-emoji-grid">
+                      {emojis.map((e) => <span class:list={["sp-emoji", e === "🌐" && "is-selected"]}>{e}</span>)}
+                    </div>
+                  </div>
+
+                  <!-- Paso 3 -->
+                  <div class="sp-pane" data-sp-pane="3">
+                    <h4>¿De qué cuenta y cuánto?</h4>
+                    <p class="sp-muted">El pago saldrá de esta cuenta en cada fecha.</p>
+                    <label class="sp-label">Cuenta</label>
+                    <div class="sp-account">
+                      <span class="sp-bank">🏦</span>
+                      <span class="sp-item-info"><b>Cuenta corriente</b><small>Bolívares · Bs.</small></span>
+                      <i class="sp-muted">⌄</i>
+                    </div>
+                    <label class="sp-label">¿A qué tasa se factura?</label>
+                    <div class="sp-type-grid">
+                      <div class="sp-type sp-rate is-selected"><b>Tasa BCV</b><small>Monto en dólares ($)</small></div>
+                      <div class="sp-type sp-rate"><b>Tasa Euro</b><small>Monto en euros (€)</small></div>
+                    </div>
+                    <label class="sp-label">Monto</label>
+                    <div class="sp-amount"><span>$</span><b data-sp-type="30,00"></b></div>
+                    <p class="sp-hint">Se convierte a bolívares con la tasa BCV del día.</p>
+                  </div>
+
+                  <!-- Paso 4 -->
+                  <div class="sp-pane" data-sp-pane="4">
+                    <h4>¿Cuándo se ejecuta?</h4>
+                    <p class="sp-muted">Último paso: fecha y repetición.</p>
+                    <div class="sp-summary-chip">🌐 Internet · Cuenta corriente · $30,00</div>
+                    <label class="sp-label">Fecha de ejecución</label>
+                    <div class="sp-input">📅 12 de diciembre, 2026</div>
+                    <div class="sp-switch-row">
+                      <span class="sp-item-info"><b>Es recurrente</b><small>Se repetirá automáticamente</small></span>
+                      <span class="sp-switch is-on"><i></i></span>
+                    </div>
+                    <label class="sp-label">Frecuencia</label>
+                    <div class="sp-chips">
+                      <span class="sp-chip">Semanal</span><span class="sp-chip">Quincenal</span><span class="sp-chip is-selected">Mensual</span><span class="sp-chip">Anual</span>
+                    </div>
+                    <label class="sp-label">Confirmación</label>
+                    <div class="sp-type-grid">
+                      <div class="sp-type sp-rate is-selected"><b>Automática</b><small>Se registra solo en la fecha</small></div>
+                      <div class="sp-type sp-rate"><b>Manual</b><small>Te avisamos y tú lo confirmas</small></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sp-wizard-actions">
+                  <span class="sp-btn-ghost">Atrás</span>
+                  <span class="sp-btn-primary" data-sp-next>Siguiente</span>
+                </div>
+              </div>
+
+              <!-- ───────── Editar por secciones ───────── -->
+              <div class="sp-screen" data-sp-screen="editar">
+                <div class="sp-statusbar"><span>9:41</span><span class="sp-status-icons">●●● ▮</span></div>
+                <div class="sp-nav">
+                  <span class="sp-back">‹</span>
+                  <span class="sp-nav-title">Ajustes del pago</span>
+                </div>
+                <h4 class="sp-edit-title">¿Qué quieres editar?</h4>
+                <div class="sp-edit-summary">
+                  <span class="sp-item-icon" style="background:#0EA5E9">🌐</span>
+                  <span class="sp-item-info"><b>Internet</b><small>Servicios · Cuenta corriente</small></span>
+                  <span class="sp-item-right"><b class="sp-danger">-$30,00</b><small>Mensual · día 12</small></span>
+                </div>
+                <ul class="sp-sections" data-sp-sections>
+                  <li><span class="sp-sec-icon">✏️</span><span class="sp-item-info"><b>Nombre e icono</b><small>Internet · 🌐</small></span><i>›</i></li>
+                  <li><span class="sp-sec-icon">💳</span><span class="sp-item-info"><b>Cuenta y monto</b><small>Cuenta corriente · $30,00 a tasa BCV</small></span><i>›</i></li>
+                  <li><span class="sp-sec-icon">🏷️</span><span class="sp-item-info"><b>Tipo y categoría</b><small>Gasto · Servicios › Internet</small></span><i>›</i></li>
+                  <li><span class="sp-sec-icon">📅</span><span class="sp-item-info"><b>Fecha y repetición</b><small>Cada mes, día 12 · Automática</small></span><i>›</i></li>
+                </ul>
+                <div class="sp-deactivate">Desactivar pago</div>
+                <p class="sp-hint sp-center-text">Cada sección guarda y vuelve aquí. Cancelar descarta los cambios.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-illustration">
+          <div class="sp-illustration-float">
+            <Illustration name="pagos" />
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 sm:mt-4 text-sm text-slate-500 dark:text-slate-400 text-center">
+        Vista previa interactiva · cambia de pantalla o de tema
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── Textos de la sección ───────────────────── */
+  .sp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1d8a76;
+  }
+  :global(.dark) .sp-eyebrow {
+    color: #5eead4;
+  }
+  .sp-new-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: linear-gradient(135deg, #31b099 0%, #29abe2 100%);
+    box-shadow: 0 6px 16px -6px rgba(49, 176, 153, 0.6);
+  }
+
+  .sp-bg-grid {
+    position: absolute;
+    width: 16rem;
+    top: 3rem;
+    right: 4%;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .sp-bg-cell {
+    fill: none;
+    stroke: rgba(49, 176, 153, 0.22);
+    stroke-width: 1.5;
+  }
+  .sp-bg-cell--on {
+    fill: rgba(49, 176, 153, 0.25);
+    stroke: none;
+    animation: sp-cell-pulse 3.5s ease-in-out infinite;
+  }
+  .sp-bg-cell--alt {
+    fill: rgba(41, 171, 226, 0.22);
+    stroke: none;
+    animation: sp-cell-pulse 3.5s ease-in-out 1.75s infinite;
+  }
+  @keyframes sp-cell-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  @media (max-width: 1023px) {
+    .sp-bg-grid {
+      width: 10rem;
+      top: 1.5rem;
+      right: -2rem;
+      opacity: 0.35;
+    }
+  }
+
+  /* ── Pasos ─────────────────────────────────── */
+  .sp-steps-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.9rem;
+    text-align: center;
+  }
+  @media (min-width: 1024px) {
+    .sp-steps-title {
+      text-align: left;
+    }
+  }
+  .sp-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sp-steps-line {
+    position: absolute;
+    top: 1.05rem;
+    left: 12.5%;
+    right: 12.5%;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.3);
+    overflow: hidden;
+  }
+  .sp-steps-line-fill {
+    display: block;
+    height: 100%;
+    width: var(--sp-line, 0%);
+    background: linear-gradient(90deg, #31b099, #29abe2);
+    transition: width 0.6s ease;
+  }
+  .sp-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0 0.15rem;
+    text-align: center;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .sp-step-dot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 9999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #64748b;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    transition: all 0.35s ease;
+  }
+  :global(.dark) .sp-step-dot {
+    background: #161e29;
+    border-color: #393f4d;
+    color: #9298a4;
+  }
+  .sp-step-check {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: all 0.3s ease;
+  }
+  .sp-step.is-done .sp-step-dot {
+    background: #31b099;
+    border-color: #31b099;
+    color: #fff;
+  }
+  .sp-step.is-done .sp-step-num {
+    opacity: 0;
+  }
+  .sp-step.is-done .sp-step-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .sp-step.is-current .sp-step-dot {
+    border-color: #31b099;
+    color: #1d8a76;
+    box-shadow: 0 0 0 5px rgba(49, 176, 153, 0.18);
+    transform: scale(1.08);
+  }
+  :global(.dark) .sp-step.is-current .sp-step-dot {
+    color: #5eead4;
+  }
+  .sp-step-name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #22396b;
+  }
+  :global(.dark) .sp-step-name {
+    color: #fff;
+  }
+  .sp-step-text {
+    display: none;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+  :global(.dark) .sp-step-text {
+    color: #9298a4;
+  }
+  @media (min-width: 640px) {
+    .sp-step-text {
+      display: block;
+    }
+  }
+  .sp-step:focus-visible .sp-step-dot {
+    outline: 2px solid #29abe2;
+    outline-offset: 3px;
+  }
+
+  /* ── Controles de la demo ─────────────────── */
+  .sp-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sp-tabs,
+  .sp-mode {
+    display: inline-flex;
+    padding: 0.25rem;
+    gap: 0.2rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(49, 176, 153, 0.2);
+    box-shadow: 0 6px 18px -10px rgba(34, 57, 107, 0.35);
+  }
+  :global(.dark) .sp-tabs,
+  :global(.dark) .sp-mode {
+    background: rgba(22, 30, 41, 0.85);
+    border-color: rgba(49, 176, 153, 0.3);
+  }
+  .sp-tab {
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    transition: all 0.25s ease;
+  }
+  :global(.dark) .sp-tab {
+    color: #c9ccd2;
+  }
+  .sp-tab[aria-selected="true"] {
+    color: #fff;
+    background: linear-gradient(135deg, #31b099, #29abe2);
+    box-shadow: 0 6px 14px -6px rgba(49, 176, 153, 0.7);
+  }
+  .sp-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 9999px;
+    color: #64748b;
+    transition: all 0.25s ease;
+  }
+  .sp-mode-btn svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  .sp-mode-btn[aria-pressed="true"] {
+    color: #fff;
+    background: #22396b;
+  }
+  :global(.dark) .sp-mode-btn[aria-pressed="true"] {
+    background: #31b099;
+    color: #0f172a;
+  }
+  .sp-tab:focus-visible,
+  .sp-mode-btn:focus-visible {
+    outline: 2px solid #29abe2;
+    outline-offset: 2px;
+  }
+
+  /* ── Ilustración flotante ─────────────────── */
+  .sp-illustration {
+    position: absolute;
+    z-index: 10;
+    bottom: -2.25rem;
+    left: -3.75rem;
+    width: clamp(6.5rem, 24vw, 9.5rem);
+    pointer-events: none;
+    filter: drop-shadow(0 14px 22px rgba(34, 57, 107, 0.18));
+  }
+  :global(.dark) .sp-illustration {
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.45));
+  }
+  .sp-illustration-float {
+    animation: sp-float 6s ease-in-out infinite;
+  }
+  @keyframes sp-float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+  @media (max-width: 639px) {
+    .sp-illustration {
+      left: -1.5rem;
+      bottom: -1.75rem;
+    }
+  }
+
+  /* ══ Maqueta de la app ══════════════════════ */
+  .sp-app {
+    /* Tema claro de la app (ThemeContext) */
+    --bg: #ffffff;
+    --card: #f8fafc;
+    --text: #1c2634;
+    --text2: #4a5568;
+    --text3: #718096;
+    --border: #e2e8f0;
+    --primary: #31b099;
+    --on-primary: #ffffff;
+    --in: #047857;
+    --out: #b91c1c;
+    --accent: #1f7f6e;
+    --accent-soft: rgba(49, 176, 153, 0.15);
+    --btn: #1f7f6e;
+    --btn-text: #ffffff;
+    --warn: #b45309;
+    --q-bg: #f8fafc;
+    --q-sel: #eef2f6;
+    --success: #10b981;
+    --danger: #ef4444;
+    --danger-soft: #fee2e2;
+
+    --u: calc(100cqw / 390);
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    isolation: isolate;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body), system-ui, sans-serif;
+    transition: background-color 0.45s ease, color 0.45s ease;
+    overflow: hidden;
+  }
+  .sp-app[data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --text2: #cbd5e1;
+    --text3: #94a3b8;
+    --border: #334155;
+    --primary: #38c9b0;
+    --on-primary: #0f172a;
+    --in: #34d399;
+    --out: #f87171;
+    --accent: #38c9b0;
+    --accent-soft: rgba(56, 201, 176, 0.15);
+    --btn: #38c9b0;
+    --btn-text: #0f172a;
+    --warn: #fbbf24;
+    --q-bg: rgba(255, 255, 255, 0.05);
+    --q-sel: rgba(255, 255, 255, 0.1);
+    --success: #34d399;
+    --danger: #f87171;
+    --danger-soft: rgba(127, 29, 29, 0.45);
+  }
+  .sp-app *,
+  .sp-app *::before {
+    transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease;
+  }
+
+  .sp-app b {
+    font-weight: 700;
+  }
+  .sp-app small {
+    display: block;
+    font-size: calc(var(--u) * 12);
+    line-height: 1.3;
+  }
+  .sp-muted {
+    color: var(--text2);
+  }
+  .sp-in { color: var(--in); }
+  .sp-out { color: var(--out); }
+  .sp-success { color: var(--success); }
+  .sp-danger { color: var(--danger); }
+  .sp-warn { color: var(--warn) !important; font-weight: 600; }
+
+  .sp-screen {
+    position: absolute;
+    inset: 0;
+    padding: calc(var(--u) * 14) calc(var(--u) * 18) calc(var(--u) * 20);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 10);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(8%);
+    transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.5s;
+  }
+  .sp-screen.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+  }
+  .sp-screen.is-leaving {
+    transform: translateX(-8%);
+  }
+
+  .sp-statusbar {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(var(--u) * 13);
+    font-weight: 700;
+    padding: 0 calc(var(--u) * 10);
+  }
+  .sp-status-icons {
+    letter-spacing: -0.1em;
+    font-size: calc(var(--u) * 10);
+    opacity: 0.8;
+  }
+
+  /* Encabezado */
+  .sp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: calc(var(--u) * 6);
+  }
+  .sp-header-title {
+    font-size: calc(var(--u) * 24);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sp-header-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 36);
+    height: calc(var(--u) * 36);
+    border-radius: 9999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: calc(var(--u) * 13);
+    font-weight: 800;
+  }
+
+  /* Tarjeta resumen */
+  .sp-card {
+    border-radius: calc(var(--u) * 22);
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .sp-strip {
+    background: var(--primary);
+    color: var(--on-primary);
+    padding: calc(var(--u) * 10) calc(var(--u) * 8);
+    overflow: hidden;
+  }
+  .sp-strip-row {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 4);
+  }
+  .sp-strip-row.is-sliding {
+    animation: sp-strip-slide 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes sp-strip-slide {
+    0% { transform: translateX(18%); opacity: 0; }
+    100% { transform: none; opacity: 1; }
+  }
+  .sp-strip-side {
+    width: calc(var(--u) * 84);
+    min-height: calc(var(--u) * 48);
+    border-radius: calc(var(--u) * 16);
+    background: color-mix(in srgb, var(--on-primary) 16%, transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .sp-strip-side b {
+    font-size: calc(var(--u) * 13);
+    font-weight: 800;
+  }
+  .sp-strip-side small {
+    font-size: calc(var(--u) * 11);
+    font-weight: 600;
+    opacity: 0.9;
+  }
+  .sp-strip-center {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+  .sp-strip-center b {
+    display: block;
+    font-size: calc(var(--u) * 20);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .sp-strip-center small {
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .sp-hero {
+    padding: calc(var(--u) * 16) calc(var(--u) * 18) calc(var(--u) * 16);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 9);
+  }
+  .sp-hero-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: calc(var(--u) * 15);
+  }
+  .sp-hero-row b {
+    font-size: calc(var(--u) * 17);
+    font-variant-numeric: tabular-nums;
+  }
+  .sp-divider {
+    height: 1px;
+    background: var(--border);
+  }
+  .sp-net-label {
+    font-size: calc(var(--u) * 16);
+    font-weight: 700;
+  }
+  .sp-hero-row .sp-net {
+    font-size: calc(var(--u) * 26);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .sp-qbox {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s ease, margin 0.5s ease;
+  }
+  .sp-qbox.is-open {
+    grid-template-rows: 1fr;
+  }
+  .sp-qbox-inner {
+    overflow: hidden;
+    border-radius: calc(var(--u) * 14);
+    background: var(--q-bg);
+  }
+  .sp-qrow {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 10);
+    padding: calc(var(--u) * 8) calc(var(--u) * 12);
+    font-size: calc(var(--u) * 14);
+  }
+  .sp-qrow + .sp-qrow {
+    border-top: 1px solid var(--border);
+  }
+  .sp-qrow.is-selected {
+    background: var(--q-sel);
+  }
+  .sp-qcheck {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: calc(var(--u) * 22);
+    height: calc(var(--u) * 22);
+    border-radius: 9999px;
+    border: 1.5px solid var(--border);
+    font-size: calc(var(--u) * 12);
+    font-weight: 800;
+  }
+  .sp-qrow.is-selected .sp-qcheck {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+  .sp-qinfo {
+    flex: 1;
+    min-width: 0;
+  }
+  .sp-qinfo b,
+  .sp-qright b {
+    font-weight: 600;
+  }
+  .sp-qinfo small,
+  .sp-qright small {
+    color: var(--text2);
+  }
+  .sp-qright {
+    text-align: right;
+  }
+
+  .sp-hero-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--u) * 10);
+  }
+  .sp-money-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * 6);
+    height: calc(var(--u) * 36);
+    padding: 0 calc(var(--u) * 14);
+    border-radius: 9999px;
+    background: var(--btn);
+    color: var(--btn-text);
+    font-size: calc(var(--u) * 13);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .sp-money-btn i,
+  .sp-qtoggle i {
+    font-style: normal;
+    font-size: 0.9em;
+  }
+  .sp-qtoggle {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * 4);
+    color: var(--text2);
+    font-size: calc(var(--u) * 13);
+    font-weight: 600;
+    white-space: nowrap;
+    padding: calc(var(--u) * 4) calc(var(--u) * 6);
+    border-radius: 9999px;
+  }
+  .sp-qtoggle.is-tapped {
+    animation: sp-tap 0.6s ease;
+  }
+  @keyframes sp-tap {
+    0% { background: transparent; }
+    40% { background: var(--accent-soft); transform: scale(0.94); }
+    100% { background: transparent; transform: none; }
+  }
+
+  /* Lista */
+  .sp-list-label {
+    font-size: calc(var(--u) * 17);
+    font-weight: 800;
+    margin-top: calc(var(--u) * 4);
+  }
+  .sp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .sp-item {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 14);
+    padding: calc(var(--u) * 9) calc(var(--u) * 8);
+    margin: 0 calc(var(--u) * -8);
+    border-radius: calc(var(--u) * 14);
+  }
+  .sp-screen.is-active .sp-item {
+    animation: sp-item-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 70ms + 150ms);
+  }
+  @keyframes sp-item-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  .sp-item.is-done {
+    opacity: 0.6;
+  }
+  .sp-screen.is-active .sp-item.is-done {
+    animation-name: sp-item-in-done;
+  }
+  @keyframes sp-item-in-done {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 0.6; transform: none; }
+  }
+  .sp-item.is-flash {
+    animation: sp-flash 1.6s ease both !important;
+  }
+  @keyframes sp-flash {
+    0% { background: transparent; transform: scale(1); }
+    25% { background: var(--accent-soft); transform: scale(1.03); }
+    100% { background: transparent; transform: none; }
+  }
+  .sp-item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: calc(var(--u) * 44);
+    height: calc(var(--u) * 44);
+    border-radius: 9999px;
+    font-size: calc(var(--u) * 21);
+    line-height: 1;
+  }
+  .sp-item-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .sp-item-info b {
+    display: block;
+    font-size: calc(var(--u) * 15);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sp-item-info small {
+    color: var(--text2);
+    font-size: calc(var(--u) * 12.5);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sp-item-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .sp-item-right b {
+    display: block;
+    font-size: calc(var(--u) * 15);
+  }
+  .sp-item-right small {
+    color: var(--text2);
+  }
+
+  .sp-fab {
+    position: absolute;
+    right: calc(var(--u) * 22);
+    bottom: calc(var(--u) * 26);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 56);
+    height: calc(var(--u) * 56);
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: calc(var(--u) * 32);
+    font-weight: 400;
+    box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 18) color-mix(in srgb, var(--primary) 45%, transparent);
+  }
+  .sp-fab.is-tapped {
+    animation: sp-fab-tap 0.5s ease;
+  }
+  @keyframes sp-fab-tap {
+    40% { transform: scale(0.85); }
+    100% { transform: scale(1); }
+  }
+
+  .sp-toast {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--u) * 100);
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    padding: calc(var(--u) * 10) calc(var(--u) * 18);
+    border-radius: 9999px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: calc(var(--u) * 14);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+  }
+  .sp-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* Navegación de pantallas internas */
+  .sp-nav {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 12);
+    margin-top: calc(var(--u) * 6);
+  }
+  .sp-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 36);
+    height: calc(var(--u) * 36);
+    border-radius: 9999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: calc(var(--u) * 22);
+    line-height: 1;
+    padding-bottom: calc(var(--u) * 3);
+  }
+  .sp-nav-title {
+    font-size: calc(var(--u) * 18);
+    font-weight: 800;
+  }
+
+  /* Asistente */
+  .sp-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc(var(--u) * 12.5);
+    color: var(--text2);
+    margin-bottom: calc(var(--u) * 6);
+  }
+  .sp-progress-meta b {
+    color: var(--accent);
+  }
+  .sp-progress-track {
+    height: calc(var(--u) * 6);
+    border-radius: 9999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .sp-progress-fill {
+    display: block;
+    height: 100%;
+    width: 25%;
+    border-radius: inherit;
+    background: var(--primary);
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sp-wizard {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  .sp-pane {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 7);
+    padding-top: calc(var(--u) * 8);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(12%);
+    transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.45s;
+  }
+  .sp-pane.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+  }
+  .sp-pane.is-past {
+    transform: translateX(-12%);
+  }
+  .sp-pane h4,
+  .sp-edit-title {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: calc(var(--u) * 21);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .sp-pane > p {
+    font-size: calc(var(--u) * 13.5);
+    line-height: 1.4;
+    margin: 0 0 calc(var(--u) * 4);
+  }
+  .sp-label {
+    font-size: calc(var(--u) * 12.5);
+    font-weight: 700;
+    color: var(--text2);
+    margin-top: calc(var(--u) * 4);
+  }
+  .sp-type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--u) * 10);
+  }
+  .sp-type {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 2);
+    padding: calc(var(--u) * 11) calc(var(--u) * 12);
+    border-radius: calc(var(--u) * 16);
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-size: calc(var(--u) * 14.5);
+  }
+  .sp-type small {
+    color: var(--text2);
+  }
+  .sp-type.is-selected {
+    border-color: var(--primary);
+    background: var(--accent-soft);
+  }
+  .sp-type-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 28);
+    height: calc(var(--u) * 28);
+    border-radius: 9999px;
+    font-weight: 800;
+    font-size: calc(var(--u) * 15);
+    margin-bottom: calc(var(--u) * 4);
+  }
+  .sp-type-icon--out {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  .sp-type-icon--in {
+    background: var(--accent-soft);
+    color: var(--success);
+  }
+  .sp-rate {
+    padding: calc(var(--u) * 10) calc(var(--u) * 12);
+  }
+
+  .sp-input {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 6);
+    min-height: calc(var(--u) * 44);
+    padding: 0 calc(var(--u) * 14);
+    border-radius: calc(var(--u) * 14);
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    font-size: calc(var(--u) * 15);
+    font-weight: 600;
+  }
+  .sp-input.is-focus {
+    border-color: var(--primary);
+  }
+  .sp-search {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .sp-caret {
+    display: inline-block;
+    width: 1.5px;
+    height: calc(var(--u) * 18);
+    background: var(--primary);
+    margin-left: -2px;
+    animation: sp-caret 1s steps(1) infinite;
+  }
+  @keyframes sp-caret {
+    50% { opacity: 0; }
+  }
+  .sp-results {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 6);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .sp-results.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .sp-result {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 10);
+    padding: calc(var(--u) * 9) calc(var(--u) * 12);
+    border-radius: calc(var(--u) * 12);
+    background: var(--card);
+    font-size: calc(var(--u) * 14);
+  }
+  .sp-result b {
+    flex: 1;
+    font-weight: 600;
+  }
+  .sp-result i {
+    font-style: normal;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .sp-result.is-selected {
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1.5px var(--primary);
+  }
+
+  .sp-preview,
+  .sp-account,
+  .sp-edit-summary {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 12);
+    padding: calc(var(--u) * 12) calc(var(--u) * 14);
+    border-radius: calc(var(--u) * 16);
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .sp-preview .sp-item-icon {
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .sp-pane.is-active .sp-preview .sp-item-icon {
+    animation: sp-pop 0.6s 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  @keyframes sp-pop {
+    0% { transform: scale(0.6); }
+    100% { transform: scale(1); }
+  }
+  .sp-emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: calc(var(--u) * 8);
+    margin-top: calc(var(--u) * 6);
+  }
+  .sp-emoji {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: calc(var(--u) * 14);
+    background: var(--card);
+    font-size: calc(var(--u) * 24);
+  }
+  .sp-emoji.is-selected {
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 2px var(--primary);
+  }
+  .sp-pane.is-active .sp-emoji.is-selected {
+    animation: sp-pick 0.6s 0.6s ease both;
+  }
+  @keyframes sp-pick {
+    0% { box-shadow: inset 0 0 0 0 var(--primary); transform: scale(1); }
+    50% { transform: scale(0.88); }
+    100% { box-shadow: inset 0 0 0 2px var(--primary); transform: scale(1); }
+  }
+
+  .sp-bank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 40);
+    height: calc(var(--u) * 40);
+    border-radius: calc(var(--u) * 12);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: calc(var(--u) * 20);
+  }
+  .sp-account i {
+    font-style: normal;
+  }
+  .sp-amount {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--u) * 6);
+    padding: calc(var(--u) * 8) calc(var(--u) * 14);
+    border-radius: calc(var(--u) * 14);
+    border: 1.5px solid var(--primary);
+    background: var(--card);
+  }
+  .sp-amount span {
+    font-size: calc(var(--u) * 20);
+    font-weight: 700;
+    color: var(--text2);
+  }
+  .sp-amount b {
+    font-size: calc(var(--u) * 30);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    min-height: 1.2em;
+  }
+  .sp-hint {
+    font-size: calc(var(--u) * 12);
+    color: var(--text3);
+    margin: 0;
+  }
+
+  .sp-summary-chip {
+    align-self: flex-start;
+    padding: calc(var(--u) * 6) calc(var(--u) * 12);
+    border-radius: 9999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: calc(var(--u) * 12.5);
+    font-weight: 700;
+  }
+  .sp-switch-row {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 10);
+    margin-top: calc(var(--u) * 2);
+  }
+  .sp-switch {
+    position: relative;
+    width: calc(var(--u) * 46);
+    height: calc(var(--u) * 28);
+    border-radius: 9999px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+  .sp-switch i {
+    position: absolute;
+    top: calc(var(--u) * 3);
+    left: calc(var(--u) * 3);
+    width: calc(var(--u) * 22);
+    height: calc(var(--u) * 22);
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.35s ease;
+  }
+  .sp-pane.is-active .sp-switch.is-on {
+    animation: sp-switch-bg 0.4s 0.5s ease both;
+  }
+  .sp-pane.is-active .sp-switch.is-on i {
+    animation: sp-switch-knob 0.4s 0.5s ease both;
+  }
+  @keyframes sp-switch-bg {
+    to { background: var(--primary); }
+  }
+  @keyframes sp-switch-knob {
+    to { transform: translateX(calc(var(--u) * 18)); }
+  }
+  .sp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--u) * 6);
+  }
+  .sp-chip {
+    padding: calc(var(--u) * 6) calc(var(--u) * 12);
+    border-radius: 9999px;
+    border: 1.5px solid var(--border);
+    font-size: calc(var(--u) * 13);
+    font-weight: 600;
+  }
+  .sp-chip.is-selected {
+    border-color: var(--primary);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .sp-wizard-actions {
+    display: flex;
+    gap: calc(var(--u) * 10);
+    flex-shrink: 0;
+  }
+  .sp-btn-ghost,
+  .sp-btn-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--u) * 50);
+    border-radius: calc(var(--u) * 16);
+    font-size: calc(var(--u) * 15.5);
+    font-weight: 800;
+  }
+  .sp-btn-ghost {
+    border: 1.5px solid var(--border);
+    color: var(--text2);
+  }
+  .sp-btn-primary {
+    flex: 1.6;
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .sp-btn-primary.is-tapped {
+    animation: sp-fab-tap 0.45s ease;
+  }
+
+  /* Editar por secciones */
+  .sp-edit-title {
+    margin-top: calc(var(--u) * 6);
+  }
+  .sp-sections {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-radius: calc(var(--u) * 18);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .sp-sections li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 12);
+    padding: calc(var(--u) * 13) calc(var(--u) * 14);
+    transition: background-color 0.35s ease;
+  }
+  .sp-sections li + li {
+    border-top: 1px solid var(--border);
+  }
+  .sp-sections li i {
+    font-style: normal;
+    font-size: calc(var(--u) * 20);
+    color: var(--text3);
+  }
+  .sp-sections li.is-hover {
+    background: var(--accent-soft);
+  }
+  .sp-sections li.is-hover i {
+    color: var(--accent);
+  }
+  .sp-screen.is-active .sp-sections li {
+    animation: sp-item-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .sp-sections li:nth-child(2) { animation-delay: 80ms !important; }
+  .sp-sections li:nth-child(3) { animation-delay: 160ms !important; }
+  .sp-sections li:nth-child(4) { animation-delay: 240ms !important; }
+  .sp-sec-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 38);
+    height: calc(var(--u) * 38);
+    border-radius: calc(var(--u) * 12);
+    background: var(--card);
+    font-size: calc(var(--u) * 18);
+    flex-shrink: 0;
+  }
+  .sp-deactivate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--u) * 48);
+    border-radius: calc(var(--u) * 16);
+    border: 1.5px solid var(--danger);
+    color: var(--danger);
+    font-size: calc(var(--u) * 15);
+    font-weight: 800;
+    margin-top: calc(var(--u) * 4);
+  }
+  .sp-center-text {
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-illustration-float,
+    .sp-bg-cell--on,
+    .sp-bg-cell--alt,
+    .sp-caret {
+      animation: none !important;
+    }
+    .sp-screen,
+    .sp-pane,
+    .sp-screen.is-active .sp-item,
+    .sp-screen.is-active .sp-sections li {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const fmt = (n: number) =>
+    "$" + n.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const STEP_NAMES = ["Tipo y nombre", "Icono", "Cuenta y monto", "Fecha y repetición"];
+
+  function setup(root: HTMLElement) {
+    const app = root.querySelector<HTMLElement>("[data-sp-app]")!;
+    const screens = Array.from(root.querySelectorAll<HTMLElement>("[data-sp-screen]"));
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-sp-tab]"));
+    const panes = Array.from(root.querySelectorAll<HTMLElement>("[data-sp-pane]"));
+    const stepBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-sp-step]"));
+    const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-sp-mode]"));
+    const stepsList = root.querySelector<HTMLElement>("[data-sp-steps]")!;
+    const progress = root.querySelector<HTMLElement>("[data-sp-progress]")!;
+    const stepLabel = root.querySelector<HTMLElement>("[data-sp-step-label]")!;
+    const stepName = root.querySelector<HTMLElement>("[data-sp-step-name]")!;
+    const nextBtn = root.querySelector<HTMLElement>("[data-sp-next]")!;
+    const qbox = root.querySelector<HTMLElement>("[data-sp-qbox]")!;
+    const qtoggle = root.querySelector<HTMLElement>("[data-sp-qtoggle]")!;
+    const strip = root.querySelector<HTMLElement>("[data-sp-strip]")!;
+    const roll = root.querySelector<HTMLElement>("[data-sp-roll]")!;
+    const toast = root.querySelector<HTMLElement>("[data-sp-toast]")!;
+    const fab = root.querySelector<HTMLElement>(".sp-fab")!;
+    const results = root.querySelector<HTMLElement>("[data-sp-results]")!;
+    const newItem = root.querySelector<HTMLElement>("[data-sp-new]");
+    const sectionRows = Array.from(root.querySelectorAll<HTMLElement>("[data-sp-sections] li"));
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timers: number[] = [];
+    let current = "resumen";
+    let step = 1;
+    let autoplay = !reduceMotion;
+    let visible = false;
+    let resumeTimer = 0;
+
+    const later = (fn: () => void, ms: number) => {
+      timers.push(window.setTimeout(fn, ms));
+    };
+    const clearTimers = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+
+    /* ── Tema de la maqueta ── */
+    let forcedMode: "light" | "dark" | null = null;
+    const applyMode = () => {
+      const siteDark = document.documentElement.classList.contains("dark");
+      const mode = forcedMode ?? (siteDark ? "dark" : "light");
+      app.dataset.theme = mode;
+      modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.spMode === mode)));
+    };
+    applyMode();
+    new MutationObserver(applyMode).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    modeBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        forcedMode = b.dataset.spMode as "light" | "dark";
+        applyMode();
+      }),
+    );
+
+    /* ── Escritura simulada ── */
+    const typeInto = (el: HTMLElement, instant: boolean) => {
+      const text = el.dataset.spType || "";
+      const delay = Number(el.dataset.spTypeDelay || 250);
+      if (instant || reduceMotion) {
+        el.textContent = text;
+        return;
+      }
+      el.textContent = "";
+      [...text].forEach((ch, i) => later(() => (el.textContent += ch), delay + i * 90));
+    };
+
+    /* ── Número que rueda ── */
+    const rollNumber = () => {
+      const target = Number(roll.dataset.spRoll);
+      if (reduceMotion) {
+        roll.textContent = fmt(target);
+        return;
+      }
+      const start = performance.now();
+      const dur = 1100;
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        roll.textContent = fmt(target * eased);
+        if (p < 1 && current === "resumen") requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    /* ── Pasos ── */
+    const setStep = (n: number, instant = false) => {
+      step = n;
+      panes.forEach((p) => {
+        const k = Number(p.dataset.spPane);
+        p.classList.toggle("is-active", k === n);
+        p.classList.toggle("is-past", k < n);
+      });
+      progress.style.width = `${(n / 4) * 100}%`;
+      stepLabel.textContent = `Paso ${n} de 4`;
+      stepName.textContent = STEP_NAMES[n - 1];
+      nextBtn.textContent = n === 4 ? "Crear pago" : "Siguiente";
+      const pane = panes[n - 1];
+      pane.querySelectorAll<HTMLElement>("[data-sp-type]").forEach((el) => typeInto(el, instant));
+      if (n === 1) {
+        results.classList.remove("is-visible");
+        if (instant || reduceMotion) results.classList.add("is-visible");
+        else later(() => results.classList.add("is-visible"), 1500);
+      }
+      updateSteps();
+    };
+
+    const updateSteps = () => {
+      const inWizard = current === "crear";
+      const done = current === "editar" ? 4 : inWizard ? step - 1 : 0;
+      stepBtns.forEach((b) => {
+        const k = Number(b.dataset.spStep);
+        b.classList.toggle("is-done", k <= done);
+        b.classList.toggle("is-current", inWizard && k === step);
+      });
+      const pct = current === "editar" ? 100 : inWizard ? ((step - 1) / 3) * 100 : 0;
+      stepsList.style.setProperty("--sp-line", `${pct}%`);
+    };
+
+    /* ── Pantallas ── */
+    const show = (name: string, opts: { instant?: boolean; flashNew?: boolean } = {}) => {
+      clearTimers();
+      const prev = current;
+      current = name;
+      screens.forEach((s) => {
+        const active = s.dataset.spScreen === name;
+        s.classList.toggle("is-active", active);
+        s.classList.toggle("is-leaving", !active && s.dataset.spScreen === prev);
+      });
+      tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.spTab === name)));
+
+      if (name === "resumen") {
+        qbox.classList.remove("is-open");
+        strip.classList.remove("is-sliding");
+        void strip.offsetWidth;
+        strip.classList.add("is-sliding");
+        rollNumber();
+        if (opts.flashNew && newItem) {
+          toast.classList.add("is-visible");
+          later(() => toast.classList.remove("is-visible"), 1800);
+          newItem.classList.remove("is-flash");
+          void newItem.offsetWidth;
+          newItem.classList.add("is-flash");
+        }
+      }
+      if (name === "crear") setStep(1, opts.instant);
+      if (name === "editar") sectionRows.forEach((r) => r.classList.remove("is-hover"));
+      updateSteps();
+      if (autoplay && visible) schedule();
+    };
+
+    /* ── Recorrido automático ── */
+    const tap = (el: HTMLElement) => {
+      el.classList.remove("is-tapped");
+      void el.offsetWidth;
+      el.classList.add("is-tapped");
+    };
+
+    const schedule = () => {
+      if (current === "resumen") {
+        later(() => {
+          tap(qtoggle);
+          qbox.classList.add("is-open");
+        }, 2200);
+        later(() => qbox.classList.remove("is-open"), 5200);
+        later(() => tap(fab), 6000);
+        later(() => show("crear"), 6500);
+      } else if (current === "crear") {
+        const next = () => {
+          tap(nextBtn);
+          if (step < 4) {
+            later(() => {
+              setStep(step + 1);
+              later(next, step === 1 ? 3400 : 2600);
+            }, 250);
+          } else {
+            later(() => show("editar"), 400);
+          }
+        };
+        later(next, 3400);
+      } else if (current === "editar") {
+        sectionRows.forEach((row, i) => {
+          later(() => {
+            sectionRows.forEach((r) => r.classList.remove("is-hover"));
+            row.classList.add("is-hover");
+          }, 900 + i * 900);
+        });
+        later(() => show("resumen", { flashNew: true }), 900 + sectionRows.length * 900 + 800);
+      }
+    };
+
+    const pauseAutoplay = () => {
+      autoplay = false;
+      clearTimeout(resumeTimer);
+      if (!reduceMotion) {
+        resumeTimer = window.setTimeout(() => {
+          autoplay = true;
+          if (visible) show(current);
+        }, 15000);
+      }
+    };
+
+    tabs.forEach((t) =>
+      t.addEventListener("click", () => {
+        pauseAutoplay();
+        show(t.dataset.spTab!, { instant: true });
+      }),
+    );
+    tabs.forEach((t, i) =>
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus();
+        n.click();
+      }),
+    );
+    stepBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        pauseAutoplay();
+        if (current !== "crear") show("crear", { instant: true });
+        clearTimers();
+        setStep(Number(b.dataset.spStep), true);
+      }),
+    );
+
+    /* Solo anima cuando la sección está a la vista */
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const was = visible;
+        visible = entry.isIntersecting;
+        if (visible && !was) show(current);
+        if (!visible) clearTimers();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(root.querySelector(".sp-phone-wrap") ?? root);
+
+    // Estado inicial sin animación
+    setStep(1, true);
+    current = "resumen";
+    updateSteps();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-sp-root]").forEach(setup);
+</script>

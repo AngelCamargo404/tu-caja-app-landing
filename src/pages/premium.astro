@@ -1,0 +1,519 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import DownloadButtons from "../components/DownloadButtons.astro";
+import PremiumArt from "../components/PremiumArt.astro";
+import PremiumBenefits from "../components/PremiumBenefits.astro";
+import PremiumIcon from "../components/PremiumIcon.astro";
+import {
+  premiumBenefits,
+  freeEssentials,
+  premiumPlans,
+  premiumFaq,
+  autoRenewDisclosure,
+} from "../data/premium";
+
+const steps = [
+  { title: "Descarga Tu Caja", text: "Está en App Store y Google Play. Crea tu cuenta o inicia sesión." },
+  { title: "Abre Premium", text: "Desde el menú de la app entra a la pantalla Premium y revisa los planes." },
+  { title: "Elige tu plan", text: "Mensual o anual. Confirmas con tu cuenta de la tienda y se activa al instante." },
+];
+---
+
+<Layout title="Premium - Tu Caja App">
+  <Navbar />
+
+  <main class="overflow-hidden">
+    <!-- Hero -->
+    <section class="relative pt-28 sm:pt-32 pb-20 bg-brand-gradient-soft dark:bg-brand-gradient-soft-dark overflow-hidden">
+      <div class="blob bg-amber-300/40 w-[26rem] h-[26rem] -top-24 -left-24 motion-safe:animate-float-slower"></div>
+      <div class="blob bg-accent/30 w-[22rem] h-[22rem] top-40 -right-20 motion-safe:animate-float-slow"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-left reveal">
+          <p class="pp-eyebrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" /></svg>
+            Tu Caja Premium
+          </p>
+          <h1 class="section-heading mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-secondary dark:text-white">
+            Tus finanzas, <span class="pp-gold-text">sin límites</span>
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0">
+            Finno ilimitado, metas por quincena, despensa que predice, importar y exportar
+            a Excel y más. Lo esencial sigue gratis; Premium es para cuando quieres ir más lejos.
+          </p>
+          <DownloadButtons />
+          <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">
+            Se activa dentro de la app · Cancela cuando quieras
+          </p>
+        </div>
+        <div class="reveal-scale delay-200 max-w-lg w-full mx-auto">
+          <PremiumArt />
+        </div>
+      </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="relative py-20 bg-white dark:bg-dark-700" aria-labelledby="pp-benefits">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <h2 id="pp-benefits" class="section-heading text-3xl md:text-4xl font-extrabold text-secondary dark:text-white">
+            Lo que desbloqueas
+          </h2>
+          <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+            Seis herramientas pensadas para planificar mejor, ahorrar tiempo y sacarle todo el jugo a Tu Caja.
+          </p>
+        </header>
+        <PremiumBenefits tone="page" />
+      </div>
+    </section>
+
+    <!-- Comparativa -->
+    <section class="relative py-20 bg-slate-50 dark:bg-dark-900" aria-labelledby="pp-compare">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header class="text-center mb-10 reveal">
+          <h2 id="pp-compare" class="section-heading text-3xl md:text-4xl font-extrabold text-secondary dark:text-white">
+            Gratis vs. Premium
+          </h2>
+        </header>
+
+        <div class="pp-table-wrap reveal">
+          <table class="pp-table">
+            <caption class="sr-only">Comparación entre el plan gratis y Premium</caption>
+            <thead>
+              <tr>
+                <th scope="col">Función</th>
+                <th scope="col">Gratis</th>
+                <th scope="col" class="pp-col-premium">
+                  <span class="pp-th-premium">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" /></svg>
+                    Premium
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span class="pp-row-title">Lo esencial</span>
+                  <span class="pp-row-sub">{freeEssentials.slice(0, 6).join(" · ")}</span>
+                </th>
+                <td><span class="pp-yes" aria-label="Incluido">✓</span></td>
+                <td class="pp-col-premium"><span class="pp-yes pp-yes--gold" aria-label="Incluido">✓</span></td>
+              </tr>
+              {premiumBenefits.map((b) => (
+                <tr>
+                  <th scope="row">
+                    <span class="pp-row-head">
+                      <span class="pp-row-icon"><PremiumIcon kind={b.kind} /></span>
+                      <span class="pp-row-title">{b.title}</span>
+                    </span>
+                  </th>
+                  <td>{b.free ? <span class="pp-free-val">{b.free}</span> : <span class="pp-no" aria-label="No incluido">—</span>}</td>
+                  <td class="pp-col-premium"><span class="pp-prem-val">{b.premium}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo activarlo + planes -->
+    <section class="relative py-20 bg-white dark:bg-dark-700" aria-labelledby="pp-how">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-start">
+        <div class="reveal-left">
+          <h2 id="pp-how" class="section-heading text-3xl md:text-4xl font-extrabold text-secondary dark:text-white">
+            Actívalo en un minuto
+          </h2>
+          <ol class="pp-steps">
+            {steps.map((s, i) => (
+              <li class="pp-step">
+                <span class="pp-step-num">{i + 1}</span>
+                <div>
+                  <p class="pp-step-title">{s.title}</p>
+                  <p class="pp-step-text">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="reveal-right">
+          <h2 class="section-heading text-3xl md:text-4xl font-extrabold text-secondary dark:text-white">
+            Elige tu plan
+          </h2>
+          <div class="pp-plans">
+            {premiumPlans.map((p) => (
+              <div class:list={["pp-plan", p.badge && "pp-plan--featured"]}>
+                {p.badge && <span class="pp-plan-badge">{p.badge}</span>}
+                <p class="pp-plan-name">Premium {p.name}</p>
+                <p class="pp-plan-text">{p.text}</p>
+              </div>
+            ))}
+          </div>
+          <p class="mt-4 text-sm text-slate-500 dark:text-slate-400">
+            El precio se muestra en la app, en la moneda de tu tienda y tu país, antes de confirmar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section class="relative py-20 bg-slate-50 dark:bg-dark-900" aria-labelledby="pp-faq">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="pp-faq" class="section-heading text-center text-3xl md:text-4xl font-extrabold text-secondary dark:text-white mb-10 reveal">
+          Preguntas frecuentes
+        </h2>
+        <div class="space-y-3">
+          {premiumFaq.map((f) => (
+            <details class="pp-faq reveal group">
+              <summary>
+                <span>{f.q}</span>
+                <span class="pp-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <p class="pp-legal">
+          {autoRenewDisclosure} Consulta los <a href="/terminos">Términos y Condiciones</a> y la
+          <a href="/privacidad">Política de Privacidad</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .pp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #451a03;
+    background: linear-gradient(135deg, #fde68a, #fbbf24 55%, #f59e0b);
+    box-shadow: 0 10px 24px -10px rgba(251, 191, 36, 0.7);
+  }
+  .pp-eyebrow svg,
+  .pp-th-premium svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+  .pp-gold-text {
+    background: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24, #d97706);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+  :global(.dark) .pp-gold-text {
+    background-image: linear-gradient(90deg, #fde68a, #fbbf24, #f59e0b, #fde68a);
+  }
+
+  /* Tabla */
+  .pp-table-wrap {
+    overflow-x: auto;
+    border-radius: 1.5rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    box-shadow: 0 20px 40px -30px rgba(34, 57, 107, 0.4);
+  }
+  :global(.dark) .pp-table-wrap {
+    background: #161e29;
+    border-color: #393f4d;
+  }
+  .pp-table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .pp-table th,
+  .pp-table td {
+    padding: 0.95rem 1.1rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #eef2f6;
+  }
+  :global(.dark) .pp-table th,
+  :global(.dark) .pp-table td {
+    border-color: #262f3d;
+  }
+  .pp-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .pp-table thead th {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .pp-table td {
+    width: 28%;
+  }
+  .pp-col-premium {
+    background: rgba(251, 191, 36, 0.08);
+  }
+  .pp-th-premium {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #b45309;
+  }
+  :global(.dark) .pp-th-premium {
+    color: #fcd34d;
+  }
+  .pp-row-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pp-row-icon {
+    flex-shrink: 0;
+    width: 2.2rem;
+  }
+  .pp-row-title {
+    font-weight: 700;
+    color: #22396b;
+  }
+  :global(.dark) .pp-row-title {
+    color: #fff;
+  }
+  .pp-row-sub {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #64748b;
+  }
+  .pp-free-val {
+    color: #64748b;
+  }
+  :global(.dark) .pp-free-val,
+  :global(.dark) .pp-row-sub {
+    color: #9ea6b4;
+  }
+  .pp-prem-val {
+    font-weight: 700;
+    color: #92400e;
+  }
+  :global(.dark) .pp-prem-val {
+    color: #fcd34d;
+  }
+  .pp-yes,
+  .pp-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 9999px;
+    font-weight: 800;
+  }
+  .pp-yes {
+    color: #fff;
+    background: #31b099;
+  }
+  .pp-yes--gold {
+    color: #451a03;
+    background: #fbbf24;
+  }
+  .pp-no {
+    color: #94a3b8;
+  }
+
+  /* Pasos */
+  .pp-steps {
+    position: relative;
+    margin-top: 2rem;
+    display: grid;
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+  }
+  .pp-steps::before {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, #31b099 0 6px, transparent 6px 12px);
+    opacity: 0.5;
+  }
+  .pp-step {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+  }
+  .pp-step-num {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #31b099, #29abe2);
+    box-shadow: 0 8px 18px -8px rgba(49, 176, 153, 0.8);
+  }
+  .pp-step-title {
+    font-weight: 800;
+    color: #22396b;
+  }
+  :global(.dark) .pp-step-title {
+    color: #fff;
+  }
+  .pp-step-text {
+    margin-top: 0.2rem;
+    color: #64748b;
+  }
+  :global(.dark) .pp-step-text {
+    color: #9ea6b4;
+  }
+
+  /* Planes */
+  .pp-plans {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 640px) {
+    .pp-plans {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .pp-plan {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pp-plan:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 36px -24px rgba(34, 57, 107, 0.45);
+  }
+  :global(.dark) .pp-plan {
+    background: #161e29;
+    border-color: #393f4d;
+  }
+  .pp-plan--featured {
+    border: 2px solid #fbbf24;
+    background: linear-gradient(160deg, #fffbeb, #fff);
+  }
+  :global(.dark) .pp-plan--featured {
+    border-color: #f59e0b;
+    background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), #161e29);
+  }
+  .pp-plan-badge {
+    position: absolute;
+    top: -0.75rem;
+    right: 1.25rem;
+    padding: 0.15rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #451a03;
+    background: #fbbf24;
+  }
+  .pp-plan-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #22396b;
+  }
+  :global(.dark) .pp-plan-name {
+    color: #fff;
+  }
+  .pp-plan-text {
+    margin-top: 0.35rem;
+    color: #64748b;
+  }
+  :global(.dark) .pp-plan-text {
+    color: #9ea6b4;
+  }
+
+  /* FAQ */
+  .pp-faq {
+    border-radius: 1.25rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    padding: 1.1rem 1.35rem;
+    transition: box-shadow 0.3s ease;
+  }
+  .pp-faq[open] {
+    box-shadow: 0 16px 30px -24px rgba(34, 57, 107, 0.45);
+  }
+  :global(.dark) .pp-faq {
+    background: #161e29;
+    border-color: #393f4d;
+  }
+  .pp-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+    color: #22396b;
+  }
+  .pp-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  :global(.dark) .pp-faq summary {
+    color: #fff;
+  }
+  .pp-faq-plus {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #31b099;
+    transition: transform 0.3s ease;
+  }
+  .pp-faq[open] .pp-faq-plus {
+    transform: rotate(45deg);
+  }
+  .pp-faq p {
+    margin-top: 0.75rem;
+    color: #64748b;
+  }
+  :global(.dark) .pp-faq p {
+    color: #9ea6b4;
+  }
+  .pp-legal {
+    margin-top: 2.5rem;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    text-align: center;
+  }
+  .pp-legal a {
+    color: #1f7263;
+    text-decoration: underline;
+  }
+  :global(.dark) .pp-legal a {
+    color: #5eead4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pp-gold-text {
+      animation: none;
+    }
+  }
+</style>

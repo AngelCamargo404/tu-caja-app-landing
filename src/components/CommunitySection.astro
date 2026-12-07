@@ -1,4 +1,6 @@
 ---
+import Illustration from "./Illustration.astro";
+
 // Puedes personalizar el enlace de tu grupo de Telegram aquí
 const telegramGroupUrl = "https://t.me/+UeNBzD5prKNhYmMx";
 ---
@@ -15,6 +17,22 @@ const telegramGroupUrl = "https://t.me/+UeNBzD5prKNhYmMx";
   <div
     class="absolute bottom-10 right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl animate-float-slower pointer-events-none"
   >
+  </div>
+
+  <!-- Ilustración: conversación de la comunidad (solo pantallas anchas) -->
+  <div
+    class="hidden lg:block absolute left-[2%] xl:left-[5%] top-1/2 -translate-y-1/2 w-36 xl:w-48 pointer-events-none"
+  >
+    <div class="reveal-left"><div class="motion-safe:animate-float-slow drop-shadow-[0_18px_30px_rgba(8,17,29,0.28)]">
+      <Illustration name="comunidad" />
+    </div></div>
+  </div>
+  <div
+    class="hidden lg:block absolute right-[2%] xl:right-[5%] top-1/2 -translate-y-1/2 w-32 xl:w-44 pointer-events-none"
+  >
+    <div class="reveal-right"><div class="motion-safe:animate-float-slower drop-shadow-[0_18px_30px_rgba(8,17,29,0.28)]">
+      <Illustration name="divisas" />
+    </div></div>
   </div>
 
   <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
