@@ -1,8 +1,9 @@
 // Contenido de Tu Caja Premium. Cada beneficio y límite está verificado contra
 // la app (SubscriptionScreen, pantallas con candado) y el backend (requirePremium,
-// aiRateLimit, streakService). Si cambia un límite allí, actualízalo aquí.
+// aiRateLimit, streakService, pantryReminderService). Si cambia un límite allí,
+// actualízalo aquí.
 
-export type PremiumIconKind = "finno" | "transfer" | "goals" | "pantry" | "streak" | "ai";
+export type PremiumIconKind = "finno" | "p2p" | "pantry" | "goals" | "transfer" | "streak" | "ai" | "apikey";
 
 export interface PremiumBenefit {
   kind: PremiumIconKind;
@@ -22,11 +23,18 @@ export const premiumBenefits: PremiumBenefit[] = [
     premium: "Ilimitado",
   },
   {
-    kind: "transfer",
-    title: "Importa y exporta",
-    text: "Lleva tus transacciones a Excel o súbelas desde una plantilla, de una cuenta o de todas a la vez.",
-    free: null,
-    premium: "Excel y plantilla",
+    kind: "p2p",
+    title: "Calculadora y rutas P2P",
+    text: "Guarda tus rutas con sus comisiones reales, compara cuál te deja más al cambiar de moneda y lleva tu historial de operaciones y tarifas.",
+    free: "Prueba con rutas de ejemplo",
+    premium: "Rutas guardadas, comparador e historial",
+  },
+  {
+    kind: "pantry",
+    title: "Despensa inteligente",
+    text: "Tu Caja predice cuántos días te dura cada producto, te avisa antes de que se acabe, sugiere qué reponer y lee tus facturas del súper.",
+    free: "Inventario y cantidades",
+    premium: "Días restantes, avisos, sugerencias y escaneo de facturas",
   },
   {
     kind: "goals",
@@ -36,11 +44,11 @@ export const premiumBenefits: PremiumBenefit[] = [
     premium: "Montos, gráfico de 6 quincenas y ajuste en un toque",
   },
   {
-    kind: "pantry",
-    title: "Despensa inteligente",
-    text: "Tu Caja predice cuántos días te dura cada producto, sugiere qué reponer y lee tus facturas del súper.",
-    free: "Inventario y cantidades",
-    premium: "Días restantes, sugerencias y escaneo de facturas",
+    kind: "transfer",
+    title: "Importa y exporta",
+    text: "Lleva tus transacciones a Excel o súbelas desde una plantilla, de una cuenta o de todas a la vez.",
+    free: null,
+    premium: "Excel y plantilla",
   },
   {
     kind: "streak",
@@ -55,6 +63,13 @@ export const premiumBenefits: PremiumBenefit[] = [
     text: "Vincula Tu Caja con asistentes de IA compatibles y consulta tus finanzas desde tu computadora, aprobando cada conexión con un código.",
     free: null,
     premium: "Conexiones con código de aprobación",
+  },
+  {
+    kind: "apikey",
+    title: "API de lectura personal",
+    text: "Genera tu propia API key de solo lectura con límite diario a tu medida para leer tus datos desde hojas de cálculo, scripts o automatizaciones.",
+    free: null,
+    premium: "API key personal y control de cuota diaria",
   },
 ];
 

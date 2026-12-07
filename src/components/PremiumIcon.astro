@@ -86,6 +86,42 @@ const { kind, class: className = "" } = Astro.props;
       </g>
     )
   }
+  {
+    kind === "p2p" && (
+      <g>
+        <path class="pi-mint-s" d="M18 22 C28 14 36 14 46 22" />
+        <path class="pi-mint-s pi-thin" d="M41 16 L46 22 L39 23" />
+        <path class="pi-sky-s" d="M46 42 C36 50 28 50 18 42" />
+        <path class="pi-sky-s pi-thin" d="M23 48 L18 42 L25 41" />
+        <g class="pi-anim-up">
+          <circle class="pi-paper pi-s" cx="17" cy="32" r="10" />
+          <text class="pi-glyph" x="17" y="36" text-anchor="middle">$</text>
+        </g>
+        <g class="pi-anim-down">
+          <circle class="pi-sun pi-s" cx="47" cy="32" r="10" />
+          <text class="pi-glyph pi-glyph--dark" x="47" y="36" text-anchor="middle">Bs</text>
+        </g>
+        <path class="pi-sun pi-anim-twinkle" d="M32 26 L33.4 30.6 L38 32 L33.4 33.4 L32 38 L30.6 33.4 L26 32 L30.6 30.6 Z" />
+      </g>
+    )
+  }
+  {
+    kind === "apikey" && (
+      <g>
+        <rect class="pi-paper pi-s" x="10" y="14" width="44" height="30" rx="6" />
+        <path class="pi-s pi-thin" d="M10 23 H54" />
+        <circle class="pi-flame" cx="16" cy="18.5" r="1.8" />
+        <circle class="pi-sun" cx="22" cy="18.5" r="1.8" />
+        <circle class="pi-mint" cx="28" cy="18.5" r="1.8" />
+        <path class="pi-mint-s pi-thin" d="M16 32 H28 M16 37 H23" />
+        <g class="pi-anim-clock">
+          <circle class="pi-sun pi-s" cx="38" cy="42" r="8" />
+          <circle class="pi-paper" cx="38" cy="42" r="2.5" />
+          <path class="pi-s" d="M46 42 H57 M53 42 V47 M57 42 V46" />
+        </g>
+      </g>
+    )
+  }
 </svg>
 
 <style>
@@ -117,7 +153,8 @@ const { kind, class: className = "" } = Astro.props;
   .pi-s,
   .pi-white-s,
   .pi-ink-s,
-  .pi-mint-s {
+  .pi-mint-s,
+  .pi-sky-s {
     stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -126,6 +163,14 @@ const { kind, class: className = "" } = Astro.props;
   .pi-ink-s { stroke: #22396b; fill: none; }
   .pi-white-s { stroke: #fff; fill: none; }
   .pi-mint-s { stroke: #31b099; fill: none; }
+  .pi-sky-s { stroke: #29abe2; fill: none; }
+  .pi-glyph {
+    fill: var(--ink);
+    font-size: 11px;
+    font-weight: 800;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .pi-glyph--dark { fill: #22396b; }
   .pi-thin { stroke-width: 2; }
   .pi-dash {
     stroke: #31b099;
