@@ -2,77 +2,64 @@
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
-
-const WP_API = "https://wp.tucajaapp.com/wp-json/wp/v2";
-
-interface WPPost {
-  id: number;
-  slug: string;
-  date: string;
-  modified: string;
-  title: { rendered: string };
-  content: { rendered: string };
-  excerpt: { rendered: string };
-  _embedded?: {
-    "wp:featuredmedia"?: Array<{ source_url: string; alt_text: string }>;
-    author?: Array<{ name: string; avatar_urls: Record<string, string> }>;
-  };
-}
+import { render } from "astro:content";
+import { getPublishedPosts, formatDate, readingTime, type BlogPost } from "../../lib/blog";
 
 export async function getStaticPaths() {
-  let slugs: string[] = [];
-  try {
-    const res = await fetch(
-      `${WP_API}/posts?per_page=100&status=publish&_fields=slug`,
-      { headers: { Accept: "application/json" } }
-    );
-    if (res.ok) {
-      const posts: { slug: string }[] = await res.json();
-      slugs = posts.map((p) => p.slug);
-    }
-  } catch {}
-
-  return slugs.map((slug) => ({ params: { slug } }));
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
-const { slug } = Astro.params;
-
-let post: WPPost | null = null;
-let notFound = false;
-
-try {
-  const res = await fetch(
-    `${WP_API}/posts?slug=${slug}&_embed&status=publish`,
-    { headers: { Accept: "application/json" } }
-  );
-  if (res.ok) {
-    const data: WPPost[] = await res.json();
-    post = data[0] ?? null;
-    if (!post) notFound = true;
-  } else {
-    notFound = true;
-  }
-} catch {
-  notFound = true;
+interface Props {
+  post: BlogPost;
 }
 
-if (notFound) {
-  return Astro.redirect("/blog", 302);
-}
+const { post } = Astro.props;
+const { title, description, date, updated, author, cover, coverAlt, tags, categories, draft } = post.data;
+const { Content } = await render(post);
 
-const thumb = post!._embedded?.["wp:featuredmedia"]?.[0];
-const author = post!._embedded?.author?.[0];
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString("es-ES", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
+const site = Astro.site ?? new URL("https://tucajaapp.com");
+const url = new URL(`/blog/${post.id}/`, site).href;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description,
+    datePublished: date.toISOString(),
+    dateModified: (updated ?? date).toISOString(),
+    author: { "@type": "Organization", name: author, url: site.href },
+    publisher: { "@id": "https://tucajaapp.com/#organization", "@type": "Organization", name: "Tu Caja App", logo: { "@type": "ImageObject", url: new URL("/android-chrome-512x512.png", site).href } },
+    image: new URL(cover ?? "/og-default.png", site).href,
+    mainEntityOfPage: url,
+    inLanguage: "es",
+    keywords: tags.join(", "),
+    articleSection: categories[0],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: site.href },
+      { "@type": "ListItem", position: 2, name: "Blog", item: new URL("/blog/", site).href },
+      { "@type": "ListItem", position: 3, name: title, item: url },
+    ],
+  },
+];
 ---
 
-<Layout title={`${post!.title.rendered} - Blog Tu Caja App`}>
+<Layout
+  title={`${title} - Blog Tu Caja App`}
+  description={description}
+  image={cover}
+  imageAlt={coverAlt ?? title}
+  type="article"
+  publishedTime={date}
+  modifiedTime={updated}
+  tags={tags}
+  noindex={draft}
+  jsonLd={jsonLd}
+>
   <Navbar />
 
   <main class="relative pt-28 pb-20 bg-brand-gradient-soft dark:bg-brand-gradient-soft-dark overflow-hidden">
@@ -95,43 +82,47 @@ function formatDate(dateStr: string) {
       <!-- Meta -->
       <header class="mb-8 reveal">
         <p class="text-xs font-semibold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-3">
-          {formatDate(post!.date)}
-          {author && <span class="mx-2 opacity-40">·</span>}
-          {author && <span>Por {author.name}</span>}
+          {draft && <span class="mr-2 px-1.5 py-0.5 rounded bg-amber-200 text-amber-900">Borrador</span>}
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          <span class="mx-2 opacity-40">·</span>
+          <span>Por {author}</span>
+          <span class="mx-2 opacity-40">·</span>
+          <span>{readingTime(post.body)} min de lectura</span>
         </p>
-        <h1
-          class="text-3xl md:text-4xl font-extrabold text-secondary dark:text-white mb-4"
-          set:html={post!.title.rendered}
-        />
+        <h1 class="text-3xl md:text-4xl font-extrabold text-secondary dark:text-white mb-4">
+          {title}
+        </h1>
+        {updated && (
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Actualizado el <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+          </p>
+        )}
       </header>
 
       <!-- Featured image -->
-      {thumb && (
+      {cover && (
         <div class="rounded-2xl overflow-hidden mb-10 shadow-lg reveal">
-          <img
-            src={thumb.source_url}
-            alt={thumb.alt_text || post!.title.rendered}
-            class="w-full object-cover max-h-96"
-            loading="eager"
-          />
+          <img src={cover} alt={coverAlt || title} class="w-full object-cover max-h-96" loading="eager" />
         </div>
       )}
 
       <!-- Content -->
-      <div
-        class="prose prose-slate dark:prose-invert prose-headings:font-extrabold prose-a:text-primary-700 dark:prose-a:text-primary-300 prose-img:rounded-xl max-w-none reveal"
-        set:html={post!.content.rendered}
-      />
+      <div class="prose prose-slate dark:prose-invert prose-headings:font-extrabold prose-a:text-primary-700 dark:prose-a:text-primary-300 prose-img:rounded-xl prose-pre:rounded-xl max-w-none">
+        <Content />
+      </div>
 
+      <!-- Tags -->
+      {tags.length > 0 && (
+        <ul class="mt-12 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li class="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary-700 dark:text-primary-300">
+              #{tag}
+            </li>
+          ))}
+        </ul>
+      )}
     </article>
   </main>
 
   <Footer />
 </Layout>
-
-<style>
-  /* WordPress content styles */
-  .prose :global(figure) { margin: 2rem 0; }
-  .prose :global(figcaption) { text-align: center; font-size: 0.85rem; opacity: 0.6; }
-  .prose :global(.wp-block-image img) { border-radius: 0.75rem; }
-</style>

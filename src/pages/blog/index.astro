@@ -2,48 +2,15 @@
 import Layout from "../../layouts/Layout.astro";
 import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
+import { getPublishedPosts, formatDate, readingTime } from "../../lib/blog";
 
-const WP_API = "https://wp.tucajaapp.com/wp-json/wp/v2";
-
-interface WPPost {
-  id: number;
-  slug: string;
-  date: string;
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  _embedded?: {
-    "wp:featuredmedia"?: Array<{ source_url: string; alt_text: string }>;
-    author?: Array<{ name: string; avatar_urls: Record<string, string> }>;
-  };
-}
-
-let posts: WPPost[] = [];
-let error = false;
-
-try {
-  const res = await fetch(
-    `${WP_API}/posts?_embed&per_page=12&status=publish`,
-    { headers: { Accept: "application/json" } }
-  );
-  if (res.ok) {
-    posts = await res.json();
-  } else {
-    error = true;
-  }
-} catch {
-  error = true;
-}
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString("es-ES", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
+const posts = await getPublishedPosts();
 ---
 
-<Layout title="Blog - Tu Caja App">
+<Layout
+  title="Blog de Tu Caja App: devlogs y finanzas personales"
+  description="Devlogs, novedades y consejos de finanzas personales del equipo de Tu Caja App: nuevas funciones, guías de ahorro y cómo sacarle provecho a FINNO."
+>
   <Navbar />
 
   <main class="relative pt-28 pb-20 min-h-screen bg-brand-gradient-soft dark:bg-brand-gradient-soft-dark overflow-hidden">
@@ -64,17 +31,8 @@ function formatDate(dateStr: string) {
         </p>
       </header>
 
-      <!-- Error state -->
-      {error && (
-        <div class="text-center py-20">
-          <p class="text-slate-500 dark:text-slate-400 text-lg">
-            No pudimos cargar los artículos. Intenta de nuevo más tarde.
-          </p>
-        </div>
-      )}
-
       <!-- Empty state -->
-      {!error && posts.length === 0 && (
+      {posts.length === 0 && (
         <div class="text-center py-20">
           <p class="text-slate-500 dark:text-slate-400 text-lg">
             Pronto publicaremos nuestros primeros artículos. ¡Vuelve pronto!
@@ -83,20 +41,20 @@ function formatDate(dateStr: string) {
       )}
 
       <!-- Posts grid -->
-      {!error && posts.length > 0 && (
+      {posts.length > 0 && (
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {posts.map((post, i) => {
-            const thumb = post._embedded?.["wp:featuredmedia"]?.[0];
-            const author = post._embedded?.author?.[0];
+            const { title, description, date, cover, coverAlt, draft, categories } = post.data;
+            const href = `/blog/${post.id}`;
             return (
               <article
                 class={`reveal bg-white/80 dark:bg-dark-700/60 backdrop-blur rounded-2xl border border-primary/10 dark:border-dark-600 overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-md transition-all duration-300 flex flex-col delay-${Math.min(i * 100, 400)}`}
               >
-                {thumb && (
-                  <a href={`/blog/${post.slug}`} class="block overflow-hidden h-48 shrink-0">
+                {cover && (
+                  <a href={href} class="block overflow-hidden h-48 shrink-0">
                     <img
-                      src={thumb.source_url}
-                      alt={thumb.alt_text || post.title.rendered}
+                      src={cover}
+                      alt={coverAlt || title}
                       class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       loading="lazy"
                     />
@@ -104,21 +62,23 @@ function formatDate(dateStr: string) {
                 )}
                 <div class="p-5 flex flex-col flex-1">
                   <p class="text-xs text-primary-600 dark:text-primary-400 font-medium mb-2">
-                    {formatDate(post.date)}
+                    {draft && <span class="mr-2 px-1.5 py-0.5 rounded bg-amber-200 text-amber-900">BORRADOR</span>}
+                    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+                    <span class="mx-1.5 opacity-40">·</span>
+                    {readingTime(post.body)} min
+                    {categories[0] && <span class="mx-1.5 opacity-40">·</span>}
+                    {categories[0]}
                   </p>
                   <h2 class="text-base font-bold text-secondary dark:text-white mb-2 line-clamp-2">
-                    <a
-                      href={`/blog/${post.slug}`}
-                      class="hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
-                      set:html={post.title.rendered}
-                    />
+                    <a href={href} class="hover:text-primary-700 dark:hover:text-primary-300 transition-colors">
+                      {title}
+                    </a>
                   </h2>
-                  <div
-                    class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 flex-1 mb-4"
-                    set:html={post.excerpt.rendered}
-                  />
+                  <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 flex-1 mb-4">
+                    {description}
+                  </p>
                   <a
-                    href={`/blog/${post.slug}`}
+                    href={href}
                     class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700 dark:text-primary-300 hover:gap-2.5 transition-all"
                   >
                     Leer artículo

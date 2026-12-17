@@ -23,9 +23,54 @@ import rachaLight from "../assets/images/ios-racha-light.png";
 import rachaDark from "../assets/images/ios-racha-dark.png";
 import resumenLight from "../assets/images/ios-resumen-light.png";
 import resumenDark from "../assets/images/ios-resumen-dark.png";
+const appJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://tucajaapp.com/#organization",
+    name: "Tu Caja App",
+    legalName: "Mundo Pixelia C.A.",
+    url: "https://tucajaapp.com/",
+    logo: "https://tucajaapp.com/android-chrome-512x512.png",
+    email: "hola@tucajaapp.com",
+    sameAs: [
+      "https://apps.apple.com/pa/app/tu-caja-app/id6757398924",
+      "https://play.google.com/store/apps/details?id=app.tucaja",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://tucajaapp.com/#website",
+    name: "Tu Caja App",
+    url: "https://tucajaapp.com/",
+    inLanguage: "es",
+    publisher: { "@id": "https://tucajaapp.com/#organization" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: "Tu Caja App",
+    operatingSystem: "iOS, Android",
+    applicationCategory: "FinanceApplication",
+    description:
+      "App de finanzas personales con presupuestos, pagos fijos, despensa inteligente y FINNO, asistente financiero con IA.",
+    url: "https://tucajaapp.com/",
+    installUrl: [
+      "https://apps.apple.com/pa/app/tu-caja-app/id6757398924",
+      "https://play.google.com/store/apps/details?id=app.tucaja",
+    ],
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@id": "https://tucajaapp.com/#organization" },
+  },
+];
 ---
 
-<Layout title="Tu Caja App - Finanzas Personales Inteligentes">
+<Layout
+  title="Tu Caja App - Finanzas Personales Inteligentes con IA"
+  description="Controla tus gastos, presupuestos, pagos fijos y despensa con FINNO, tu asistente financiero con IA. Descarga Tu Caja App gratis en iOS y Android."
+  jsonLd={appJsonLd}
+>
   <Navbar />
 
   <main>

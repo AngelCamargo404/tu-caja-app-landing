@@ -1,14 +1,14 @@
-# ¡Renovación del sitio web oficial de Tu Caja App!
-
-**Fecha de publicación:** Mayo 2026  
-**Categorías:** Novedades, Producto  
-**Etiquetas:** sitio web, actualización, diseño, FINNO, contacto
-
+---
+title: "¡Renovación del sitio web oficial de Tu Caja App!"
+description: "Renovamos por completo tucajaapp.com: galería de capturas reales, FINNO con su propia sección, nuevas páginas y un nuevo canal de soporte por correo."
+date: 2026-05-01
+author: "Equipo Tu Caja App"
+categories: ["Novedades", "Producto"]
+tags: ["sitio web", "actualización", "diseño", "FINNO", "contacto"]
+draft: false
 ---
 
 Si visitas nuestro sitio web hoy, notarás que algo ha cambiado. Y mucho. Hemos renovado por completo **tucajaapp.com** para que la experiencia de conocer la app sea tan buena como usarla. En este artículo te contamos todo lo que hay detrás de este rediseño y lo que significa para ti como usuario.
-
----
 
 ## Por qué renovamos el sitio
 
