@@ -55,7 +55,7 @@ const imageSizes =
   {
     variant === "android" ? (
       <>
-        <div class="phone-camera-hole" aria-hidden="true" />
+        {!imageSrc && <div class="phone-camera-hole" aria-hidden="true" />}
         <div class="phone-screen phone-screen-android">
           {hasThemeSwap ? (
             <>
@@ -140,12 +140,12 @@ const imageSizes =
   .phone-frame {
     position: relative;
     aspect-ratio: 9 / 19.5;
-    background: #0a0e13;
+    background: #0f172a;
     border-radius: 2.25rem;
     padding: 0.55rem;
     box-shadow:
       0 25px 50px -12px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
     transition:
       transform 0.4s ease,
       box-shadow 0.4s ease;
@@ -171,17 +171,18 @@ const imageSizes =
     height: 100%;
     border-radius: 1.75rem;
     overflow: hidden;
-    background: #10161e;
+    background: #0f172a;
   }
 
-
   .phone-frame-android {
-    border-radius: 1.75rem;
+    aspect-ratio: 9 / 20;
+    border-radius: 1.95rem;
+    padding: 0.5rem;
   }
 
   .phone-screen-android {
-    border-radius: 1.35rem;
-    background: linear-gradient(160deg, #0f1b31 0%, #08111d 100%);
+    border-radius: 1.5rem;
+    background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
   }
 
   .phone-camera-hole {
@@ -192,8 +193,8 @@ const imageSizes =
     width: 0.55rem;
     height: 0.55rem;
     border-radius: 9999px;
-    background: #0a0e13;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.04);
+    background: #0f172a;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
     z-index: 2;
   }
 

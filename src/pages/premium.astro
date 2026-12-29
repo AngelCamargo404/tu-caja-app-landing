@@ -23,7 +23,7 @@ const steps = [
 
 <Layout
   title="Tu Caja Premium: FINNO ilimitado y más - Tu Caja App"
-  description="FINNO ilimitado, rutas P2P guardadas, despensa inteligente, metas por quincena, exportar a Excel y API de lectura. Lo esencial sigue gratis."
+  description="FINNO sin límites, despensa inteligente, metas por quincena, exportar a Excel, conexión con asistentes de IA y API de lectura. Lo esencial sigue gratis."
 >
   <Navbar />
 
@@ -43,8 +43,8 @@ const steps = [
             Tus finanzas, <span class="pp-gold-text">sin límites</span>
           </h1>
           <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0">
-            Finno ilimitado, rutas P2P guardadas, despensa inteligente, metas por quincena,
-            importar y exportar a Excel, API de lectura y más. Lo esencial sigue gratis;
+            Finno sin límites, despensa inteligente, metas por quincena,
+            importar y exportar a Excel, conexión con asistentes de IA y API de lectura. Lo esencial sigue gratis;
             Premium es para cuando quieres ir más lejos.
           </p>
           <DownloadButtons />
@@ -59,14 +59,14 @@ const steps = [
     </section>
 
     <!-- Beneficios -->
-    <section class="relative py-20 bg-white dark:bg-dark-700" aria-labelledby="pp-benefits">
+    <section class="relative py-20 bg-white dark:bg-dark-800" aria-labelledby="pp-benefits">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <header class="text-center max-w-2xl mx-auto mb-12 reveal">
           <h2 id="pp-benefits" class="section-heading text-3xl md:text-4xl font-extrabold text-secondary dark:text-white">
             Lo que desbloqueas
           </h2>
           <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
-            Ocho herramientas pensadas para planificar mejor, ahorrar tiempo y sacarle todo el jugo a Tu Caja.
+            Herramientas pensadas para planificar mejor, ahorrar tiempo y sacarle todo el jugo a Tu Caja.
           </p>
         </header>
         <PremiumBenefits tone="page" />
@@ -107,15 +107,22 @@ const steps = [
                 <td class="pp-col-premium"><span class="pp-yes pp-yes--gold" aria-label="Incluido">✓</span></td>
               </tr>
               {premiumBenefits.map((b) => (
-                <tr>
+                <tr class:list={[b.comingSoon && "pp-row--soon"]}>
                   <th scope="row">
                     <span class="pp-row-head">
                       <span class="pp-row-icon"><PremiumIcon kind={b.kind} /></span>
-                      <span class="pp-row-title">{b.title}</span>
+                      <span class="pp-row-title-wrap">
+                        <span class="pp-row-title">{b.title}</span>
+                        {b.comingSoon && <span class="pp-soon-pill">Próximamente</span>}
+                      </span>
                     </span>
                   </th>
                   <td>{b.free ? <span class="pp-free-val">{b.free}</span> : <span class="pp-no" aria-label="No incluido">—</span>}</td>
-                  <td class="pp-col-premium"><span class="pp-prem-val">{b.premium}</span></td>
+                  <td class="pp-col-premium">
+                    {b.comingSoon
+                      ? <span class="pp-soon-pill">Próximamente</span>
+                      : <span class="pp-prem-val">{b.premium}</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -125,7 +132,7 @@ const steps = [
     </section>
 
     <!-- Cómo activarlo + planes -->
-    <section class="relative py-20 bg-white dark:bg-dark-700" aria-labelledby="pp-how">
+    <section class="relative py-20 bg-white dark:bg-dark-800" aria-labelledby="pp-how">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-start">
         <div class="reveal-left">
           <h2 id="pp-how" class="section-heading text-3xl md:text-4xl font-extrabold text-secondary dark:text-white">
@@ -235,8 +242,8 @@ const steps = [
     box-shadow: 0 20px 40px -30px rgba(34, 57, 107, 0.4);
   }
   :global(.dark) .pp-table-wrap {
-    background: #161e29;
-    border-color: #393f4d;
+    background: #1e293b;
+    border-color: #334155;
   }
   .pp-table {
     width: 100%;
@@ -253,7 +260,7 @@ const steps = [
   }
   :global(.dark) .pp-table th,
   :global(.dark) .pp-table td {
-    border-color: #262f3d;
+    border-color: #334155;
   }
   .pp-table tbody tr:last-child > * {
     border-bottom: 0;
@@ -308,7 +315,7 @@ const steps = [
   }
   :global(.dark) .pp-free-val,
   :global(.dark) .pp-row-sub {
-    color: #9ea6b4;
+    color: #94a3b8;
   }
   .pp-prem-val {
     font-weight: 700;
@@ -337,6 +344,37 @@ const steps = [
   }
   .pp-no {
     color: #94a3b8;
+  }
+  .pp-row--soon {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+  .pp-row--soon .pp-col-premium {
+    background: rgba(148, 163, 184, 0.08);
+  }
+  .pp-row-title-wrap {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .pp-soon-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #475569;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+  }
+  :global(.dark) .pp-soon-pill {
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.16);
+    border-color: rgba(148, 163, 184, 0.3);
   }
 
   /* Pasos */
@@ -388,7 +426,7 @@ const steps = [
     color: #64748b;
   }
   :global(.dark) .pp-step-text {
-    color: #9ea6b4;
+    color: #94a3b8;
   }
 
   /* Planes */
@@ -415,8 +453,8 @@ const steps = [
     box-shadow: 0 20px 36px -24px rgba(34, 57, 107, 0.45);
   }
   :global(.dark) .pp-plan {
-    background: #161e29;
-    border-color: #393f4d;
+    background: #1e293b;
+    border-color: #334155;
   }
   .pp-plan--featured {
     border: 2px solid #fbbf24;
@@ -424,7 +462,7 @@ const steps = [
   }
   :global(.dark) .pp-plan--featured {
     border-color: #f59e0b;
-    background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), #161e29);
+    background: linear-gradient(160deg, rgba(251, 191, 36, 0.14), #1e293b);
   }
   .pp-plan-badge {
     position: absolute;
@@ -450,7 +488,7 @@ const steps = [
     color: #64748b;
   }
   :global(.dark) .pp-plan-text {
-    color: #9ea6b4;
+    color: #94a3b8;
   }
 
   /* FAQ */
@@ -465,8 +503,8 @@ const steps = [
     box-shadow: 0 16px 30px -24px rgba(34, 57, 107, 0.45);
   }
   :global(.dark) .pp-faq {
-    background: #161e29;
-    border-color: #393f4d;
+    background: #1e293b;
+    border-color: #334155;
   }
   .pp-faq summary {
     display: flex;
@@ -498,7 +536,7 @@ const steps = [
     color: #64748b;
   }
   :global(.dark) .pp-faq p {
-    color: #9ea6b4;
+    color: #94a3b8;
   }
   .pp-legal {
     margin-top: 2.5rem;
@@ -512,7 +550,7 @@ const steps = [
     text-decoration: underline;
   }
   :global(.dark) .pp-legal a {
-    color: #5eead4;
+    color: #38c9b0;
   }
 
   @media (prefers-reduced-motion: reduce) {

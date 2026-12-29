@@ -100,7 +100,7 @@ const iconPaths: Record<HighlightIcon, string> = {
   id={id}
   class:list={[
     "relative py-24 overflow-hidden",
-    reversed ? "bg-slate-50 dark:bg-dark-900" : "bg-white dark:bg-dark-700",
+    reversed ? "bg-slate-50 dark:bg-dark-900" : "bg-white dark:bg-dark-800",
   ]}
 >
   <!-- Soft brand accent -->
@@ -149,7 +149,7 @@ const iconPaths: Record<HighlightIcon, string> = {
         highlights.length > 0 && (
           <ul class="grid sm:grid-cols-2 gap-3 pt-2 max-w-2xl mx-auto lg:mx-0">
             {highlights.map((h) => (
-              <li class="group flex items-start gap-3 rounded-xl p-3 -mx-3 hover:bg-white dark:hover:bg-dark-800 hover:shadow-sm transition-all duration-300 text-left">
+              <li class="group flex items-start gap-3 rounded-xl p-3 -mx-3 hover:bg-white dark:hover:bg-dark-700 hover:shadow-sm transition-all duration-300 text-left">
                 <span
                   class:list={[
                     "flex-shrink-0 inline-flex w-10 h-10 items-center justify-center rounded-xl transition-all duration-300 group-hover:text-white",
@@ -258,7 +258,7 @@ const iconPaths: Record<HighlightIcon, string> = {
     color: #1d8a76;
   }
   :global(.dark) .feature-eyebrow {
-    color: #5eead4;
+    color: #38c9b0;
   }
   .feature-eyebrow--warm {
     color: #c2410c;

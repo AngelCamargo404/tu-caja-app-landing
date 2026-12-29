@@ -11,9 +11,10 @@ export default {
 				display: ['var(--font-display)'],
 			},
 			colors: {
-				// Tu Caja App brand palette
+				// Tu Caja App brand palette (alineada con ThemeContext.tsx y design-system.json)
 				primary: {
 					DEFAULT: '#31B099',
+					dark: '#38C9B0',
 					50: '#E8F8F4',
 					100: '#CFF1E8',
 					200: '#A0E3D2',
@@ -52,17 +53,17 @@ export default {
 					900: '#08242E',
 				},
 				dark: {
-					DEFAULT: '#1C2634',
-					50: '#E5E7EA',
-					100: '#C9CCD2',
-					200: '#9298A4',
-					300: '#5C6577',
-					400: '#393F4D',
-					500: '#1C2634',
-					600: '#161E29',
-					700: '#10161E',
-					800: '#0A0E13',
-					900: '#050709',
+					DEFAULT: '#1E293B',
+					50: '#F1F5F9',
+					100: '#CBD5E1',
+					200: '#94A3B8',
+					300: '#64748B',
+					400: '#475569',
+					500: '#334155',
+					600: '#273549',
+					700: '#1E293B',
+					800: '#0F172A',
+					900: '#0B1120',
 				},
 			},
 			backgroundImage: {
@@ -71,7 +72,7 @@ export default {
 				'brand-gradient-soft':
 					'linear-gradient(135deg, #E8F8F4 0%, #E6F5FC 60%, #FFFFFF 100%)',
 				'brand-gradient-soft-dark':
-					'linear-gradient(135deg, #0F372F 0%, #08242E 60%, #0A0E13 100%)',
+					'linear-gradient(135deg, #0F2E36 0%, #0F1D32 55%, #0F172A 100%)',
 			},
 			boxShadow: {
 				'brand-glow': '0 0 40px rgba(49, 176, 153, 0.35)',

@@ -12,9 +12,8 @@ import QuickLinks from "../components/QuickLinks.astro";
 import Footer from "../components/Footer.astro";
 
 // Import images
-import presupuestosImage from "../assets/images/ios-presupuestos-dark.png";
+import presupuestosImage from "../assets/images/ios-presupuestos-light.png";
 import calculadoraImageLight from "../assets/images/ios-calculadora-light.png";
-import calculadoraImageDark from "../assets/images/ios-calculadora-dark.png";
 import despensaLight from "../assets/images/ios-despensa-light.png";
 import despensaDark from "../assets/images/ios-despensa-dark.png";
 import despensaProductoLight from "../assets/images/ios-despensa-producto-light.png";
@@ -116,8 +115,8 @@ const appJsonLd = [
         imageAlt="Gestión de presupuestos"
         highlights={[
           { icon: "chart", title: "Por categoría", text: "Crea reglas finas para cada tipo de gasto." },
-          { icon: "bell", title: "Alertas en tiempo real", text: "Avisos cuando te acercas al tope." },
-          { icon: "calendar", title: "Comparativas", text: "Mide mes contra mes y mejora cada vez." },
+          { icon: "bell", title: "Alertas en tiempo real", text: "Avisos cuando te acercas o pasas del tope." },
+          { icon: "calendar", title: "Ritmo diario", text: "Calcula cuánto puedes gastar por día para cerrar bien el mes." },
         ]}
       />
 
@@ -128,11 +127,10 @@ const appJsonLd = [
         title="Convierte entre monedas al instante"
         description="Consulta tasas de cambio actualizadas y convierte montos entre tus monedas favoritas sin salir de la app. Ideal para viajes, compras internacionales o cuando manejas más de una divisa."
         imageSrc={calculadoraImageLight}
-        imageSrcDark={calculadoraImageDark}
-        imageAlt="Calculadora de divisas"
+        imageAlt="Calculadora de divisas con tasas BCV, Binance y tasa propia"
         highlights={[
           { icon: "spark", title: "Conversión rápida", text: "Ingresa un monto y obtén el equivalente al momento." },
-          { icon: "chart", title: "Tasas actualizadas", text: "Trabaja con tipos de cambio recientes y confiables." },
+          { icon: "chart", title: "BCV, Binance y propia", text: "Alterna entre tasas oficiales en vivo o tu tasa personalizada." },
           { icon: "target", title: "Varias monedas", text: "Alterna entre las divisas que usas con frecuencia." },
         ]}
       />

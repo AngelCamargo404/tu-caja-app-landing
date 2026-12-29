@@ -12,6 +12,8 @@ export interface PremiumBenefit {
   /** Lo que tiene el plan gratis (null = no incluido). */
   free: string | null;
   premium: string;
+  /** True si la función aún está desactivada en la app (p. ej. detrás de feature flag). */
+  comingSoon?: boolean;
 }
 
 export const premiumBenefits: PremiumBenefit[] = [
@@ -26,8 +28,9 @@ export const premiumBenefits: PremiumBenefit[] = [
     kind: "p2p",
     title: "Calculadora y rutas P2P",
     text: "Guarda tus rutas con sus comisiones reales, compara cuál te deja más al cambiar de moneda y lleva tu historial de operaciones y tarifas.",
-    free: "Prueba con rutas de ejemplo",
-    premium: "Rutas guardadas, comparador e historial",
+    free: null,
+    premium: "Próximamente",
+    comingSoon: true,
   },
   {
     kind: "pantry",
@@ -67,9 +70,9 @@ export const premiumBenefits: PremiumBenefit[] = [
   {
     kind: "apikey",
     title: "API de lectura personal",
-    text: "Genera tu propia API key de solo lectura con límite diario a tu medida para leer tus datos desde hojas de cálculo, scripts o automatizaciones.",
+    text: "Genera tu propia API key de solo lectura con límite diario a tu medida para consultar tus finanzas vía MCP, terminal (CLI) o scripts propios.",
     free: null,
-    premium: "API key personal y control de cuota diaria",
+    premium: "API key personal (MCP/CLI) y cuota diaria",
   },
 ];
 

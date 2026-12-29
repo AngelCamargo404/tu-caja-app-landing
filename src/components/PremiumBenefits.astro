@@ -14,18 +14,33 @@ const { tone = "page", showCompare = true } = Astro.props;
 <ul class:list={["pb-grid", tone === "band" && "pb-grid--band premium-dark"]}>
   {
     premiumBenefits.map((b, i) => (
-      <li class:list={["pb-card reveal", `delay-${Math.min(i, 5) * 100}`]}>
+      <li
+        class:list={[
+          "pb-card reveal",
+          `delay-${Math.min(i, 5) * 100}`,
+          b.comingSoon && "pb-card--soon",
+        ]}
+      >
         <span class="pb-icon">
           <PremiumIcon kind={b.kind} />
         </span>
         <div class="pb-body">
-          <h3 class="pb-title">{b.title}</h3>
+          <div class="pb-head">
+            <h3 class="pb-title">{b.title}</h3>
+            {b.comingSoon && <span class="pb-soon-badge">Próximamente</span>}
+          </div>
           <p class="pb-text">{b.text}</p>
           {showCompare && (
             <p class="pb-compare">
-              <span class="pb-free">{b.free ? `Gratis: ${b.free}` : "No incluido en el plan gratis"}</span>
-              <span class="pb-arrow" aria-hidden="true">→</span>
-              <span class="pb-premium">{b.premium}</span>
+              {b.comingSoon ? (
+                <span class="pb-soon-note">En desarrollo · Próximamente en Premium</span>
+              ) : (
+                <>
+                  <span class="pb-free">{b.free ? `Gratis: ${b.free}` : "No incluido en el plan gratis"}</span>
+                  <span class="pb-arrow" aria-hidden="true">→</span>
+                  <span class="pb-premium">{b.premium}</span>
+                </>
+              )}
             </p>
           )}
         </div>
@@ -64,8 +79,8 @@ const { tone = "page", showCompare = true } = Astro.props;
     box-shadow: 0 22px 40px -24px rgba(217, 119, 6, 0.45);
   }
   :global(.dark) .pb-card {
-    background: #161e29;
-    border-color: #393f4d;
+    background: #1e293b;
+    border-color: #334155;
   }
   .pb-icon {
     flex-shrink: 0;
@@ -78,6 +93,73 @@ const { tone = "page", showCompare = true } = Astro.props;
   }
   .pb-body {
     min-width: 0;
+    flex: 1;
+  }
+  .pb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+  }
+  .pb-soon-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.6rem;
+    border-radius: 9999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #475569;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+  }
+  :global(.dark) .pb-soon-badge,
+  .pb-grid--band .pb-soon-badge {
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.16);
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+  .pb-soon-note {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+  }
+  :global(.dark) .pb-soon-note,
+  .pb-grid--band .pb-soon-note {
+    color: #94a3b8;
+  }
+
+  /* Estado deshabilitado: en gris con cartel Próximamente */
+  .pb-card--soon {
+    filter: grayscale(1);
+    opacity: 0.62;
+    background: #f1f5f9;
+    border-style: dashed;
+    border-color: #cbd5e1;
+    box-shadow: none;
+  }
+  .pb-card--soon:hover {
+    transform: none;
+    border-color: #cbd5e1;
+    box-shadow: none;
+  }
+  .pb-card--soon:hover .pb-icon {
+    transform: none;
+  }
+  :global(.dark) .pb-card--soon {
+    background: rgba(30, 41, 59, 0.45);
+    border-color: #334155;
+  }
+  .pb-grid--band .pb-card--soon {
+    background: rgba(148, 163, 184, 0.07);
+    border-style: dashed;
+    border-color: rgba(148, 163, 184, 0.24);
+  }
+  .pb-grid--band .pb-card--soon:hover {
+    background: rgba(148, 163, 184, 0.07);
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow: none;
   }
   .pb-title {
     font-size: 1.05rem;
@@ -94,7 +176,7 @@ const { tone = "page", showCompare = true } = Astro.props;
     color: #64748b;
   }
   :global(.dark) .pb-text {
-    color: #9ea6b4;
+    color: #94a3b8;
   }
   .pb-compare {
     display: flex;

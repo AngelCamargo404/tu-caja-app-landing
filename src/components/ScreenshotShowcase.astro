@@ -1,7 +1,15 @@
 ---
 import PhoneMockup from "./PhoneMockup.astro";
+import TabletMockup from "./TabletMockup.astro";
 
-// iOS — novedades: Despensa y Racha
+// iOS (iPhone) — capturas actualizadas + novedades
+import iosResumenLight from "../assets/images/ios-resumen-light.png";
+import iosResumenDark from "../assets/images/ios-resumen-dark.png";
+import iosCalculadoraLight from "../assets/images/ios-calculadora-light.png";
+import iosPresupuestosLight from "../assets/images/ios-presupuestos-light.png";
+import iosMetasLight from "../assets/images/ios-metas-light.png";
+import iosGastosCategoriaLight from "../assets/images/ios-gastos-categoria-light.png";
+import iosCategoriasLight from "../assets/images/ios-categorias-light.png";
 import iosDespensaLight from "../assets/images/ios-despensa-light.png";
 import iosDespensaDark from "../assets/images/ios-despensa-dark.png";
 import iosProductoLight from "../assets/images/ios-despensa-producto-light.png";
@@ -11,46 +19,70 @@ import iosReponerDark from "../assets/images/ios-despensa-reponer-dark.png";
 import iosRachaLight from "../assets/images/ios-racha-light.png";
 import iosRachaDark from "../assets/images/ios-racha-dark.png";
 
-// iOS — light theme screenshots
-import iosResumenLight from "../assets/images/ios-resumen-light.png";
-import iosComprasLight from "../assets/images/ios-compras-light.png";
-import iosCalculadoraLight from "../assets/images/ios-calculadora-light.png";
-import iosGastosLight from "../assets/images/ios-gastos-light.png";
-import iosMonedasLight from "../assets/images/ios-monedas-light.png";
-import iosCategoriasLight from "../assets/images/ios-categorias-light.png";
+// iPad (iOS)
+import ipadCalculadoraLight from "../assets/images/ipad-calculadora-light.png";
+import ipadPresupuestosLight from "../assets/images/ipad-presupuestos-light.png";
+import ipadMetasLight from "../assets/images/ipad-metas-light.png";
+import ipadGastosCategoriaLight from "../assets/images/ipad-gastos-categoria-light.png";
+import ipadCategoriasLight from "../assets/images/ipad-categorias-light.png";
 
-// iOS — dark theme screenshots
-import iosResumenDark from "../assets/images/ios-resumen-dark.png";
-import iosComprasDark from "../assets/images/ios-compras-dark.png";
-import iosCalculadoraDark from "../assets/images/ios-calculadora-dark.png";
-import iosGastosDark from "../assets/images/ios-gastos-dark.png";
-import iosMonedasDark from "../assets/images/ios-monedas-dark.png";
-import iosCategoriasDark from "../assets/images/ios-categorias-dark.png";
+// Android (teléfono)
+import androidCalculadoraLight from "../assets/images/android-calculadora-light.png";
+import androidPresupuestosLight from "../assets/images/android-presupuestos-light.png";
+import androidMetasLight from "../assets/images/android-metas-light.png";
+import androidGastosCategoriaLight from "../assets/images/android-gastos-categoria-light.png";
+import androidCategoriasLight from "../assets/images/android-categorias-light.png";
+
+// Tablet Android (10")
+import tabletAndroidCalculadoraLight from "../assets/images/tablet-android-calculadora-light.png";
+import tabletAndroidPresupuestosLight from "../assets/images/tablet-android-presupuestos-light.png";
+import tabletAndroidMetasLight from "../assets/images/tablet-android-metas-light.png";
+import tabletAndroidGastosCategoriaLight from "../assets/images/tablet-android-gastos-categoria-light.png";
+import tabletAndroidCategoriasLight from "../assets/images/tablet-android-categorias-light.png";
 
 const iosScreens = [
-  { light: iosResumenLight, dark: iosResumenDark, alt: "Resumen general con la racha diaria", caption: "Resumen general" },
-  { light: iosDespensaLight, dark: iosDespensaDark, alt: "Despensa organizada por lugar de la casa", caption: "Despensa", isNew: true },
-  { light: iosProductoLight, dark: iosProductoDark, alt: "Producto con precios por supermercado", caption: "Precios por súper", isNew: true },
-  { light: iosReponerLight, dark: iosReponerDark, alt: "Lista de reposición armada automáticamente", caption: "Armar lista", isNew: true },
-  { light: iosCategoriasLight, dark: iosCategoriasDark, alt: "Gastos por categoría", caption: "Gastos por categoría" },
-  { light: iosComprasLight, dark: iosComprasDark, alt: "Lista de compras", caption: "Lista de compras" },
-  { light: iosCalculadoraLight, dark: iosCalculadoraDark, alt: "Calculadora de divisas", caption: "Calculadora de divisas" },
-  { light: iosGastosLight, dark: iosGastosDark, alt: "Gastos programados", caption: "Gastos programados" },
-  { light: iosMonedasLight, dark: iosMonedasDark, alt: "Tasas de cambio", caption: "Tasas de cambio" },
-  { light: iosRachaLight, dark: iosRachaDark, alt: "Racha de 23 días seguidos", caption: "Racha diaria", isNew: true },
+  { light: iosResumenLight, dark: iosResumenDark, alt: "Resumen general con la racha diaria en iPhone", caption: "Resumen general" },
+  { light: iosCalculadoraLight, alt: "Calculadora de divisas actualizada en iPhone", caption: "Calculadora de divisas", isNew: true },
+  { light: iosPresupuestosLight, alt: "Presupuestos con uso global y alertas en iPhone", caption: "Presupuestos", isNew: true },
+  { light: iosMetasLight, alt: "Metas de ahorro organizadas por áreas en iPhone", caption: "Metas de ahorro", isNew: true },
+  { light: iosGastosCategoriaLight, alt: "Gráfico de gastos por categoría en iPhone", caption: "Gastos por categoría" },
+  { light: iosCategoriasLight, alt: "Categorías y subcategorías personalizadas en iPhone", caption: "Categorías" },
+  { light: iosDespensaLight, dark: iosDespensaDark, alt: "Despensa organizada por lugar de la casa en iPhone", caption: "Despensa" },
+  { light: iosProductoLight, dark: iosProductoDark, alt: "Producto con precios por supermercado en iPhone", caption: "Precios por súper" },
+  { light: iosReponerLight, dark: iosReponerDark, alt: "Lista de reposición armada automáticamente en iPhone", caption: "Armar lista" },
+  { light: iosRachaLight, dark: iosRachaDark, alt: "Racha de 23 días seguidos en iPhone", caption: "Racha diaria" },
 ];
 
-// Android — capturas en camino (placeholder "Próximamente")
-const androidScreens = [
-  { caption: "Resumen general" },
-  { caption: "Despensa", isNew: true },
-  { caption: "Gastos por categoría" },
-  { caption: "Lista de compras" },
-  { caption: "Calculadora de divisas" },
-  { caption: "Gastos programados" },
-  { caption: "Tasas de cambio" },
-  { caption: "Racha diaria", isNew: true },
+const ipadScreens = [
+  { light: ipadGastosCategoriaLight, alt: "Resumen y gastos por categoría en iPad", caption: "Resumen y gastos" },
+  { light: ipadPresupuestosLight, alt: "Presupuestos en vista amplia de iPad", caption: "Presupuestos" },
+  { light: ipadMetasLight, alt: "Metas de ahorro por áreas en iPad", caption: "Metas de ahorro" },
+  { light: ipadCalculadoraLight, alt: "Calculadora de divisas adaptada a iPad", caption: "Calculadora de divisas" },
+  { light: ipadCategoriasLight, alt: "Categorías y subcategorías en iPad", caption: "Categorías" },
 ];
+
+const androidScreens = [
+  { light: androidCalculadoraLight, alt: "Calculadora de divisas en Android", caption: "Calculadora de divisas" },
+  { light: androidPresupuestosLight, alt: "Presupuestos con progreso diario en Android", caption: "Presupuestos" },
+  { light: androidMetasLight, alt: "Metas de ahorro por áreas en Android", caption: "Metas de ahorro" },
+  { light: androidGastosCategoriaLight, alt: "Gastos por categoría en Android", caption: "Gastos por categoría" },
+  { light: androidCategoriasLight, alt: "Categorías personalizadas en Android", caption: "Categorías" },
+];
+
+const androidTabletScreens = [
+  { light: tabletAndroidGastosCategoriaLight, alt: "Resumen y gastos por categoría en Tablet Android", caption: "Resumen y gastos" },
+  { light: tabletAndroidPresupuestosLight, alt: "Presupuestos en vista panorámica de Tablet Android", caption: "Presupuestos" },
+  { light: tabletAndroidMetasLight, alt: "Metas de ahorro en Tablet Android", caption: "Metas de ahorro" },
+  { light: tabletAndroidCalculadoraLight, alt: "Calculadora de divisas en Tablet Android", caption: "Calculadora de divisas" },
+  { light: tabletAndroidCategoriasLight, alt: "Categorías personalizadas en Tablet Android", caption: "Categorías" },
+];
+
+const deviceTabs = [
+  { id: "ios", label: "iPhone" },
+  { id: "ipad", label: "iPad" },
+  { id: "android", label: "Android" },
+  { id: "android-tablet", label: "Tablet Android" },
+] as const;
 ---
 
 <section
@@ -60,29 +92,21 @@ const androidScreens = [
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
     <!-- Slider container -->
     <div class="relative">
-      <!-- iOS Panel -->
+      <!-- iPhone Panel -->
       <div
         id="os-panel-ios"
         role="tabpanel"
         aria-labelledby="os-tab-ios"
-        class="os-panel hidden"
+        class="os-panel"
         data-os="ios"
       >
         <div class="screenshot-slider relative">
-          <button
-            type="button"
-            class="slider-prev"
-            aria-label="Captura anterior"
-          >
+          <button type="button" class="slider-prev" aria-label="Captura anterior">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <button
-            type="button"
-            class="slider-next"
-            aria-label="Captura siguiente"
-          >
+          <button type="button" class="slider-next" aria-label="Captura siguiente">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
@@ -106,44 +130,79 @@ const androidScreens = [
             </ul>
           </div>
 
-          <div class="slider-dots" role="group" aria-label="Selector de captura">
+          <div class="slider-dots" role="group" aria-label="Selector de captura iPhone">
             {
               iosScreens.map((_, i) => (
-                <button
-                  type="button"
-                  class="slider-dot"
-                  data-index={i}
-                  aria-label={`Ir a captura ${i + 1}`}
-                />
+                <button type="button" class="slider-dot" data-index={i} aria-label={`Ir a captura ${i + 1}`} />
               ))
             }
           </div>
         </div>
       </div>
 
-      <!-- Android Panel -->
+      <!-- iPad Panel -->
       <div
-        id="os-panel-android"
+        id="os-panel-ipad"
         role="tabpanel"
-        aria-labelledby="os-tab-android"
-        class="os-panel"
-        data-os="android"
+        aria-labelledby="os-tab-ipad"
+        class="os-panel hidden"
+        data-os="ipad"
       >
-        <div class="screenshot-slider relative">
-          <button
-            type="button"
-            class="slider-prev"
-            aria-label="Captura anterior"
-          >
+        <div class="screenshot-slider screenshot-slider--tablet relative">
+          <button type="button" class="slider-prev" aria-label="Captura anterior">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <button
-            type="button"
-            class="slider-next"
-            aria-label="Captura siguiente"
-          >
+          <button type="button" class="slider-next" aria-label="Captura siguiente">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div class="slider-track-wrapper">
+            <ul class="slider-track" data-track="ipad">
+              {
+                ipadScreens.map((screen, i) => (
+                  <li class="slider-slide" data-index={i}>
+                    <TabletMockup
+                      variant="ipad"
+                      imageSrc={screen.light}
+                      imageAlt={screen.alt}
+                      loading="lazy"
+                    />
+                    <p class="slide-caption">{screen.caption}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="slider-dots" role="group" aria-label="Selector de captura iPad">
+            {
+              ipadScreens.map((_, i) => (
+                <button type="button" class="slider-dot" data-index={i} aria-label={`Ir a captura ${i + 1}`} />
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Android Phone Panel -->
+      <div
+        id="os-panel-android"
+        role="tabpanel"
+        aria-labelledby="os-tab-android"
+        class="os-panel hidden"
+        data-os="android"
+      >
+        <div class="screenshot-slider relative">
+          <button type="button" class="slider-prev" aria-label="Captura anterior">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" class="slider-next" aria-label="Captura siguiente">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
@@ -154,41 +213,75 @@ const androidScreens = [
               {
                 androidScreens.map((screen, i) => (
                   <li class="slider-slide" data-index={i}>
-                    <PhoneMockup variant="android">
-                      <div class="android-placeholder">
-                        <svg class="w-12 h-12 opacity-30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                          <path d="M17.6 9.48l1.84-3.18a.39.39 0 00-.13-.55.4.4 0 00-.55.13L16.9 9.09a11.45 11.45 0 00-9.8 0L5.24 5.88a.4.4 0 00-.55-.13.39.39 0 00-.13.55L6.4 9.48A10.93 10.93 0 001 18h22a10.93 10.93 0 00-5.4-8.52zM7 15.25a.93.93 0 11.93-.93.93.93 0 01-.93.93zm10 0a.93.93 0 11.93-.93.93.93 0 01-.93.93z"></path>
-                        </svg>
-                        <p class="mt-3 text-xs font-medium tracking-wide uppercase opacity-50">
-                          Próximamente
-                        </p>
-                      </div>
-                    </PhoneMockup>
-                    <p class="slide-caption">{screen.isNew && <span class="caption-new">Nuevo</span>}{screen.caption}</p>
+                    <PhoneMockup
+                      variant="android"
+                      imageSrc={screen.light}
+                      imageAlt={screen.alt}
+                      loading="lazy"
+                    />
+                    <p class="slide-caption">{screen.caption}</p>
                   </li>
                 ))
               }
             </ul>
           </div>
 
-          <div class="slider-dots" role="group" aria-label="Selector de captura">
+          <div class="slider-dots" role="group" aria-label="Selector de captura Android">
             {
               androidScreens.map((_, i) => (
-                <button
-                  type="button"
-                  class="slider-dot"
-                  data-index={i}
-                  aria-label={`Ir a captura ${i + 1}`}
-                />
+                <button type="button" class="slider-dot" data-index={i} aria-label={`Ir a captura ${i + 1}`} />
               ))
             }
           </div>
         </div>
+      </div>
 
-        <p class="mt-6 text-center text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto">
-          La versión de Android está en camino. Pronto compartiremos capturas
-          oficiales por aquí.
-        </p>
+      <!-- Android Tablet Panel -->
+      <div
+        id="os-panel-android-tablet"
+        role="tabpanel"
+        aria-labelledby="os-tab-android-tablet"
+        class="os-panel hidden"
+        data-os="android-tablet"
+      >
+        <div class="screenshot-slider screenshot-slider--tablet relative">
+          <button type="button" class="slider-prev" aria-label="Captura anterior">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" class="slider-next" aria-label="Captura siguiente">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div class="slider-track-wrapper">
+            <ul class="slider-track" data-track="android-tablet">
+              {
+                androidTabletScreens.map((screen, i) => (
+                  <li class="slider-slide" data-index={i}>
+                    <TabletMockup
+                      variant="android-tablet"
+                      imageSrc={screen.light}
+                      imageAlt={screen.alt}
+                      loading="lazy"
+                    />
+                    <p class="slide-caption">{screen.caption}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="slider-dots" role="group" aria-label="Selector de captura Tablet Android">
+            {
+              androidTabletScreens.map((_, i) => (
+                <button type="button" class="slider-dot" data-index={i} aria-label={`Ir a captura ${i + 1}`} />
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
 
@@ -197,51 +290,48 @@ const androidScreens = [
       <h2
         class="section-heading text-3xl md:text-4xl font-bold text-secondary dark:text-white"
       >
-        Diseñada para tu plataforma favorita
+        Diseñada para cada pantalla
       </h2>
       <p
-        class="mt-3 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto"
+        class="mt-3 text-slate-600 dark:text-slate-300 max-w-2xl mx-auto"
       >
-        Explora capturas reales de Tu Caja App en acción. Cambia entre iOS y
-        Android para ver cómo luce en tu dispositivo.
+        Explora capturas reales de Tu Caja App en acción. Cambia entre iPhone,
+        iPad, Android y Tablet para ver cómo se adapta a tu dispositivo.
       </p>
     </div>
 
-    <!-- OS Tabs -->
+    <!-- Device Tabs -->
     <div class="flex justify-center mt-8 reveal delay-100">
       <div
         role="tablist"
-        aria-label="Selector de sistema operativo"
-        class="inline-flex p-1.5 rounded-full bg-slate-100 dark:bg-dark-800 border border-slate-200 dark:border-dark-500 shadow-sm"
+        aria-label="Selector de dispositivo"
+        class="inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-2xl sm:rounded-full bg-slate-100 dark:bg-dark-700 border border-slate-200 dark:border-dark-500 shadow-sm"
       >
-        <button
-          type="button"
-          role="tab"
-          id="os-tab-ios"
-          aria-selected="false"
-          aria-controls="os-panel-ios"
-          data-os="ios"
-          class="os-tab inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all duration-300"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"></path>
-          </svg>
-          iOS
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="os-tab-android"
-          aria-selected="true"
-          aria-controls="os-panel-android"
-          data-os="android"
-          class="os-tab inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-full text-sm font-semibold transition-all duration-300"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.6 9.48l1.84-3.18a.39.39 0 00-.13-.55.4.4 0 00-.55.13L16.9 9.09a11.45 11.45 0 00-9.8 0L5.24 5.88a.4.4 0 00-.55-.13.39.39 0 00-.13.55L6.4 9.48A10.93 10.93 0 001 18h22a10.93 10.93 0 00-5.4-8.52zM7 15.25a.93.93 0 11.93-.93.93.93 0 01-.93.93zm10 0a.93.93 0 11.93-.93.93.93 0 01-.93.93z"></path>
-          </svg>
-          Android
-        </button>
+        {
+          deviceTabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`os-tab-${tab.id}`}
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`os-panel-${tab.id}`}
+              data-os={tab.id}
+              class="os-tab inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300"
+            >
+              {(tab.id === "ios" || tab.id === "ipad") && (
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+                </svg>
+              )}
+              {(tab.id === "android" || tab.id === "android-tablet") && (
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.6 9.48l1.84-3.18a.39.39 0 00-.13-.55.4.4 0 00-.55.13L16.9 9.09a11.45 11.45 0 00-9.8 0L5.24 5.88a.4.4 0 00-.55-.13.39.39 0 00-.13.55L6.4 9.48A10.93 10.93 0 001 18h22a10.93 10.93 0 00-5.4-8.52zM7 15.25a.93.93 0 11.93-.93.93.93 0 01-.93.93zm10 0a.93.93 0 11.93-.93.93.93 0 01-.93.93z" />
+                </svg>
+              )}
+              {tab.label}
+            </button>
+          ))
+        }
       </div>
     </div>
   </div>
@@ -253,18 +343,23 @@ const androidScreens = [
     color: rgb(71 85 105);
   }
   :global(.dark) .os-tab {
-    color: rgb(203 213 225);
+    color: #cbd5e1;
   }
   .os-tab[aria-selected="true"] {
     background: linear-gradient(135deg, #31B099 0%, #29ABE2 100%);
     color: #fff;
     box-shadow: 0 8px 20px rgba(49, 176, 153, 0.35);
   }
+  :global(.dark) .os-tab[aria-selected="true"] {
+    background: linear-gradient(135deg, #38C9B0 0%, #29ABE2 100%);
+    color: #0f172a;
+    box-shadow: 0 8px 20px rgba(56, 201, 176, 0.3);
+  }
   .os-tab:not([aria-selected="true"]):hover {
     color: rgb(15 23 42);
   }
   :global(.dark) .os-tab:not([aria-selected="true"]):hover {
-    color: #fff;
+    color: #f1f5f9;
   }
 
   /* ── Slider container ────────────────────── */
@@ -297,6 +392,10 @@ const androidScreens = [
     will-change: transform;
   }
 
+  .screenshot-slider--tablet .slider-track {
+    gap: clamp(1.25rem, 3.5vw, 3rem);
+  }
+
   .slider-slide {
     flex: 0 0 auto;
     display: flex;
@@ -313,40 +412,24 @@ const androidScreens = [
 
   .slider-slide[data-active="true"] {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.03);
     filter: blur(0);
     z-index: 5;
   }
 
   .slider-slide[data-adjacent="true"] {
-    opacity: 0.75;
-    transform: scale(0.93);
+    opacity: 0.72;
+    transform: scale(0.92);
     filter: blur(0);
   }
 
-  /* ── Phone frame (carousel active state) ─── */
-  .slider-slide[data-active="true"] :global(.phone-frame) {
+  /* ── Active device frame shadow ──────────── */
+  .slider-slide[data-active="true"] :global(.phone-frame),
+  .slider-slide[data-active="true"] :global(.tablet-frame) {
     box-shadow:
-      0 18px 36px -18px rgba(49, 176, 153, 0.3),
-      0 14px 28px -14px rgba(0, 0, 0, 0.3),
-      0 0 0 1px rgba(255, 255, 255, 0.1) inset;
-  }
-
-  .android-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #cfd9ed;
-    background:
-      radial-gradient(circle at 50% 30%, rgba(49, 176, 153, 0.15), transparent 60%),
-      repeating-linear-gradient(
-        45deg,
-        transparent 0 12px,
-        rgba(255, 255, 255, 0.025) 12px 24px
-      );
+      0 20px 42px -18px rgba(56, 201, 176, 0.32),
+      0 14px 28px -14px rgba(0, 0, 0, 0.36),
+      0 0 0 1px rgba(255, 255, 255, 0.12) inset;
   }
 
   .caption-new {
@@ -383,10 +466,10 @@ const androidScreens = [
       transform 0.4s ease;
   }
   :global(.dark) .slide-caption {
-    color: #ccfbf1;
-    background: rgba(15, 27, 49, 0.8);
-    border-color: rgba(49, 176, 153, 0.35);
-    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+    color: #f1f5f9;
+    background: rgba(30, 41, 59, 0.88);
+    border-color: rgba(56, 201, 176, 0.35);
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55);
   }
   .slider-slide[data-active="true"] .slide-caption {
     opacity: 1;
@@ -406,7 +489,7 @@ const androidScreens = [
     width: 3rem;
     height: 3rem;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
     color: #22396B;
     backdrop-filter: blur(8px);
     border: 1px solid rgba(34, 57, 107, 0.08);
@@ -419,9 +502,9 @@ const androidScreens = [
   }
   :global(.dark) .slider-prev,
   :global(.dark) .slider-next {
-    background: rgba(22, 30, 41, 0.85);
-    color: #CFF1E8;
-    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(30, 41, 59, 0.9);
+    color: #38c9b0;
+    border-color: #334155;
   }
   .slider-prev:hover,
   .slider-next:hover {
@@ -481,17 +564,21 @@ const androidScreens = [
       background-color 0.3s ease;
   }
   :global(.dark) .slider-dot::before {
-    background: rgb(57 63 77);
+    background: #334155;
   }
   .slider-dot[data-active="true"]::before {
     width: 1.75rem;
     background: linear-gradient(90deg, #31B099, #29ABE2);
+  }
+  :global(.dark) .slider-dot[data-active="true"]::before {
+    background: linear-gradient(90deg, #38C9B0, #29ABE2);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .slider-track,
     .slider-slide,
     .phone-frame,
+    .tablet-frame,
     .slide-caption {
       transition: none !important;
     }
@@ -499,13 +586,19 @@ const androidScreens = [
 </style>
 
 <script>
-  type OS = "ios" | "android";
+  type DeviceTab = "ios" | "ipad" | "android" | "android-tablet";
 
-  function detectDefaultOS(): OS {
+  function detectDefaultDevice(): DeviceTab {
     if (typeof navigator === "undefined") return "ios";
     const ua = navigator.userAgent || (navigator as any).vendor || "";
-    if (/android/i.test(ua)) return "android";
-    if (/iPad|iPhone|iPod/.test(ua)) return "ios";
+    const isIpad =
+      /iPad/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIpad) return "ipad";
+    if (/android/i.test(ua)) {
+      return !/mobile/i.test(ua) ? "android-tablet" : "android";
+    }
+    if (/iPhone|iPod/.test(ua)) return "ios";
     return "ios";
   }
 
@@ -521,7 +614,7 @@ const androidScreens = [
     let autoplayId: number | null = null;
     const total = slides.length;
 
-    function update() {
+    function update(instant = false) {
       slides.forEach((slide, i) => {
         const distance = i - activeIndex;
         slide.removeAttribute("data-active");
@@ -539,15 +632,24 @@ const androidScreens = [
 
       const active = slides[activeIndex] as HTMLElement;
       if (active && track && track.parentElement) {
+        if (instant) {
+          track.style.transition = "none";
+          track.style.transform = "translateX(0px)";
+        }
         const wrapper = track.parentElement;
         const wrapperRect = wrapper.getBoundingClientRect();
         const slideRect = active.getBoundingClientRect();
         const trackRect = track.getBoundingClientRect();
+        if (wrapperRect.width === 0 || slideRect.width === 0) return;
         const slideCenter = slideRect.left + slideRect.width / 2;
         const wrapperCenter = wrapperRect.left + wrapperRect.width / 2;
         const currentX = trackRect.left - wrapperRect.left;
         const targetX = currentX + (wrapperCenter - slideCenter);
         track.style.transform = `translateX(${targetX}px)`;
+        if (instant) {
+          track.getBoundingClientRect();
+          track.style.transition = "";
+        }
       }
     }
 
@@ -651,8 +753,7 @@ const androidScreens = [
         panel.classList.toggle("hidden", !isActive);
         if (isActive) {
           const ctrl = sliders.get(os);
-          // Recompute layout once visible
-          requestAnimationFrame(() => ctrl?.update());
+          requestAnimationFrame(() => ctrl?.update(true));
           ctrl?.startAutoplay();
         } else {
           sliders.get(panel.dataset.os || "")?.stopAutoplay();
@@ -667,6 +768,6 @@ const androidScreens = [
       });
     });
 
-    selectOS(detectDefaultOS());
+    selectOS(detectDefaultDevice());
   });
 </script>
