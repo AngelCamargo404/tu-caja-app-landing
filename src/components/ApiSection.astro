@@ -1,0 +1,165 @@
+---
+/**
+ * API de Tu Caja: la API Key de solo lectura (Premium) para scripts, hojas de
+ * cálculo (API REST en /api/v1/public) y asistentes de IA (MCP en /mcp).
+ */
+const features = [
+  { title: "Solo lectura", text: "La clave consulta, nunca modifica ni borra.", icon: "M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6l8-3z M9 12l2 2 4-4" },
+  { title: "Tú pones el límite", text: "Elige cuántas lecturas diarias permites.", icon: "M4 18a8 8 0 1116 0 M12 18l4-5" },
+  { title: "Se revoca al instante", text: "Vence en 30, 90 o 365 días, o cuando quieras.", icon: "M20 12a8 8 0 11-2.3-5.6 M20 4v4h-4" },
+  { title: "Tus datos reales", text: "Cuentas, movimientos, flujo de caja y tasas.", icon: "M5 20V11 M12 20V4 M19 20v-6" },
+];
+
+const endpoints = [
+  "accounts", "transactions", "categories", "cashflow",
+  "scheduled-payments", "balance-projection", "shopping-lists", "rates",
+];
+
+const nodes = [
+  { y: 40, label: "Asistentes IA", color: "#38C9B0" },
+  { y: 130, label: "Tus scripts", color: "#29ABE2" },
+  { y: 220, label: "Hojas de cálculo", color: "#FBBF24" },
+];
+---
+
+<section id="api" class="api-band relative overflow-hidden py-24" aria-labelledby="api-title">
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <p class="api-eyebrow">Premium · API REST y MCP</p>
+      <h2 id="api-title" class="section-heading mt-4 text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Tus finanzas, <span class="text-primary-700 dark:text-primary-300">conectadas por API REST</span>
+      </h2>
+      <p class="mt-5 text-lg text-slate-600 dark:text-slate-300">
+        Genera tu clave y lleva los datos de Tu Caja a donde los necesites: consúltalos por
+        API REST desde un script o tu hoja de cálculo, o conéctalos a un asistente de IA con MCP.
+      </p>
+    </header>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-center">
+      <!-- Ilustración: de tu cuenta a tus herramientas -->
+      <div class="api-card reveal-left">
+        <svg viewBox="0 0 448 260" role="img" aria-label="Tu cuenta de Tu Caja se conecta con asistentes de IA, scripts y hojas de cálculo mediante tu API Key" class="w-full h-auto">
+          {nodes.map((n, i) => (
+            <path class="api-wire" style={`stroke:${n.color};animation-delay:${i * 0.3}s`} d={`M104 130 C 190 130, 190 ${n.y}, 270 ${n.y}`} />
+          ))}
+          {nodes.map((n, i) => (
+            <circle r="5" fill={n.color} class="api-packet">
+              <animateMotion dur="2.6s" begin={`${i * 0.8}s`} repeatCount="indefinite" path={`M104 130 C 190 130, 190 ${n.y}, 270 ${n.y}`} />
+            </circle>
+          ))}
+
+          <g class="api-float">
+            <rect x="24" y="72" width="80" height="116" rx="18" fill="#152544" />
+            <rect x="32" y="84" width="64" height="92" rx="10" fill="#E8F8F4" />
+            <rect x="40" y="94" width="48" height="24" rx="7" fill="#31B099" />
+            <path d="M40 130h36M40 142h48M40 154h28" stroke="#9EB2DA" stroke-width="5" stroke-linecap="round" />
+          </g>
+
+          <g class="api-key">
+            <circle cx="187" cy="130" r="26" fill="#FBBF24" />
+            <g fill="none" stroke="#451a03" stroke-width="4" stroke-linecap="round">
+              <circle cx="179" cy="130" r="7" />
+              <path d="M186 130h15M196 130v7" />
+            </g>
+          </g>
+
+          {nodes.map((n, i) => (
+            <g class="api-float" style={`animation-delay:${0.5 + i * 0.5}s`}>
+              <rect x="270" y={n.y - 27} width="166" height="54" rx="14" class="api-node" />
+              <circle cx="292" cy={n.y} r="9" fill={n.color} />
+              <text x="308" y={n.y + 4} class="api-node-text">{n.label}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <!-- Ejemplo real de petición -->
+      <div class="api-terminal reveal-right">
+        <div class="api-terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>Terminal</span></div>
+        <pre tabindex="0" aria-label="Ejemplo de petición REST con la API Key"><code><span class="api-prompt">$</span> curl https://api.tucajaapp.com/api/v1/public/accounts \
+  -H <span class="api-str">"Authorization: Bearer $TUCAJA_API_KEY"</span><span class="api-caret" aria-hidden="true"></span></code></pre>
+        <ul class="api-endpoints" aria-label="Recursos disponibles por GET">
+          {endpoints.map((e) => (
+            <li><b>GET</b> /{e}</li>
+          ))}
+        </ul>
+        <p class="api-terminal-note">
+          REST de solo lectura en <code>/api/v1/public</code>. Para asistentes de IA, MCP en <code>/mcp</code>.
+        </p>
+      </div>
+    </div>
+
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-10 reveal">
+      {features.map((f) => (
+        <li class="api-card api-feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={f.icon} /></svg>
+          <p class="mt-3 font-extrabold text-slate-900 dark:text-white">{f.title}</p>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 flex flex-col items-center gap-3 text-center reveal">
+      <a href="https://web.tucajaapp.com" class="api-cta">Crear mi API Key</a>
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        Requiere Tu Caja Premium. Entras escaneando un código QR con la app.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .api-band { background: linear-gradient(180deg, #ffffff, #e8f8f4); }
+  :global(.dark) .api-band { background: linear-gradient(180deg, #0f172a, #0f2e36); }
+  .api-eyebrow {
+    display: inline-block; padding: 0.4rem 0.95rem; border-radius: 9999px;
+    font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #175548; background: #cff1e8;
+  }
+  .api-card {
+    padding: 1.5rem; border-radius: 1.5rem; background: #fff; border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(28, 38, 52, 0.06), 0 18px 40px rgba(28, 38, 52, 0.1);
+  }
+  :global(.dark) .api-card { background: #1e293b; border-color: #334155; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+  .api-wire { fill: none; stroke-width: 2.5; stroke-dasharray: 6 8; opacity: 0.6; animation: api-dash 1.2s linear infinite; }
+  .api-float { animation: api-float 5s ease-in-out infinite; }
+  .api-key { transform-box: fill-box; transform-origin: center; animation: api-pulse 2.6s ease-in-out infinite; }
+  .api-node { fill: #f8fafc; stroke: #e2e8f0; }
+  .api-node-text { font-size: 14px; font-weight: 700; fill: #1c2634; }
+  :global(.dark) .api-node { fill: #0f172a; stroke: #334155; }
+  :global(.dark) .api-node-text { fill: #f1f5f9; }
+
+  .api-terminal {
+    min-width: 0; border-radius: 1.5rem; overflow: hidden; background: #0b1120; color: #e2e8f0;
+    box-shadow: 0 24px 50px -20px rgba(8, 17, 29, 0.6);
+  }
+  .api-terminal-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.8rem 1.1rem; background: #152544; }
+  .api-terminal-bar i { width: 0.7rem; height: 0.7rem; border-radius: 9999px; background: #f87171; }
+  .api-terminal-bar i:nth-child(2) { background: #fbbf24; }
+  .api-terminal-bar i:nth-child(3) { background: #34d399; }
+  .api-terminal-bar span { margin-left: 0.5rem; font-size: 0.75rem; color: #9eb2da; }
+  .api-terminal pre { overflow-x: auto; padding: 1.25rem; font-size: 0.8rem; line-height: 1.8; }
+  .api-endpoints { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 1.25rem 1rem; }
+  .api-endpoints li { padding: 0.25rem 0.6rem; border-radius: 0.5rem; background: #152544; font-family: ui-monospace, monospace; font-size: 0.72rem; }
+  .api-endpoints b { color: #38c9b0; }
+  .api-terminal-note { padding: 0 1.25rem 1.1rem; font-size: 0.75rem; color: #94a3b8; }
+  .api-prompt { color: #38c9b0; font-weight: 700; }
+  .api-str { color: #fcd34d; }
+  .api-caret { display: inline-block; width: 0.55em; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: #38c9b0; animation: api-blink 1s steps(1) infinite; }
+
+  .api-feature svg { width: 2rem; height: 2rem; fill: none; stroke: #31b099; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .api-cta {
+    display: inline-flex; min-height: 3rem; align-items: center; padding: 0 1.75rem; border-radius: 9999px;
+    font-weight: 800; color: #fff; background: #1f7263; box-shadow: 0 14px 30px -12px rgba(31, 114, 99, 0.8);
+  }
+  .api-cta:focus-visible { outline: 3px solid #38c9b0; outline-offset: 3px; }
+
+  @keyframes api-dash { to { stroke-dashoffset: -28; } }
+  @keyframes api-float { 50% { transform: translateY(-5px); } }
+  @keyframes api-pulse { 50% { transform: scale(1.1); } }
+  @keyframes api-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .api-wire, .api-float, .api-key, .api-caret { animation: none; }
+    .api-packet { display: none; }
+  }
+</style>
